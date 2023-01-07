@@ -17,6 +17,6 @@ Otherwise (for non-array objects), falls back to [JSON.stringify()](https://deve
 
 # Methods
 ## `startMessage ()`
-Returns `{level: 'info', message: prefix + '${sql} [${params}]'}`. The `sql`'s whitespace is normalized.
+Returns `{level: 'info', message: prefix + '${normalizeSpace (sql)} [${stringifyParams (params)}]'}`. The `sql`'s whitespace is normalized.
 
 See also `finishMessage ()` and `errorMessage ()` in the [parent](https://github.com/do-/node-doix/wiki/EventLogger) class.
