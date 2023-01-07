@@ -10,7 +10,10 @@ Returns the trimmed copy of the string `s` with all sequences of space character
 
 ## `stringifyParams (p)`
 For an empty array, returns an empty string.
+
 For an non-empty array, returns a string `[${p1}, ${p2}, ... ${pn}]` where each ${pk} is a SQL literal corresponding to the kth element of `p`: numbers and booleans are just converted to string, strings are quoted, with unsafe characters escaped.
+
+Otherwise (for non-array objects), falls back to [JSON.stringify()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify).
 
 # Methods
 ## `startMessage ()`
