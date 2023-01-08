@@ -27,3 +27,9 @@ nullable  ::= "?" | "!"
 range     ::= "{" min? ".." max? "}"
 re        ::= "/" pattern "/"
 ```
+
+Where:
+* for `reference`, see [DbReference](https://github.com/do-/node-doix-db/wiki/DbReference);
+* `nullable` depends on `default`:
+  * when `default` is defined, only `'?'` allowed, meaning 'true' (NULL), the default is 'false' (NOT NULL)
+  * unless `default` is defined, only `'!'` allowed, meaning 'false' (NOT NULL), the default is 'true' (NULL)
