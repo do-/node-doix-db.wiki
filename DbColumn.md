@@ -30,8 +30,14 @@ re        ::= "/" pattern "/"
 
 Where:
 * for `reference`, see [DbReference](https://github.com/do-/node-doix-db/wiki/DbReference);
-* `nullable` depends on `default`:
-  * when `default` is defined, only `'?'` allowed, meaning 'true' (NULL), the default is 'false' (NOT NULL);
-  * unless `default` is defined, only `'!'` allowed, meaning 'false' (NOT NULL), the default is 'true' (NULL);
 * when the `range` is specified, `min` or `max` may be omitted, but not both
 * `default`, `min` and `max` literals are not delimited, so they must not contain any special characters used by delimiters by the DSL itself (e. g. `max` can't contain `'}'`, but no ordinal type allow such constants, so it's not really a restriction). Round braces (and so, function calls, compound expressions etc.) are allowed in `default`.
+* the `nullable` availability and meaning depends on `default`:
+| `deault` | `nullable` | The column is...
+| -------- | ---------- | ----------------
+| defined |   | NOT NULL
+| undefined |   | NULLABLE
+| defined | `?` | NULLABLE
+| undefined | `!` | NOT NULL
+| defined | `!` | n/a
+| undefined | `?` | n/a
