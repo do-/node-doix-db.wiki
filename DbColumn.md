@@ -17,9 +17,13 @@
 # Domain-specific language
 The class implements a tiny DSL to build `DbColumn` objects from formatted strings.
 ```
-column ::= ( type ("("size ("," scale)? ")")? | reference )
-  nullable? ("=" default)? 
-  ("{" min? ".." max? "}")?
-  ("/" pattern "/")?
-  ("//" comment )?
+column    ::= ( physical | reference ) nullable? ("=" default)? range? re? ("//" comment )?
+
+physical  ::= type dimension?
+dimension ::= "(" size ("," scale)? ")"
+
+nullable  ::= "?" | "!"
+
+range     ::= "{" min? ".." max? "}"
+re        ::= "/" pattern "/"
 ```
