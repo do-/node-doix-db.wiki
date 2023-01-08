@@ -51,7 +51,7 @@ Can accept the 1st parameter in two forms:
 ```js
 const ref = new DbColumn ({type: 'int', comment: 'ID', default: '0', nullable: false})
 // or
-const ref = new DbColumn ('int=0')
+const ref = new DbColumn ('int=0 // ID')
 ```
 # Methods
 ## `parse ()`
