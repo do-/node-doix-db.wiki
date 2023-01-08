@@ -30,6 +30,7 @@ re        ::= "/" pattern "/"
 
 Where:
 * for `reference`, see [DbReference](https://github.com/do-/node-doix-db/wiki/DbReference);
+* `size` and `scale`, if present, must be positive integer decimal numbers not starting with `0`;
 * when the `range` is specified, `min` or `max` may be omitted, but not both
 * `default`, `min` and `max` literals are not delimited, so they must not contain any special characters used by delimiters by the DSL itself (e. g. `max` can't contain `'}'`, but no ordinal type allow such constants, so it's not really a restriction). Round braces (and so, function calls, compound expressions etc.) are allowed in `default`.
 * the `nullable` availability and meaning depends on `default`:
