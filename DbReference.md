@@ -14,7 +14,17 @@ For other table like objects (SQL views etc.) foreign keys may not be available,
 | `on.DELETE` | `String` | Action for the the foreign key's `ON DELETE` clause
 
 # Domain-specific language
-The class implements a tiny DSL to build `DbReference` objects from formatted strings.
+The class implements a tiny DSL to build `DbReference` objects from formatted strings
+```
+reference ::= "(" on_delete? relation ")"
+on_delete ::= ("-" | "~")
+```
+where
+* `relation` must be the name of some relation in the same database as the containing column's table;
+* `on_delete` is translated to `on.DELETE` as
+  * `CASCADE` for `"-"`
+  * `SET DEFAULT` for `"~"` when the parent column has a default value;
+  * `SET NULL` for `"~"` otherwise.
 
 # Constructor
 Normally, called by the [DbColumn](DbColumn) constructor. Can accept the 1st parameter in two forms: 
@@ -22,9 +32,9 @@ Normally, called by the [DbColumn](DbColumn) constructor. Can accept the 1st par
 * or a `String` to parse
 
 ```js
-const ref = new DbReference ({relation: 'users'}, parentColumn)
+const ref = new DbReference ({relation: 'users', on: {DELETE: 'CASCADE'}}, parentColumn)
 // or
-const ref = new DbReference ('(users)', parentColumn)
+const ref = new DbReference ('(-users)', parentColumn)
 ```
 # Methods
 ## parse ()
