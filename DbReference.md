@@ -12,3 +12,14 @@ For other table like objects (SQL views etc.) foreign keys may not be available,
 | `relation` | `String` | Name of the relation targeted by this reference 
 | `on` | `Object` | Actions to use by the foreign key
 | `on.DELETE` | `String` | Action for the the foreign key's `ON DELETE` clause
+
+# Constructor
+Normally, called by the [DbColumn](DbColumn) constructor. Can accept the 1st parameter in two forms: 
+* an Object to copy to `this`
+* or a `String` to parse
+
+```js
+const ref = new DbReference ({relation: 'users'}, parentColumn)
+// or
+const ref = new DbReference ('(users)', parentColumn)
+```
