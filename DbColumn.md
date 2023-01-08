@@ -36,9 +36,9 @@ Where:
 
 | `nullable` | `deault` | example | The column is...
 | -------- | ---------- | ------ | ----------
-|     | undefined |  int  | NULLABLE
+|     | |  int  | NULLABLE
 |     | defined |  int = 0 | NOT NULL
-| `!` | undefined | int! | NOT NULL
+| `!` | | int! | NOT NULL
 | `?` | defined |  int ?= 0 | NULLABLE
-| `?` | undefined | ~~int?~~ | n/a
+| `?` | | ~~int?~~ | n/a
 | `!` | defined | ~~int!=0~~ | n/a
