@@ -53,5 +53,19 @@ const ref = new DbColumn ({type: 'int', comment: 'ID', default: '0', nullable: f
 const ref = new DbColumn ('int=0')
 ```
 # Methods
-## parse ()
+## `parse ()`
 Parses `this.src` (where the constructor puts the 1st string argument) into local properties. Used by the constructor itself.
+
+## `parseDefault ()`
+Slices the `this.type` part after `=` into `this.default`. Used by the constructor itself.
+
+## `parsePattern ()`
+Slices the `this.default` or `this.type` part between the last two `/`s into `this.default`. Used by the constructor itself.
+
+## `parseRange ()`
+Slices the `this.default` or `this.type` part between `{` and `}` into `this.default`. Used by the constructor itself.
+
+## `parseNullable ()`
+Set the `nullable` property based on `this.default` and the last character of `this.type`.
+
+## `parseDimension ()`
