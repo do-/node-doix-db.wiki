@@ -42,3 +42,16 @@ Where:
 | `?` | defined |  int ?= 0 | NULLABLE
 | `?` | | ~~int?~~ | n/a
 | `!` | defined | ~~int!=0~~ | n/a
+
+# Constructor
+Can accept the 1st parameter in two forms: 
+* an Object to copy to `this`
+* or a `String` to parse
+```js
+const ref = new DbColumn ({type: 'int', comment: 'ID', default: '0', nullable: false})
+// or
+const ref = new DbColumn ('int=0')
+```
+# Methods
+## parse ()
+Parses `this.src` (where the constructor puts the 1st string argument) into local properties. Used by the constructor itself.
