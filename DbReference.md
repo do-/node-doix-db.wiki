@@ -13,6 +13,9 @@ For other table like objects (SQL views etc.) foreign keys may not be available,
 | `on` | `Object` | Actions to use by the foreign key
 | `on.DELETE` | `String` | Action for the the foreign key's `ON DELETE` clause
 
+# Domain-specific language
+The class implements a tiny DSL to build `DbReference` objects from formatted strings.
+
 # Constructor
 Normally, called by the [DbColumn](DbColumn) constructor. Can accept the 1st parameter in two forms: 
 * an Object to copy to `this`
@@ -25,5 +28,4 @@ const ref = new DbReference ('(users)', parentColumn)
 ```
 # Methods
 ## parse ()
-Parses `this.src` (where the constructor puts the 1st string argument) into local properties.
-
+Parses `this.src` (where the constructor puts the 1st string argument) into local properties. Used by the constructor itself.
