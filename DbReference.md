@@ -23,3 +23,7 @@ const ref = new DbReference ({relation: 'users'}, parentColumn)
 // or
 const ref = new DbReference ('(users)', parentColumn)
 ```
+# Methods
+## parse ()
+Parses `this.src` (where the constructor puts the 1st string argument) into local properties.
+
