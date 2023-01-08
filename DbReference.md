@@ -1,1 +1,5 @@
-`DbReference` is an object representing a [DbColumn](DbColumn)'s reference to some relation (table, SQL view etc.) in the same database. It can be used to build a corresponding [foreign key](https://en.wikipedia.org/wiki/Foreign_key).
+`DbReference` is an object representing the fact that values stored in some [DbColumn](DbColumn) are unambiguously tied to records in some relation in the same database. 
+
+For regular tables, it can be used to build a corresponding [foreign key](https://en.wikipedia.org/wiki/Foreign_key).
+
+For other table like objects (SQL views etc.) foreign keys may not be available, but `DbReference` still can be used to perform automatic query building and similar tasks.
