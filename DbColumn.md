@@ -54,18 +54,19 @@ const ref = new DbColumn ('int=0')
 ```
 # Methods
 ## `parse ()`
-Parses `this.src` (where the constructor puts the 1st string argument) into local properties. Used by the constructor itself.
+Parses `this.src` (where the constructor puts the 1st string argument) into local properties. Used by the constructor.
 
 ## `parseDefault ()`
-Slices the `this.type` part after `=` into `this.default`. Used by the constructor itself.
+Slices the `this.type` part after `=` into `this.default`. Used by the constructor.
 
 ## `parsePattern ()`
-Slices the `this.default` or `this.type` part between the last two `/`s into `this.default`. Used by the constructor itself.
+Slices the `this.default` or `this.type` part between the last two `/`s into `this.default`. Used by the constructor.
 
 ## `parseRange ()`
-Slices the `this.default` or `this.type` part between `{` and `}` into `this.default`. Used by the constructor itself.
+Slices the `this.default` or `this.type` part between `{` and `}` into `this.default`. Used by the constructor.
 
 ## `parseNullable ()`
-Set the `nullable` property based on `this.default` and the last character of `this.type`.
+Set the `nullable` property based on `this.default` and the last character of `this.type`. Used by the constructor.
 
 ## `parseDimension ()`
+Parses `this.type` into `this.type` per se, `this.size` and `this.scale`. Used by the constructor.
