@@ -1,0 +1,1 @@
+`DbRelation` is a class representing the definition of a database table or a similar object (SQL view etc.)
