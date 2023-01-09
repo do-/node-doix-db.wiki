@@ -3,5 +3,18 @@
 # Properties
 | Name | Type | Description
 | ------| -- |-- |
-| `columns`| {String: [DbColumn](DbColumn)} Object| Columns of this relation 
+| `columns`| {String: [DbColumn](DbColumn)} Object| data columns definitions
 | `pk` | [`String`] | the list of column names composing the primary key
+
+# Constructor
+This class is considered abstract, so the constructor
+```js
+new DbRelation ({columns, pk})
+```
+should never be called explicitly.
+
+In the base implementation, it:
+* copies all properties from the given argument to `this`;
+* builds [DbColumn](DbColumn) instances for `columns` from incoming plain Objects or Strings (parsing DSL);
+* if `pk` came scalar, wraps it into an Array;
+* for each element of `pk`, sets `nullable: false` for the eponymous column, or throws an Error if it's not found.
