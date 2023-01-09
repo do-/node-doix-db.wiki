@@ -1,4 +1,5 @@
-* [DbColumn](DbColumn)
-  * [DbReference](DbReference)
+* [DbRelation](DbRelation)
+  * [DbColumn](DbColumn)
+    * [DbReference](DbReference)
 * [DbObjectMerger](DbObjectMerger)
 * [DbEventLogger](DbEventLogger)
