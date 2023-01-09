@@ -1,8 +1,9 @@
-`DbColumn` is an object describing a column of a relation (a regular data table or some similar object like SQL view etc.) in a database.
+`DbColumn` is an object describing a column of a [relation](DbRelation) in a database.
 
 # Properties
 | Name | Type | Description
 | ------| -- |-- |
+| `relation`| [DbRelation](DbRelation)| Table, view etc. which this column belongs to|
 | `name` | `String` | Name (identifier) of this column
 | `comment` | `String` | Comment for this column
 | `type` | `String` | Name of the data type
