@@ -9,5 +9,5 @@
 # Constructor
 This class is considered abstract, so the constructor
 ```js
-new DbRelation ({columns, pk})
+new DbTable ({columns, pk})
 ```
