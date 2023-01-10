@@ -7,7 +7,6 @@
 | `pk` | [`String`] | the list of column names composing the primary key
 
 # Constructor
-This class is considered abstract, so the constructor
 ```js
 new DbTable ({columns, pk})
 ```
