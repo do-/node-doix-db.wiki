@@ -16,5 +16,5 @@ should never be called explicitly.
 In the base implementation, it:
 * copies all properties from the given argument to `this`;
 * builds [DbColumn](DbColumn) instances for `columns` from incoming plain Objects or Strings (parsing DSL);
-* if `pk` came scalar, wraps it into an Array;
+* if `pk` came scalar, wraps it into an Array, empty Array for null or undefined `pk`;
 * for each element of `pk`, sets `nullable: false` for the eponymous column, or throws an Error if it's not found.
