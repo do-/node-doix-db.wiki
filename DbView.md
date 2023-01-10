@@ -1,0 +1,12 @@
+`DbView` is [DbRelation](DbRelation) descendant describing a [SQL view](https://en.wikipedia.org/wiki/View_(SQL)).
+
+# Properties
+| Name | Type | Description
+| ------| -- |-- |
+| `columns`| {String: [DbColumn](DbColumn)} Object| data columns definitions
+| `pk` | [`String`] | the list of column names composing the primary key. For a SQL view, `pk` has to physical sense, but still worth declaring to be used with [DbReference](DbReference).
+
+# Constructor
+```js
+new DbView ({columns, pk})
+```
