@@ -1,4 +1,4 @@
-* [DbRelation](DbRelation): [DbTable](DbTable)
+* [DbRelation](DbRelation): [DbTable](DbTable), [DbView](DbView)
   * [DbColumn](DbColumn)
     * [DbReference](DbReference)
 * [DbObjectMerger](DbObjectMerger)
