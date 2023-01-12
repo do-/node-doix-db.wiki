@@ -1,4 +1,4 @@
-`DbObjectMerger` is an [ObjectMerger](https://github.com/do-/node-doix/wiki/ObjectMerger) descendant designed for merging database object definitions.
+`DbObjectMerger` is an [ObjectMerger](https://github.com/do-/node-doix/wiki/ObjectMerger) descendant used by [DbObjectMap](DbObjectMap) for merging complete database object definitions from their distinct parts presented as files subject to [require](https://nodejs.org/dist/latest/docs/api/modules.html#requireid).
 
 It only overrides the `add (a, b, k)` method for the sole case `k === 'pk'` (meaning [primary key](https://en.wikipedia.org/wiki/Primary_key)): if `a` and `b` are both defined, 
 * either they must be [deep strict equal](https://nodejs.org/docs/latest/api/util.html#utilisdeepstrictequalval1-val2) 
