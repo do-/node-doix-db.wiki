@@ -1,3 +1,3 @@
-`DbObjectMap` is a [ModuleMap](https://github.com/do-/node-doix/wiki/ModuleMap) descendant representing a collection of [DbRelation](https://github.com/do-/node-doix-db/wiki/DbRelation)s ([DbTable](DbTable)s, [DbView](DbView)s) and other database objects:
+`DbObjectMap` is a [ModuleMap](https://github.com/do-/node-doix/wiki/ModuleMap) descendant representing a collection of [DbRelation](https://github.com/do-/node-doix-db/wiki/DbRelation)s ([DbTable](DbTable)s, [DbView](DbView)s):
 * [merged](DbObjectMerger) from parts presented as distinct [modules](https://nodejs.org/dist/latest/docs/api/modules.html#requireid);
 * and then converted to instances of [appropriated](DbObjectTypeDetector) classes.
