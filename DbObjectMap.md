@@ -1,0 +1,1 @@
+`DbObjectMap` is a [ModuleMap](https://github.com/do-/node-doix/wiki/ModuleMap) descendant representing a collection of [DbRelation](https://github.com/do-/node-doix-db/wiki/DbRelation)s ([DbTable](https://github.com/do-/node-doix-db/wiki/DbTable)s, [DbView](https://github.com/do-/node-doix-db/wiki/DbView)s) and other database objects.
