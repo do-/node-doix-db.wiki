@@ -7,7 +7,7 @@
 | `columns`| {String: [DbColumn](DbColumn)} Object| data columns definitions
 | `pk` | [`String`] | the list of column names composing the primary key. 
 
-For a SQL view, `pk` has to physical sense, but still worth declaring to be used with [DbReference](DbReference).
+For a SQL view, `pk` has to physical sense, but still worth declaring as a logical metadata, e. g. for the view to be used as a [DbReference](DbReference) target.
 
 # Constructor
 ```js
