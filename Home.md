@@ -3,4 +3,5 @@
     * [DbReference](DbReference)
 * [DbObjectMap](DbObjectMap)
   * [DbObjectMerger](DbObjectMerger)
+  * [DbObjectTypeDetector](DbObjectTypeDetector)
 * [DbEventLogger](DbEventLogger)
