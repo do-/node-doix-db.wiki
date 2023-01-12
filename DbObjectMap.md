@@ -15,8 +15,8 @@ const myDbObjectMap = new DbObjectMap ({
   },
 // ext: '.js',
 // watch: false,
-// merger: new myDbObjectMerger (someOptions)
-// detector: new myDbObjectTypeDetector (mayBeSomeOptions)
+// merger: new myDbObjectMerger (someMergingOptions)
+// detector: new myDbObjectTypeDetector (someTypeDetectingOptions)
 })
 ```
 The only parameter here is a bag of options where:
