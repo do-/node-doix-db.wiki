@@ -1,5 +1,6 @@
 * [DbRelation](DbRelation): [DbTable](DbTable), [DbView](DbView)
   * [DbColumn](DbColumn)
     * [DbReference](DbReference)
-* [DbObjectMerger](DbObjectMerger)
+* [DbObjectMap](DbObjectMap)
+  * [DbObjectMerger](DbObjectMerger)
 * [DbEventLogger](DbEventLogger)
