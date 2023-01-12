@@ -1,6 +1,7 @@
 `DbRelation` describing a database object good for direct (without applying arguments etc.) mention in the `FROM` clause of a `SELECT` SQL statement, such as:
 * [DbTable](DbTable);
 * [DbView](DbView);
+
 and, possibly other similar things.
 
 # Properties
