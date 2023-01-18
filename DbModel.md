@@ -25,5 +25,5 @@ const myModel = new DbModel ({
 | `map` | [DbObjectMap](DbObjectMap) | Collection of [DbRelation](DbRelation)s of the database described
 
 # Methods
-## load ()
-Just calls `map.load ()`.
+## loadModules ()
+This synchronous method load database object definitions given as modules. Basically calls `map.load ()`.
