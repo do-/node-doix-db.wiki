@@ -23,3 +23,7 @@ const myModel = new DbModel ({
 | Name | Type | Description
 | ------| -- |-- |
 | `map` | [DbObjectMap](DbObjectMap) | Collection of [DbRelation](DbRelation)s of the database described
+
+# Methods
+## load ()
+Just calls `map.load ()`.
