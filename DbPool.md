@@ -1,0 +1,1 @@
+`DbPool` is a [ResourcePool](https://github.com/do-/node-doix/wiki/ResourcePool) representing a  source of connections to a database.
