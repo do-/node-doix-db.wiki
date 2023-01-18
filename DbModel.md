@@ -2,27 +2,29 @@
 
 # Constructor
 
-The only parameter is passed directly to [DbObjectMap](DbObjectMap).
+The only parameter, the bag of options, is mostly passed to [DbObjectMap](DbObjectMap), except for the `db` option stored as an eponymous property.
 
 ```js
+const myDB = // initialize connection
 const myModel = new DbModel ({
+  db: myDB,
   dir: {
     root: ['/opt/myProject'], 
 //    filter: (str, arr) => arr.at (-2) === 'Model', // **/Model/*
-//    live: false,
   },
 // ext: '.js',
-// watch: false,
 // merger: new myDbObjectMerger (someMergingOptions)
 // detector: new myDbObjectTypeDetector (someTypeDetectingOptions)
 })
 ```
 
-# Properties
+If `db` is set, the model injects there a reference to itself: `myModel.db.model === myModel`.
 
+# Properties
 | Name | Type | Description
 | ------| -- |-- |
 | `map` | [DbObjectMap](DbObjectMap) | Collection of [DbRelation](DbRelation)s of the database described
+| `db` | [DbPool](DbPool) | Source of physical connections to the database
 
 # Methods
 ## loadModules ()
