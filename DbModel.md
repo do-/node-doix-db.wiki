@@ -1,4 +1,4 @@
-`DbModel` is an object representing the logical structure of a database. As of this writing, this is only a container for a [DbObjectMap](DbObjectMap).
+`DbModel` is an object representing the logical structure of a database.
 
 # Constructor
 
