@@ -16,14 +16,12 @@ const myDbObjectMap = new DbObjectMap ({
 // ext: '.js',
 // watch: false,
 // merger: new myDbObjectMerger (someMergingOptions)
-// detector: new myDbObjectTypeDetector (someTypeDetectingOptions)
 })
 ```
 The only parameter here is a bag of options where:
 * `dir`, `ext`, and `watch` are passed to the [ModuleLoader](ModuleLoader) constructor, which result is stored as the `loader` property;
-* these two options are stored as is:
+* these option is stored as is:
   * `merger`, a new [DbObjectMerger](DbObjectMerger) by default;
-  * `detector`, a new [DbObjectTypeDetector](DbObjectTypeDetector) by default.
 
 # Methods
 ## load ()
