@@ -35,7 +35,17 @@ If `db` is set, the model injects there a reference to itself: `myModel.db.model
 
 # Methods
 ## loadModules
-This synchronous method loads the database object definitions given as module files. Basically calls `map.load ()`. At the end, emits the `'modules-loaded'` event which, by default, leds to invoking [`createObjects ()`](#createObjects).
+This synchronous method loads the database object definitions given as module files. Basically calls `map.load ()`. At the end, emits the `'modules-loaded'` event.
+
+At this stage, `this.map` is filled up with database object definitions presented as plain objects.
+
+By default, emitting `'modules-loaded'` leads to invoking [`createObjects ()`](#createObjects).
 
 ## createObjects
-This synchronous method 
+This synchronous method scans `this.map`, invokes `detector.getClass ()` for each value found and replaces it with the new instance of the class obtained for which the former value (plain object) is passed as an argument to the constructor.
+
+So, for example, `{columns, pk}` objects become [DbTable](DbTable) instances, with [DbColumn](DbColumn) definitions parsed from DSL sources.
+
+For each object created, the `name` proprty is injected, same as the key in the `map`.
+
+At the end, emits the `'objects-created'` event.
