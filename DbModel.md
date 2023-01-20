@@ -44,7 +44,7 @@ By default, emitting `'modules-loaded'` leads to invoking [`createObjects ()`](#
 ## createObjects
 This synchronous method scans `this.map`, invokes `detector.getClass ()` for each value found and replaces it with the new instance of the class obtained for which the former value (plain object) is passed as an argument to the constructor.
 
-So, for example, `{columns, pk}` objects become [DbTable](DbTable) instances, with [DbColumn](DbColumn) definitions parsed from DSL sources.
+So, for example, `{columns, pk}` objects become [DbTable](DbTable) instances, with [DbColumn](DbColumn) definitions [parsed](DbColumn#parse-) from DSL sources.
 
 For each object created, the `name` proprty is injected, same as the key in the `map`.
 
