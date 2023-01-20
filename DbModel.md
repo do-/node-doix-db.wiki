@@ -35,7 +35,7 @@ If `db` is set, the model injects there a reference to itself: `myModel.db.model
 
 # Methods
 ## loadModules
-This synchronous method load database object definitions given as modules. Basically calls `map.load ()`.
+This synchronous method loads the database object definitions given as module files. Basically calls `map.load ()`. At the end, emits the `'modules-loaded'` event which, by default, leds to invoking [`createObjects ()`](#createObjects).
 
 ## createObjects
 This synchronous method 
