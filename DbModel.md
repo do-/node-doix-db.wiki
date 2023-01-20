@@ -2,7 +2,7 @@
 
 # Constructor
 
-The only parameter, the bag of options, is mostly passed to [DbObjectMap](DbObjectMap), except for the `db` option stored as an eponymous property.
+The only parameter, the bag of options, is mostly passed to [DbObjectMap](DbObjectMap), except for `db` and `detector` options stored as eponymous properties.
 
 ```js
 const myDB = // initialize connection
@@ -24,6 +24,7 @@ If `db` is set, the model injects there a reference to itself: `myModel.db.model
 | Name | Type | Description
 | ------| -- |-- |
 | `map` | [DbObjectMap](DbObjectMap) | Collection of [DbRelation](DbRelation)s of the database described
+| `detector` | [DbObjectTypeDetector](DbObjectTypeDetector) | 
 | `db` | [DbPool](DbPool) | Source of physical connections to the database
 
 # Methods
