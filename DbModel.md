@@ -27,6 +27,12 @@ If `db` is set, the model injects there a reference to itself: `myModel.db.model
 | `detector` | [DbObjectTypeDetector](DbObjectTypeDetector) | Provider of the `getClass ()` method used to guess the DB object type (like [DbTable](DbTable) or [DbView](DbView)) by the corresponding POJO definition.
 | `db` | [DbPool](DbPool) | Source of physical connections to the database
 
+# Events
+| Name | AKA | Description |
+| ---- | ----| ----------  |
+`'modules-loaded'` | `DbModel.EV_MODULES_LOADED` | Emitted by `loadModules ()` after [`this.map`](DbObjectMap) is completely loaded with values [merged](DbObjectMerger). By default, the `createObjects ()` invoker is subscribed here.
+`'objects-created'` | `DbModel.EV_OBJECTS_CREATED` | Emitted at end of `createObjects ()`.
+
 # Methods
 ## loadModules ()
 This synchronous method load database object definitions given as modules. Basically calls `map.load ()`.
