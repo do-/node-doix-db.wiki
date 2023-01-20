@@ -1,4 +1,4 @@
-`DbLang` is a base class containing a collection of methods for generating/transforming SQL/DML/ DDL statements.
+`DbLang` is a base class containing a collection of methods for generating/transforming texts in SQL (DML, DDL) and, possibly, other database related programming languages.
 
 Methods of this class have no access to any database on their own, they deal with command texts only.
 
