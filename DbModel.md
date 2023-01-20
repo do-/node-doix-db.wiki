@@ -24,7 +24,7 @@ If `db` is set, the model injects there a reference to itself: `myModel.db.model
 | Name | Type | Description
 | ------| -- |-- |
 | `map` | [DbObjectMap](DbObjectMap) | Collection of [DbRelation](DbRelation)s of the database described
-| `detector` | [DbObjectTypeDetector](DbObjectTypeDetector) | 
+| `detector` | [DbObjectTypeDetector](DbObjectTypeDetector) | Provider of the `getClass ()` method used to guess the DB object type (like [DbTable](DbTable) or [DbView](DbView)) by the corresponding POJO definition.
 | `db` | [DbPool](DbPool) | Source of physical connections to the database
 
 # Methods
