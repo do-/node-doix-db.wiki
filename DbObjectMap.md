@@ -27,9 +27,7 @@ The only parameter here is a bag of options where:
 ## load ()
 This method scans through `loader.requireAll ()` result and for each `[name, module]` pair obtained:
 * stores it by calling `set (name, module)` (with merging, see below);
-* finally:
-  * emits the `complete` event by means of [`merger`](ObjectMerger) for each existing entry;
-  * replaces each value `v` with a new instance of a class chosen with `detector.getClass (v)`.
+* finally, emits the `complete` event by means of [`merger`](ObjectMerger) for each existing entry.
 
 ## set (key, value)
 The standard [set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/set) method is rewritten so for an existing `key`, the new `value` is [`merged`](DbObjectMerger) into the old one instead of overwriting it.
