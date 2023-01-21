@@ -13,13 +13,5 @@ For a given object `o` with a string property `name`, sets two properties:
 * `schemaName`: the part of `name` from the start to the first `'.'` character, or `null` if no `'.'` found;
 * `localName`: the part of `name` from the first `'.'` character to the end, or `name` if no `'.'` found.
 
-## `adjustDbObject`
-For a given object [DbObject](DbObject) `o`, calculates all common parts used in SQL, DDL statements such as fully qualified names, type definitions etc.
-
-## `adjustDbColumnName`
-For a given [DbColumn](DbColumn), sets its `qName` as `quoteName (name)`
-
-## `adjustDbObjectName`
-For a given object [DbObject](DbObject) `o`:
-* sets `schemaName` and `localName` by calling `splitName (o)`
-* sets `qName` as `[quoteName (schemaName) + '.' +] quoteName (localName)`
+## `getDbObjectName`
+For a given object [DbObject](DbObject) `o`, returns `[quoteName (schemaName) + '.' +] quoteName (localName)`.
