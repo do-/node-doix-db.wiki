@@ -3,7 +3,8 @@
 # Properties
 | Name | Type | Description
 | ------| -- |-- |
-| `name`| `String` | name of this object in the database and in the containing [DbObjectMap](DbObjectMap)
+| `name`| `String` | local logical name of this object in the database and in the containing [DbObjectMap](DbObjectMap)
+| `qName`| `String` | fully qualified and quoted name of the object safe to be interpolated in SQL, DDL etc. Set by a [DbLang](DbLang) descendant
 
 # Constructor
 This class is considered abstract, so the constructor
