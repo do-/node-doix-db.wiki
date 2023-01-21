@@ -1,7 +1,6 @@
-`DbRelation` is a class describing a database object good for direct (without applying arguments etc.) mention in the `FROM` clause of a `SELECT` SQL statement, such as:
+`DbRelation` is a [DbObject](DbObject) descendant describing a database table like object: a named collection of strictly structured records good to mention in the `FROM` clause of a `SELECT` SQL statement, such as:
 * [DbTable](DbTable);
 * [DbView](DbView);
-
 and, possibly other similar things.
 
 # Properties
@@ -14,7 +13,7 @@ and, possibly other similar things.
 # Constructor
 This class is considered abstract, so the constructor
 ```js
-new DbRelation ({columns, pk})
+new DbRelation ({name, columns, pk})
 ```
 should never be called explicitly.
 
