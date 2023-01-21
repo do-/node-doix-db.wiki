@@ -3,7 +3,9 @@
 # Properties
 | Name | Type | Description
 | ------| -- |-- |
-| `name`| `String` | local logical name of this object in the containing [DbObjectMap](DbObjectMap)
+| `name`| `String` | logical name of this object in the containing [DbObjectMap](DbObjectMap). May have the `${schemaName}.${localName}` format.
+| `schemaName`| `String` | Part of `name` from the beginning to the first `'.'` char, or `null`.
+| `localName`| `String` | Part of `name` from the first `'.'` char to the end, or the copy of `name`.
 | `qName`| `String` | fully qualified and quoted name of the object safe to be interpolated in SQL, DDL etc. Set by a [DbLang](DbLang) descendant
 
 # Constructor
@@ -14,5 +16,6 @@ new DbObject ({name})
 should never be called explicitly.
 
 In the base implementation, it just:
-* checks `name` for being a non empty string and
+* checks `name` for being a non empty string,
+* splits it into `schemaName` and `localName` and
 * copies all properties from the given argument to `this`.
