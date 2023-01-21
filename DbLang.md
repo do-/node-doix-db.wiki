@@ -5,18 +5,18 @@ Descendants of this class should correspond to specific SQL dialects and, possib
 An instance of `DbLang` or its descendant must be available as `.lang` property of each [DbPool](DbPool).
 
 # Methods
-## `quoteName (name)`
+## `quoteName`
 Quotes the given `name` according to [ANSI SQL-99](https://github.com/ronsavage/SQL/blob/master/sql-99.bnf) standard: with double quotes.
 
-## `splitName (o)`
+## `splitName`
 For a given object `o` with a string property `name`, sets two properties:
 * `schemaName`: the part of `name` from the start to the first `'.'` character, or `null` if no `'.'` found;
 * `localName`: the part of `name` from the first `'.'` character to the end, or `name` if no `'.'` found.
 
-## `adjustDbObject (o)`
+## `adjustDbObject`
 For a given object [DbObject](DbObject) `o`, calculates all common parts used in SQL, DDL statements such as fully qualified names, type definitions etc.
 
-## `adjustDbObjectName (o)`
+## `adjustDbObjectName`
 For a given object [DbObject](DbObject) `o`:
 * sets `schemaName` and `localName` by calling `splitName (o)`
 * sets `qName` as `[quoteName (schemaName) + '.' +] quoteName (localName)`
