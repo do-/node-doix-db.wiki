@@ -19,3 +19,9 @@ In the base implementation, it just:
 * checks `name` for being a non empty string,
 * splits it into `schemaName` and `localName` and
 * copies all properties from the given argument to `this`.
+
+# Methods
+## setLang
+With the given [DbLang](DbLang) `lang`, calculates all properties specific to this language/dialect.
+
+In the base implementation, sets the `qName` calculated as [`lang.getDbObjectName (this)`](DbLang#getdbobjectname).
