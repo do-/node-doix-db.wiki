@@ -14,3 +14,6 @@ Returns the database object class based on the content of the provided plain obj
 * returns [DbView](DbView) if the `sql` property is present;
 * returns [DbTable](DbTable) otherwise.
 
+## `create (o)`
+
+Returns the new instance of a class `getClass (o)` with `(o)` passed to the constructor.
