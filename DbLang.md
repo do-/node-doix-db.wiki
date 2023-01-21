@@ -7,3 +7,8 @@ An instance of `DbLang` or its descendant must be available as `.lang` property 
 # Methods
 ## `quoteName (name)`
 Quotes the given `name` according to [ANSI SQL-99](https://github.com/ronsavage/SQL/blob/master/sql-99.bnf) standard: with double quotes.
+
+## `splitName (o)`
+For a given object `o` with a string property `name`, sets two properties:
+* `schemaName`: the part of `name` from the start to the first `'.'` character, or `null` if no `'.'` found;
+* `localName`: the part of `name` from the first `'.'` character to the end, or `name` if no `'.'` found.
