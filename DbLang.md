@@ -16,12 +16,6 @@ For a given object `o` with a string property `name`, sets two properties:
 ## `adjustDbObject`
 For a given object [DbObject](DbObject) `o`, calculates all common parts used in SQL, DDL statements such as fully qualified names, type definitions etc.
 
-## `adjustDbRelation`
-Part of `adjustDbObject` specific for [DbRelation](DbRelation): calls `adjustDbColumn` for each of the `columns`.
-
-## `adjustDbColumn`
-For a given [DbColumn](DbColumn), calculates all common parts used in SQL, DDL statements such as fully qualified name, type definition etc.
-
 ## `adjustDbColumnName`
 For a given [DbColumn](DbColumn), sets its `qName` as `quoteName (name)`
 
