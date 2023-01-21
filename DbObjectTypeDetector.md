@@ -1,4 +1,4 @@
-`DbObjectTypeDetector` is a helper object used by [DbModel](DbModel) for choosing the class to instantiate based on the content of loaded modules.
+`DbObjectTypeDetector` is a helper object used by [DbModel](DbModel) for instantiating parts of the model based on plain objects loaded as modules.
 
 # Constructor
 
