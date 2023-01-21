@@ -4,7 +4,8 @@
 | Name | Type | Description
 | ------| -- |-- |
 | `relation`| [DbRelation](DbRelation)| Table, view etc. which this column belongs to|
-| `name` | `String` | Name (identifier) of this column
+| `name` | `String` | Logical name (identifier) of this column
+| `qName` | `String` | Quoted name of this column, good for SQL (DDL etc.)
 | `comment` | `String` | Comment for this column
 | `type` | `String` | Name of the data type
 | `size` | `int` | Maximum size of the data (length for VARCHAR, precision for DECIMAL etc.). The exact meaning (units etc.) and the mere existence meaning depends of the `type`. 
