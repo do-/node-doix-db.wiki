@@ -6,7 +6,8 @@ and, possibly other similar things.
 # Properties
 | Name | Type | Description
 | ------| -- |-- |
-| `name`| `String` | name of this relation in the database and in the containing [DbObjectMap](DbObjectMap)
+| `name`| `String` | local logical name of this relation in the containing [DbObjectMap](DbObjectMap)
+| `qName`| `String` | fully qualified and quoted name of the object safe to be interpolated in SQL, DDL etc. Set by a [DbLang](DbLang) descendant
 | `columns`| {String: [DbColumn](DbColumn)} Object| data columns definitions
 | `pk` | [`String`] | the list of column names composing the primary key
 
