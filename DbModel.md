@@ -24,6 +24,7 @@ If `db` is set, the model injects there a reference to itself: `myModel.db.model
 | ------| -- |-- |
 | `map` | [DbObjectMap](DbObjectMap) | Collection of [DbRelation](DbRelation)s of the database described
 | `db` | [DbPool](DbPool) | Source of physical connections to the database
+| `lang` | [DbLang](DbLang) | Normally, a copy of `db.lang` made by `loadModules ()`
 
 # Events
 | Name | AKA | Description |
