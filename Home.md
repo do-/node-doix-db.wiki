@@ -5,7 +5,6 @@
         * [DbColumn](DbColumn)
           * [DbReference](DbReference)
     * [DbObjectMerger](DbObjectMerger)
-  * [DbObjectTypeDetector](DbObjectTypeDetector)
 * [DbPool](DbPool)
   * [DbLang](DbLang)
   * [DbEventLogger](DbEventLogger)
