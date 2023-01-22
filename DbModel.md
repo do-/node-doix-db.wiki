@@ -34,6 +34,9 @@ If `db` is set, the model injects there a reference to itself: `myModel.db.model
 `'objects-created'` | `DbModel.EV_OBJECTS_CREATED` | Emitted at end of [`createObjects ()`](#createObjects).
 
 # Methods
+## allInstancesOf
+For a given [DbObject](DbObject) descendant class, this generator lists all objects contained in the `.map` being instances of this class.
+
 ## loadModules
 This synchronous method loads the database object definitions given as module files. Basically calls `map.load ()`. At the end, emits the `'modules-loaded'` event.
 
