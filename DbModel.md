@@ -2,7 +2,7 @@
 
 # Constructor
 
-The only parameter, the bag of options, is mostly passed to [DbObjectMap](DbObjectMap), except for `db` and `detector` options stored as eponymous properties.
+The only parameter, the bag of options, is mostly passed to [DbObjectMap](DbObjectMap), except for `db` option stored as eponymous property.
 
 ```js
 const myDB = // initialize connection
@@ -14,7 +14,6 @@ const myModel = new DbModel ({
   },
 // ext: '.js',
 // merger: new myDbObjectMerger (someMergingOptions)
-// detector: new myDbObjectTypeDetector (someTypeDetectingOptions)
 })
 ```
 
@@ -24,7 +23,6 @@ If `db` is set, the model injects there a reference to itself: `myModel.db.model
 | Name | Type | Description
 | ------| -- |-- |
 | `map` | [DbObjectMap](DbObjectMap) | Collection of [DbRelation](DbRelation)s of the database described
-| `detector` | [DbObjectTypeDetector](DbObjectTypeDetector) | Provider of the `getClass ()` method used to guess the DB object type (like [DbTable](DbTable) or [DbView](DbView)) by the corresponding POJO definition.
 | `db` | [DbPool](DbPool) | Source of physical connections to the database
 
 # Events
@@ -43,7 +41,7 @@ At this stage, `this.map` is filled up with database object definitions presente
 By default, emitting `'modules-loaded'` leads to invoking [`createObjects ()`](#createObjects).
 
 ## createObjects
-This synchronous method scans `this.map`, invokes `detector.getClass ()` for each value found and replaces it with the new instance of the class obtained for which the former value (plain object) is passed as an argument to the constructor.
+This synchronous method scans `this.map`, invokes `lang.getDbObjectClass ()` for each value found and replaces it with the new instance of the class obtained for which the former value (plain object) is passed as an argument to the constructor.
 
 So, for example, `{columns, pk}` objects become [DbTable](DbTable) instances, with [DbColumn](DbColumn) definitions [parsed](DbColumn#parse-) from DSL sources.
 
