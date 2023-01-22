@@ -1,10 +1,14 @@
-`DbLang` is a base class containing a collection of methods for generating/transforming texts in SQL (DML, DDL etc.) 
+`DbLang` is a base class for representing different dialects of SQL and, possibly, other database programming languages.
 
-Descendants of this class should correspond to specific SQL dialects and, possibly, other database related programming languages.
-
-An instance of `DbLang` or its descendant must be available as `.lang` property of each [DbPool](DbPool).
+An instance of `DbLang` or its descendant must be available as the `.lang` property of each [DbPool](DbPool) and each [DbModel](DbModel).
 
 # Methods
+## `getDbObjectClass`
+Implements the [duck typing](https://en.wikipedia.org/wiki/Duck_typing), like: "if it has columns and SQL source, it's a view". For a given plain Object `o`, returns a [DbObject](DbObject) class descendant to be instantiated with `o`. In the base version:
+* if `o` has no `columns` property, throws an error;
+* if `o` has the `sql` property, returns [DbView](DbView);
+* otherwise, returns [DbTable](DbTable).
+
 ## `quoteName`
 Quotes the given `name` according to [ANSI SQL-99](https://github.com/ronsavage/SQL/blob/master/sql-99.bnf) standard: with double quotes.
 
