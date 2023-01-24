@@ -7,6 +7,7 @@
 | `name` | `String` | Logical name (identifier) of this column
 | `qName` | `String` | Quoted name of this column, good for SQL (DDL etc.)
 | `comment` | `String` | Comment for this column
+| `reference` | [DbReference](DbReference) | (if present)
 | `type` | `String` | Name of the data type
 | `typeDim` | `String` | `${type}[(${size}[,${scale}])]`
 | `size` | `int` | Maximum size of the data (length for VARCHAR, precision for DECIMAL etc.). The exact meaning (units etc.) and the mere existence meaning depends of the `type`. 
@@ -80,5 +81,6 @@ With the given [DbLang](DbLang) `lang`, calculates all properties specific to th
 
 In the base implementation:
 * sets `qName` to [`lang.quoteName (this.name)`](DbLang#quotename);
-* resets `type` to [`lang.getCanonicalTypeName (this.type)`](DbLang#getcanonicaltypename);
-* sets `typeDim` to [`lang.getDbColumnTypeDim (this)`](DbLang#getdbcolumntypedim).
+* if `type` is defined (which is not the case with `reference`):
+  * resets `type` to [`lang.getCanonicalTypeName (this.type)`](DbLang#getcanonicaltypename);
+  * sets `typeDim` to [`lang.getDbColumnTypeDim (this)`](DbLang#getdbcolumntypedim).
