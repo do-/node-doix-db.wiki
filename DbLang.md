@@ -14,3 +14,6 @@ Quotes the given `name` according to [ANSI SQL-99](https://github.com/ronsavage/
 
 ## `getDbObjectName`
 For a given object [DbObject](DbObject) `o`, returns `[quoteName (schemaName) + '.' +] quoteName (localName)`.
+
+## `getDbColumnTypeDim`
+For a given object [DbColumn](DbColumn) `col`, returns `${col.type}[(${col.size}[,${col.scale}])]`.
