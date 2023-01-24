@@ -3,6 +3,10 @@
 An instance of `DbLang` or its descendant must be available as the `.lang` property of each [DbPool](DbPool) and each [DbModel](DbModel).
 
 # Methods
+
+## `genCreateMockView`
+For a given object [DbView](DbView) `view`, returns the `CREATE VIEW ...` statement text describing a view containing all `view.columns` and exactly one row with all `NULL` values.
+
 ## `getCanonicalTypeName`
 For a given string `type` representing some name of data type acceptable by the database product, must return a unique name for all aliases of this type. For example, if `DECIMAL` and `NUMERIC` mean the same thing, it must return either `'DECIMAL'` or `'NUMERIC'` for both.
 
