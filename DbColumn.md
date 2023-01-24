@@ -78,4 +78,6 @@ Parses `this.type` into `this.type` per se, `this.size` and `this.scale`. Used b
 ## setLang
 With the given [DbLang](DbLang) `lang`, calculates all properties specific to this language/dialect.
 
-In the base implementation, sets the `qName` calculated as [`lang.quoteName (this.name)`](DbLang#quotename).
+In the base implementation:
+* sets the `qName` calculated as [`lang.quoteName (this.name)`](DbLang#quotename);
+* sets the `typeDim` calculated as [`lang.getDbColumnTypeDim (this)`](DbLang#getdbcolumntypedim);
