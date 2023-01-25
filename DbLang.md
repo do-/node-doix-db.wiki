@@ -1,4 +1,6 @@
-`DbLang` is a base class for representing different dialects of SQL and, possibly, other database programming languages.
+`DbLang` is the common ancestor for classes representing different dialects of SQL and, possibly, other database programming languages.
+
+The base implementation follows [ANSI SQL](https://github.com/ronsavage/SQL).
 
 An instance of `DbLang` or its descendant must be available as the `.lang` property of each [DbPool](DbPool) and each [DbModel](DbModel).
 
