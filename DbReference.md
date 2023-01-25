@@ -6,11 +6,14 @@ For other table like objects (SQL views etc.) foreign keys may not be available,
 
 # Properties
 
-| Name | Type | Description
-| ------| -- |-- |
+| Name | Type | Description | Note
+| ------ | -- | -- | -- |
 | `column` | [DbColumn](DbColumn) | parent to this reference
 | `targetRelationName` | `String` | Name of the relation targeted by this reference 
-| `on` | `Object` | Actions to use by the foreign key
+| `targetRelation` | [DbRelation](DbRelation) | The relation targeted by this reference | fetched by `targetRelationName`
+| `targetColumnName` | `String` | Name of the column targeted by this reference | inferred by `targetRelation.pk`
+| `targetColumn` | [DbColumn](DbColumn) | The column targeted by this reference | fetched by `targetColumnName`
+| `on` | `Object` | Actions to use by the foreign key 
 | `on.DELETE` | `String` | Action for the the foreign key's `ON DELETE` clause
 
 # Domain-specific language
