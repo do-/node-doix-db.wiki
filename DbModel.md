@@ -30,8 +30,9 @@ If `db` is set, the model injects there a reference to itself: `myModel.db.model
 | Name | AKA | Description |
 | ---- | ----| ----------  |
 `'modules-loaded'` | `DbModel.EV_MODULES_LOADED` | Emitted by [`loadModules ()`](#loadModules) after [`this.map`](DbObjectMap) is completely loaded with values [merged](DbObjectMerger). By default, the [`createObjects ()`](#createObjects) invoker is subscribed here.
-`'object-created'` | `DbModel.EV_OBJECT_CREATED` | Emitted for each object created during [`createObjects ()`](#createObjects). If `db` is set for the model, [`db.lang.adjustdbobject ()`](DbLang#adjustdbobject) is subscribed here.
-`'objects-created'` | `DbModel.EV_OBJECTS_CREATED` | Emitted at end of [`createObjects ()`](#createObjects).
+`'object-created'` | `DbModel.EV_OBJECT_CREATED` | Emitted for each object created during [`createObjects ()`](#createObjects).  [`DbObject.setLang ()`](https://github.com/do-/node-doix-db/wiki/DbObject#setlang) is subscribed here.
+`'objects-created'` | `DbModel.EV_OBJECTS_CREATED` | Emitted at end of [`createObjects ()`](#createObjects). By default, the [`resolveReferences ()`](#resolveReferences) invoker is subscribed here.
+
 
 # Methods
 ## allInstancesOf
@@ -52,3 +53,6 @@ So, for example, `{columns, pk}` objects become [DbTable](DbTable) instances, wi
 For each object created, the `name` proprty is injected, same as the key in the `map`.
 
 At the end, emits the `'objects-created'` event.
+
+## resolveReferences
+This synchronous method scans `this.map` for [DbRelation](DbRelation) instances and completes initialization of [DbReference](DbReference)s of their `columns` by setting `targetRelation` / `targetColumnName` / `targetColumn` and copying `targetColumn.type` to the cost column type.
