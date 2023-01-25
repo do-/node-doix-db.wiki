@@ -9,7 +9,7 @@ For other table like objects (SQL views etc.) foreign keys may not be available,
 | Name | Type | Description
 | ------| -- |-- |
 | `column` | [DbColumn](DbColumn) | parent to this reference
-| `relation` | `String` | Name of the relation targeted by this reference 
+| `targetRelationName` | `String` | Name of the relation targeted by this reference 
 | `on` | `Object` | Actions to use by the foreign key
 | `on.DELETE` | `String` | Action for the the foreign key's `ON DELETE` clause
 
@@ -20,7 +20,7 @@ reference ::= "(" on_delete? relation ")"
 on_delete ::= ("-" | "~")
 ```
 where
-* `relation` must be the name of some relation in the same database as the containing column's table;
+* `targetRelationName` must be the name of some relation in the same database as the containing column's table;
 * `on_delete` is translated to `on.DELETE` as
   * `CASCADE` for `"-"`
   * `SET DEFAULT` for `"~"` when the parent column has a default value;
