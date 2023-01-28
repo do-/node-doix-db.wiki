@@ -1,0 +1,1 @@
+`DbQueryTable` is a class representing a part of the [DbQuery](DbQuery)'s `FROM` clause.
