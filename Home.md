@@ -1,3 +1,4 @@
+* [DbLang](DbLang)
 * [DbModel](DbModel)
   * [DbObjectMap](DbObjectMap)
     * [DbObject](DbObject)
@@ -6,5 +7,4 @@
           * [DbReference](DbReference)
     * [DbObjectMerger](DbObjectMerger)
 * [DbPool](DbPool)
-  * [DbLang](DbLang)
   * [DbEventLogger](DbEventLogger)
