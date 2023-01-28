@@ -7,6 +7,7 @@
           * [DbReference](DbReference)
     * [DbObjectMerger](DbObjectMerger)
 * [DbQuery](DbQuery)
+  * [DbQueryColumn](DbQueryColumn)
   * [DbQueryTable](DbQueryTable)
 * [DbPool](DbPool)
   * [DbEventLogger](DbEventLogger)
