@@ -1,0 +1,1 @@
+`DbQueryColumn` is a class representing a column present in the [DbQuery](DbQuery)'s SELECT, WHERE or ORDER BY clauses.
