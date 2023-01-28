@@ -1,0 +1,1 @@
+`DbQuery` is a class representing a query to a database which structure is described by [DbModel](DbModel). It uses some basic SQL concepts, but corresponds to its very limited subset. The purpose of `DbQuery` objects is to facilitate the SQL generation in simple cases.
