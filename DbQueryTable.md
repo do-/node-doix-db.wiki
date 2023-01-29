@@ -26,7 +26,7 @@ Although it's called _"...Table"_, as in SQL-92 [_"table reference"_](https://gi
 ### Options
 | Name | Type | Description
 | ------ | -- | -- |
-| `alias` | `String` | The name of this table in this query (defaults to `expr` if it's a `relation` name)
+| `as` | `String` | The name of this table in this query (defaults to `expr` if it's a `relation` name)
 | `columns` | `[String]` | The list of column names to select from the `relation`. If undefined, means all columns (as in `SELECT *`). Zero length array means no column must be selected from this table (it's joined only to filter data)
 | `join` | String | for tables other than `query.tables [0]`, 'LEFT' by default
 | `on` | String | the join condition or an argument to derive it
