@@ -7,6 +7,7 @@
 | `expr` | String | The expression to be selected (left to the `AS` keyword in the `SELECT` clause)
 | `alias` | String | The name of this column in the resulting dataset (right to the `AS` keyword in the `SELECT` clause)
 | `qName` | String | Copy of `alias`, safely quoted for interpolation in SQL
+| `desc` | Boolean | If `true` and this column is included in the [DbQuery](DbQuery)'s `order` list, the corresponding `expr` in the `ORDER BY` will be followed by the `DESC` keyword.
 
 # Constructor
 
