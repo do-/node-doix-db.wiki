@@ -7,3 +7,11 @@
 | `expr` | String | The expression to be selected (left to the `AS` keyword in the `SELECT` clause)
 | `alias` | String | The name of this column in the resulting dataset (right to the `AS` keyword in the `SELECT` clause)
 | `qName` | String | Copy of `alias`, safely quoted for interpolation in SQL
+
+# Constructor
+
+```js
+const myColumn = new DbQueryColumn (myQuery, 'NOW()', 'time_stamp')
+```
+
+For [DbRelation](DbRelation) columns described in the [DbModel](DbModel), the [DbColumn.toQueryColumn](DbColumn#toquerycolumn) convenience method is provided.
