@@ -43,3 +43,9 @@ Returns an [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Refer
 const params = myQuery.toParamsSql (), sql = params.pop ()
 const records = myDb.getArray (sql, params)
 ```
+
+## toQueryCount
+Returns a copy of this query where:
+* the only column is `{expr: 'COUNT(*)', alias: 'cnt'}`;
+* all tables with LEFT join are removed;
+* the `order` list is empty.
