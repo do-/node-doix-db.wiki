@@ -8,3 +8,10 @@
 | `columns` | [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) String => [DbQueryColumn](DbQueryColumn) | all data columns processed by this query (the SELECT clause)
 | `tables` | [[DbQueryTable](DbQueryTable)] | the sequence of tables or similar objects for the FROM clause
 | `order` | [[DbQueryColumn](DbQueryColumn)] | the sequence of columns constituting the ORDER BY clause
+
+# Constructor
+Not to be invoked directly. Call [DbModel#createQuery](DbModel#createquery) instead:
+
+```js
+const myQuery = myModel.createQuery ()
+```
