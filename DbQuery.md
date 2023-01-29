@@ -28,7 +28,7 @@ Creates a new [DbQueryTable](DbQueryTable) and adds it to the `tables` list.
 Adds an existing [DbQueryColumn](DbQueryColumn) to the `order` list setting the `desc` property.
 
 ## toParamsSql ()
-Returns an Array of parameters with the SQL text appended to the end of it.
+Returns an [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array) of parameters with the SQL text appended to the end of it.
 ```js
 const params = myQuery.toParamsSql (), sql = params.pop ()
 const records = myDb.getArray (sql, params)
