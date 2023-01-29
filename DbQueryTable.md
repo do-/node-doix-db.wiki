@@ -7,10 +7,10 @@ Although it's called "...Table" and, in simple case, its instance is related to 
 | ------ | -- | -- |
 | `query` | [DbQuery](DbQuery) | The query this table belongs to
 | `lang` | [DbLang](DbLang) | Copy of `query.lang`
-| `src` | String | The expression to be selected (left to the `AS` keyword in the `FROM` clause)
+| `expr` | String | The expression to be selected (left to the `AS` keyword in the `FROM` clause)
 | `alias` | String | The name of this table in this query (right to the `AS` keyword in the `FROM` clause)
 | `qName` | String | Copy of `alias`, safely quoted for interpolation in SQL
-| `relation` | [DbRelation](DbRelation) | The relation from the `query.model.map` which `name` is equal to `src`. May be undefined.
+| `relation` | [DbRelation](DbRelation) | The relation from the `query.model.map` which `name` is equal to `expr`. May be undefined.
 | `columns` | [[DbQueryColumn](DbQueryColumn)] | [DbQuery](DbQuery)'s columns selected from this table. May be undefined.
 
 # Constructor
@@ -18,10 +18,10 @@ Although it's called "...Table" and, in simple case, its instance is related to 
 | Name | Type | Description
 | ------ | -- | -- |
 | `query` | [DbQuery](DbQuery) | The query this table belongs to
-| `src` | String | The name of a [DbRelation](DbRelation) from the `query.model` or an arbitrary expression to be selected 
+| `expr` | String | The name of a [DbRelation](DbRelation) from the `query.model` or an arbitrary expression to be selected 
 | `options` | Object | A bag of options
 ### Options
 | Name | Type | Description
 | ------ | -- | -- |
-| `alias` | `String` | The name of this table in this query (defaults to `src` if it's a `relation` name)
+| `alias` | `String` | The name of this table in this query (defaults to `expr` if it's a `relation` name)
 | `columns` | `[String]` | The list of column names to select from the `relation`. If undefined, means all columns (as in `SELECT *`). Zero length array means no column must be selected from this table (it's joined only to filter data).
