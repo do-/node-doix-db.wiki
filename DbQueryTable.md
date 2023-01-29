@@ -12,7 +12,7 @@ Although it's called _"...Table"_, as in SQL-92 [_"table reference"_](https://gi
 | `qName` | String | Copy of `alias`, safely quoted for interpolation in SQL
 | `relation` | [DbRelation](DbRelation) | The relation from the `query.model.map` which `name` is equal to `expr`. May be undefined.
 | `columns` | [[DbQueryColumn](DbQueryColumn)] | [DbQuery](DbQuery)'s columns selected from this table. May be undefined.
-| `joinType` | String | 'INNER' or 'LEFT', defined for tables other than `query.tables [0]`
+| `joinType` | String | 'LEFT', 'INNER' or 'CROSS', defined for tables other than `query.tables [0]`
 | `on` | String | logical expression to put after `ON`, verbatim
 
 # Constructor
