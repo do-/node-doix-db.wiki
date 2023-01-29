@@ -56,3 +56,6 @@ At the end, emits the `'objects-created'` event.
 
 ## resolveReferences
 This synchronous method scans `this.map` for [DbRelation](DbRelation) instances and completes initialization of [DbReference](DbReference)s of their `columns` by setting `targetRelation` / `targetColumnName` / `targetColumn` and copying `targetColumn.type` to the cost column type.
+
+## createQuery
+This synchronous method takes no parameters and returns a new instance of [DbQuery](DbQuery) for the underlying database.
