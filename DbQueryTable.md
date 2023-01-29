@@ -20,3 +20,8 @@ Although it's called "...Table" and, in simple case, its instance is related to 
 | `query` | [DbQuery](DbQuery) | The query this table belongs to
 | `src` | String | The name of a [DbRelation](DbRelation) from the `query.model` or an arbitrary expression to be selected 
 | `options` | Object | A bag of options
+### Options
+| Name | Type | Description
+| ------ | -- | -- |
+| `alias` | `String` | The name of this table in this query (defaults to `src` if it's a `relation` name)
+| `columns` | `[String]` | The list of column names to select from the `relation`. If undefined, means all columns (as in `SELECT *`). Zero length array means no column must be selected from this table.
