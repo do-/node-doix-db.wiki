@@ -19,7 +19,7 @@ const myQuery = myModel.createQuery ([['users'], ['roles', {columns: ['label']}]
 | Name | Type | Description
 | ------ | -- | -- |
 | `model` | [DbModel](DbModel) | The model this query belongs to
-| `tables` | `[[String, Object]]` | List of arguments for `addTable` calls
+| `from` | `[[String, Object]]` | List of arguments for `addTable` calls
 
 # Methods
 ## addTable
