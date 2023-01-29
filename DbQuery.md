@@ -12,13 +12,14 @@
 # Constructor
 Normally, not to be invoked directly. Call [DbModel#createQuery](DbModel#createquery) instead:
 ```js
-const myQuery = myModel.createQuery ()
-// const myQuery = new DbQuery (myModel) // same thing
+const myQuery = myModel.createQuery ([['users'], ['roles', {columns: ['label']}]])
+// const myQuery = new DbQuery (myModel, [['users'], ['roles', {columns: ['label']}]]) // same thing
 ```
 # Parameters
 | Name | Type | Description
 | ------ | -- | -- |
 | `model` | [DbModel](DbModel) | The model this query belongs to
+| `tables` | `[[String, Object]]` | List of arguments for `addTable` calls
 
 # Methods
 ## addTable
