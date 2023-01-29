@@ -13,7 +13,7 @@ Although it's called _"...Table"_, as in SQL-92 [_"table reference"_](https://gi
 | `relation` | [DbRelation](DbRelation) | The relation from the `query.model.map` which `name` is equal to `expr`. May be undefined.
 | `columns` | [[DbQueryColumn](DbQueryColumn)] | [DbQuery](DbQuery)'s columns selected from this table. May be undefined.
 | `joinType` | String | 'INNER' or 'LEFT', defined for tables other than `query.tables [0]`
-| `joinCondition` | String | logical expression to put after `ON`, verbatim
+| `on` | String | logical expression to put after `ON`, verbatim
 
 # Constructor
 ## Parameters
@@ -28,8 +28,8 @@ Although it's called _"...Table"_, as in SQL-92 [_"table reference"_](https://gi
 | `alias` | `String` | The name of this table in this query (defaults to `expr` if it's a `relation` name)
 | `columns` | `[String]` | The list of column names to select from the `relation`. If undefined, means all columns (as in `SELECT *`). Zero length array means no column must be selected from this table (it's joined only to filter data)
 | `joinType` | String | for tables other than `query.tables [0]`, 'LEFT' by default
-| `joinCondition` | String | logical expression to put after `ON`. 
+| `on` | String | the join condition or an argument to derive it
 
-`joinCondition` may have the form `${referringTableAlias}.${referringColumnName}`: in this case, it must be a [DbReference](DbReference) to the underlying `relation`, the complete `joinCondition` is calculated. 
+`on` may have the form `${referringTableAlias}.${referringColumnName}`: in this case, it must be a [DbReference](DbReference) to the underlying `relation`, the complete `joinCondition` is calculated. 
 
 If undefined, there must be exactly one [DbReference](DbReference) to the underlying `relation` among preceding `query.tables`, and it will be used to derive the real `joinCondition`.
