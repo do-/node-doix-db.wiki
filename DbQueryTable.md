@@ -11,3 +11,4 @@ Although it's called "...Table" and, in simple case, its instance is related to 
 | `alias` | String | The name of this table in this query (right to the `AS` keyword in the `FROM` clause)
 | `qName` | String | Copy of `alias`, safely quoted for interpolation in SQL
 | `relation` | [DbRelation](DbRelation) | The relation from the `query.model.map` which `name` is equal to `src`. May be undefined.
+| `columns` | [[DbQueryColumn](DbQueryColumn)] | [DbQuery](DbQuery)'s columns selected from this table. May be undefined.
