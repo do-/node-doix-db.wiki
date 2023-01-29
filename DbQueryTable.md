@@ -24,4 +24,4 @@ Although it's called "...Table" and, in simple case, its instance is related to 
 | Name | Type | Description
 | ------ | -- | -- |
 | `alias` | `String` | The name of this table in this query (defaults to `src` if it's a `relation` name)
-| `columns` | `[String]` | The list of column names to select from the `relation`. If undefined, means all columns (as in `SELECT *`). Zero length array means no column must be selected from this table.
+| `columns` | `[String]` | The list of column names to select from the `relation`. If undefined, means all columns (as in `SELECT *`). Zero length array means no column must be selected from this table (it's joined only to filter data).
