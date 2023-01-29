@@ -5,6 +5,6 @@
 | ------ | -- | -- |
 | `model` | [DbModel](DbModel) | The model this query belongs to
 | `lang` | [DbLang](DbLang) | Copy of `model.lang`
-| `tables` | [[DbQueryTable](DbQueryTable)] | FROM clause
-| `columns` | [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) String => [DbQueryColumn](DbQueryColumn) | all data columns processed by this query
-| `order` | [[DbQueryColumn](DbQueryColumn)] | ORDER BY clause
+| `columns` | [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) String => [DbQueryColumn](DbQueryColumn) | all data columns processed by this query (the SELECT clause)
+| `tables` | [[DbQueryTable](DbQueryTable)] | the sequence of tables or similar objects for the FROM clause
+| `order` | [[DbQueryColumn](DbQueryColumn)] | the sequence of columns constituting the ORDER BY clause
