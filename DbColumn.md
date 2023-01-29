@@ -76,6 +76,9 @@ Set the `nullable` property based on `this.default` and the last character of `t
 ## parseDimension
 Parses `this.type` into `this.type` per se, `this.size` and `this.scale`. Used by the constructor.
 
+## toQueryColumn
+For the given [DbQuery](DbQuery), returns a new [DbQueryColumn](DbQueryColumn) instance bound to it and representing this column.
+
 ## setLang
 With the given [DbLang](DbLang) `lang`, calculates all properties specific to this language/dialect.
 
