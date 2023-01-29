@@ -29,8 +29,12 @@ Although it's called _"...Table"_, as in SQL-92 [_"table reference"_](https://gi
 | `as` | `String` | The name of this table in this query (defaults to `expr` if it's a `relation` name)
 | `columns` | `[String]` | The list of column names to select from the `relation`. If undefined, means all columns (as in `SELECT *`). Zero length array means no column must be selected from this table (it's joined only to filter data)
 | `join` | String | for tables other than `query.tables [0]`, 'LEFT' by default
-| `on` | String | the join condition or an argument to derive it
+| `on` | String | the JOIN ... ON condition or an argument to derive it with [adjustJoinCondition](#adjustJoinCondition)
 
-`on` may have the form `${referringTableAlias}.${referringColumnName}`: in this case, it must be a [DbReference](DbReference) to the underlying `relation`, the complete `joinCondition` is calculated. 
+# Methods
+## adjustJoinCondition
+This internal method is called from the constructor to calculate the final value of `this.on` property in case where `join` is LEFT or INNER, but `on` is not a string containing the '=' sign (and so, is not believed to be good for interpolation into the ON clause).
 
-If undefined, there must be exactly one [DbReference](DbReference) to the underlying `relation` among preceding `query.tables`, and it will be used to derive the real `joinCondition`.
+If `this.on` is a string `${referringTableAlias}.${referringColumnName}`, it is appended to be the equality to the first column of this `relation`'s primary key.
+
+If `this.on` is undefined, there must be exactly one [DbReference](DbReference) to the underlying `relation` among preceding `query.tables`, and it will be used to derive the real `joinCondition`.
