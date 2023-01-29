@@ -44,7 +44,7 @@ const params = myQuery.toParamsSql (), sql = params.pop ()
 const records = myDb.getArray (sql, params)
 ```
 
-## toQueryCount
+## toCountingQuery
 Returns a copy of this query where:
 * the only column is `{expr: 'COUNT(*)', alias: 'cnt'}`;
 * all tables with LEFT join are removed;
