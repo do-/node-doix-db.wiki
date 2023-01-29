@@ -28,3 +28,6 @@ For a given object [DbColumn](DbColumn) `col`, returns `${col.type}[(${col.size}
 
 ## `quoteName`
 Quotes the given `name` according to [ANSI SQL-99](https://github.com/ronsavage/SQL/blob/master/sql-99.bnf) standard: with double quotes.
+
+## `toParamsSql`
+For a given [DbQuery](DbQuery), returns an Array of parameters with the SQL text appended to the end of it. Does the `DbQuery.toParamsSql`'s job. Not to be invoked directly.
