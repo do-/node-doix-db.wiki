@@ -12,3 +12,11 @@ Although it's called "...Table" and, in simple case, its instance is related to 
 | `qName` | String | Copy of `alias`, safely quoted for interpolation in SQL
 | `relation` | [DbRelation](DbRelation) | The relation from the `query.model.map` which `name` is equal to `src`. May be undefined.
 | `columns` | [[DbQueryColumn](DbQueryColumn)] | [DbQuery](DbQuery)'s columns selected from this table. May be undefined.
+
+# Constructor
+## Parameters
+| Name | Type | Description
+| ------ | -- | -- |
+| `query` | [DbQuery](DbQuery) | The query this table belongs to
+| `src` | String | The name of a [DbRelation](DbRelation) from the `query.model` or an arbitrary expression to be selected 
+| `options` | Object | A bag of options
