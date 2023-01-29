@@ -26,7 +26,10 @@ Creates a new [DbQueryTable](DbQueryTable) and adds it to the `tables` list.
 
 ## orderBy
 Adds an existing [DbQueryColumn](DbQueryColumn) to the `order` list setting the `desc` property.
-
+```js
+myQuery.orderBy ('id_role', true) // DESC
+myQuery.orderBy ('label')
+```
 ## toParamsSql ()
 Returns an [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array) of parameters with the SQL text appended to the end of it.
 ```js
