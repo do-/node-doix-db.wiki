@@ -1,3 +1,13 @@
 `DbQueryTable` is a class representing a part of the [DbQuery](DbQuery)'s `FROM` clause.
 
 Although it's called "...Table" and, in simple case, its instance is related to some regular data table, in general, this data source may be any table like record set: a SQL VIEW, a function call etc. Anyway, in the context of the query it's meant to be a "table" of some kind.
+
+# Properties
+| Name | Type | Description
+| ------ | -- | -- |
+| `query` | [DbQuery](DbQuery) | The query this table belongs to
+| `lang` | [DbLang](DbLang) | Copy of `query.lang`
+| `src` | String | The expression to be selected (left to the `AS` keyword in the `FROM` clause)
+| `alias` | String | The name of this table in this query (right to the `AS` keyword in the `FROM` clause)
+| `qName` | String | Copy of `alias`, safely quoted for interpolation in SQL
+| `relation` | [DbRelation](DbRelation) | The relation from the `query.model.map` which `name` is equal to `src`. May be undefined.
