@@ -10,8 +10,19 @@
 | `order` | [[DbQueryColumn](DbQueryColumn)] | the sequence of columns constituting the ORDER BY clause
 
 # Constructor
-Not to be invoked directly. Call [DbModel#createQuery](DbModel#createquery) instead:
-
+Normally, not to be invoked directly. Call [DbModel#createQuery](DbModel#createquery) instead:
 ```js
 const myQuery = myModel.createQuery ()
+// const myQuery = new DbQuery (myModel) // same thing
 ```
+# Parameters
+| Name | Type | Description
+| ------ | -- | -- |
+| `model` | [DbModel](DbModel) | The model this query belongs to
+
+# Methods
+## addTable
+Creates a new [DbQueryTable](DbQueryTable) and adds it to the `tables` list.
+
+## orderBy
+Adds an existing [DbQueryColumn](DbQueryColumn) to the `order` list setting the `desc` property.
