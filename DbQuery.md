@@ -7,4 +7,4 @@
 | `lang` | [DbLang](DbLang) | Copy of `model.lang`
 | `tables` | [[DbQueryTable](DbQueryTable)] | FROM clause
 | `columns` | [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) String => [DbQueryColumn](DbQueryColumn) | all data columns processed by this query
-| `order` | [[DbQueryColumn](DbQueryColumn)] | FROM clause
+| `order` | [[DbQueryColumn](DbQueryColumn)] | ORDER BY clause
