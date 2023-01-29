@@ -25,7 +25,8 @@ const myQuery = myModel.createQuery ()
 Creates a new [DbQueryTable](DbQueryTable) and adds it to the `tables` list.
 ```js
 myQuery.addTable ('users', {alias: 'userz', columns: ['id_role', 'label']})
-myQuery.addTable ('roles')
+myQuery.addTable ('generate_series (1::int, 10)', {alias: 'ten')
+myQuery.addTable ('roles') // alias by name, all columns from the model
 ```
 
 ## orderBy
