@@ -1,1 +1,9 @@
 `DbQueryColumn` is a class representing a column present in the [DbQuery](DbQuery)'s SELECT, WHERE or ORDER BY clauses.
+
+# Properties
+| Name | Type | Description
+| ------ | -- | -- |
+| `query` | [DbQuery](DbQuery) | The query this column is selected by
+| `expr` | String | The expression to be selected (left to the `AS` keyword in the `SELECT` clause)
+| `alias` | String | The name of this column in the resulting dataset (right to the `AS` keyword in the `SELECT` clause)
+| `qName` | String | Copy of `alias`, safely quoted for interpolation in SQL
