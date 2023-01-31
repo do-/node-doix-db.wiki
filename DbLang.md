@@ -30,7 +30,7 @@ For a given object [DbColumn](DbColumn) `col`, returns `${col.type}[(${col.size}
 For a given `String`, returns a Boolean meaning whether the incoming string is a unary operator, like `IS NULL` or `IS NOT NULL`.
 
 ## `genComparisonRightPart`
-For a given [DbQueryTableColumnComparison](DbQueryTableColumnComparison), returns a string to be appended right to the operator, like `'?'` for simple binary operators, `'? AND ?'` for BETWEEN, `(?,?...?)` for IN etc. As a side effect, may modify the comparison object's `expr` field directly (inwhich case must return `null`) to implement non standard operators via actual function calls and other syntax elements.
+For a given [DbQueryTableColumnComparison](DbQueryTableColumnComparison) `filter`, returns a string to be appended to `filter.expr` right to the operator: like, `'?'` for simple binary operators, `'? AND ?'` for BETWEEN, `(?,?...?)` for IN etc. As a side effect, may modify `filter.expr` directly (in which case must return `null`) to implement non standard operators via actual function calls and other syntax elements.
 
 ## `quoteName`
 Quotes the given `name` according to [ANSI SQL-99](https://github.com/ronsavage/SQL/blob/master/sql-99.bnf) standard: with double quotes.
