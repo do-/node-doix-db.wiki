@@ -9,5 +9,6 @@
 * [DbQuery](DbQuery)
   * [DbQueryColumn](DbQueryColumn)
   * [DbQueryTable](DbQueryTable)
+    * [DbQueryTableColumnComparison](DbQueryTableColumnComparison)
 * [DbPool](DbPool)
   * [DbEventLogger](DbEventLogger)
