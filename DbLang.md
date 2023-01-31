@@ -35,5 +35,8 @@ For a given [DbQueryTableColumnComparison](DbQueryTableColumnComparison) `filter
 ## `quoteName`
 Quotes the given `name` according to [ANSI SQL-99](https://github.com/ronsavage/SQL/blob/master/sql-99.bnf) standard: with double quotes.
 
+## appendFilter
+Given a given String `sql`, an Array of `params`, and a `{expr, params}` object called `filter`, this method pushes all `filter.params` into `params` and returns `sql + filter.expr`.
+
 ## `toParamsSql`
 For a given [DbQuery](DbQuery), returns an Array of parameters with the SQL text appended to the end of it. Does the `DbQuery.toParamsSql`'s job. Not to be invoked directly.
