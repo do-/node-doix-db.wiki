@@ -3,3 +3,14 @@
 ```
 <table name>.<column name> <comp op> <value>
 ```
+
+# Properties
+| Name | Type | Description
+| ------ | -- | -- |
+| `table` | [DbTable](DbTable) | The table this predicate is associated to
+| `column` | [DbColumn](DbColumn) | The column which value is compared (left side)
+| `op` | String | Comparison operator name, uppercase
+| `expr` | String | The SQL fragment to be interpolated in the query
+
+
+ 
