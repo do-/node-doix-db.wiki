@@ -29,7 +29,7 @@ For a given object [DbColumn](DbColumn) `col`, returns `${col.type}[(${col.size}
 ## `isUnaryOperator`
 For a given `String`, returns a Boolean meaning whether the incoming string is a unary operator, like `IS NULL` or `IS NOT NULL`.
 
-## genComparisonRightPart 
+## `genComparisonRightPart`
 For a given [DbQueryTableColumnComparison](DbQueryTableColumnComparison), returns a string to be appended right to the operator, like `'?'` for simple binary operators, `'? AND ?'` for BETWEEN and etc. As a side effect, may modify the comparison object internals to implement non standard operators via actual function calls and other syntax elements.
 
 ## `quoteName`
