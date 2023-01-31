@@ -26,6 +26,9 @@ For a given object [DbObject](DbObject) `o`, returns `[quoteName (schemaName) + 
 ## `getDbColumnTypeDim`
 For a given object [DbColumn](DbColumn) `col`, returns `${col.type}[(${col.size}[,${col.scale}])]`.
 
+## `isUnaryOperator`
+For a given `String`, returns a Boolean meaning whether the incoming string is a unary operator, like `IS NULL` or `IS NOT NULL`.
+
 ## `quoteName`
 Quotes the given `name` according to [ANSI SQL-99](https://github.com/ronsavage/SQL/blob/master/sql-99.bnf) standard: with double quotes.
 
