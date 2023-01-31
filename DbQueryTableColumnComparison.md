@@ -11,6 +11,7 @@
 | `column` | [DbColumn](DbColumn) | The column which value is compared (left side)
 | `op` | String | Comparison operator name, uppercase
 | `expr` | String | The SQL fragment to be interpolated in the query
+| `params` | Array | The list of parameters corresponding to all `?` placeholders in `expr`
 
 
  
