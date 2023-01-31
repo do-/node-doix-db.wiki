@@ -26,3 +26,6 @@ When created, the new instance adds itself to the `table.filters` list.
 | `name` | String | `column`'s name.
 | `op` | String | Comparison operator name, any case
 | `value` | any | The value(s) the `column` is compared to. Missing for unary operators.
+
+# Methods
+## setParams
