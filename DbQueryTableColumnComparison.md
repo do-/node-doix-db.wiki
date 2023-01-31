@@ -32,6 +32,3 @@ When created, the new instance adds itself to the `table.filters` list.
 # Methods
 ## setParams
 This internal method, called from the constructor, sets `expr` and `params` based on incoming `op` and `value`.
-
-## appendTo
-Given a String `sql` and an Array of `params`, this method pushes all `this.params` into `params` and returns `sql + this.expr`.
