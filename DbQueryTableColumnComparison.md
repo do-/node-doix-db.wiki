@@ -27,7 +27,7 @@ When created, the new instance adds itself to the `table.filters` list.
 | `table` | [DbTable](DbTable) | The table this predicate is associated to
 | `name` | String | `column`'s name.
 | `op` | String | Comparison operator name, any case
-| `value` | any | The value(s) the `column` is compared to. Missing for unary operators.
+| `value` | any | The value(s) the `column` is compared to. Missing for [unary](DbLang#isunaryoperator) operators.
 
 # Methods
 ## setParams
