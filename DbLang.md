@@ -29,7 +29,7 @@ For a given object [DbColumn](DbColumn) `col`, returns `${col.type}[(${col.size}
 ## `isUnaryOperator`
 For a given `String`, returns a Boolean meaning whether the incoming string is a unary operator, like `IS NULL` or `IS NOT NULL`.
 
-# `genComparisonRightPart`
+## `genComparisonRightPart`
 For a given [DbQueryTableColumnComparison](DbQueryTableColumnComparison) `filter`, returns a string to be appended to `filter.expr` right to the operator: like, `'?'` for simple binary operators, `'? AND ?'` for BETWEEN, `(?,?...?)` for IN etc. 
 
 More specifically: 
