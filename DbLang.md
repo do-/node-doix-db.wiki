@@ -29,8 +29,15 @@ For a given object [DbColumn](DbColumn) `col`, returns `${col.type}[(${col.size}
 ## `isUnaryOperator`
 For a given `String`, returns a Boolean meaning whether the incoming string is a unary operator, like `IS NULL` or `IS NOT NULL`.
 
-## `genComparisonRightPart`
-For a given [DbQueryTableColumnComparison](DbQueryTableColumnComparison) `filter`, returns a string to be appended to `filter.expr` right to the operator: like, `'?'` for simple binary operators, `'? AND ?'` for BETWEEN, `(?,?...?)` for IN etc. As a side effect, may modify `filter.expr` directly (in which case must return `null`) to implement non standard operators via actual function calls and other syntax elements.
+# `genComparisonRightPart`
+For a given [DbQueryTableColumnComparison](DbQueryTableColumnComparison) `filter`, returns a string to be appended to `filter.expr` right to the operator: like, `'?'` for simple binary operators, `'? AND ?'` for BETWEEN, `(?,?...?)` for IN etc. 
+
+More specifically: 
+* by the time of calling `genComparisonRightPart`, `filter.expr` is the fully qualified name of the field;
+* if `genComparisonRightPart` returns a string, is is appended `filter.expr` along with the `op`;
+* if it returns `null`, nothing is appended to `filter.expr`, but `genComparisonRightPart` may have mutated it as a side effect.
+
+In the default implementation, for a non-standard `ILIKE` operator, `genComparisonRightPart` sets `filter.expr` to `UPPER(${table}.${columns}) LIKE UPPER(?)`.
 
 ## `quoteName`
 Quotes the given `name` according to [ANSI SQL-99](https://github.com/ronsavage/SQL/blob/master/sql-99.bnf) standard: with double quotes.
