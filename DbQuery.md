@@ -8,18 +8,27 @@
 | `columns` | [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) String => [DbQueryColumn](DbQueryColumn) | all data columns processed by this query (the SELECT clause)
 | `tables` | [[DbQueryTable](DbQueryTable)] | the sequence of tables or similar objects for the FROM clause
 | `order` | [[DbQueryColumn](DbQueryColumn)] | the sequence of columns constituting the ORDER BY clause
+| `options` | Object | copy of the `options` argument to constructor
 
 # Constructor
 Normally, not to be invoked directly. Call [DbModel#createQuery](DbModel#createquery) instead:
 ```js
-const myQuery = myModel.createQuery ([['users'], ['roles', {columns: ['label']}]])
-// const myQuery = new DbQuery (myModel, [['users'], ['roles', {columns: ['label']}]]) // same thing
+const myQuery = myModel.createQuery ([['users'], ['roles', {columns: ['label']}]], {order: ['label', ['roles.label', true]]})
+// const myQuery = new DbQuery (myModel, [['users'], ['roles', {columns: ['label']}]], {order: ['label', ['roles.label', true]]}) // same thing
 ```
 # Parameters
 | Name | Type | Description
 | ------ | -- | -- |
 | `model` | [DbModel](DbModel) | The model this query belongs to
 | `from` | `[[String, Object]]` | List of arguments for `addTable` calls
+| `options` | `Options` | Bag of options
+
+# Parameters
+| Name | Type | Description
+| ------ | -- | -- |
+| `order` | [Array] | Array of argument lists for `orderBy`. `[name, false]` may be replaced by scalar `name` string.
+| `limit` | int > 0 | NOT SUPPORTED BY default DbLang. Reserved for generating 'LIMIT', 'TOP' and similar SQL clauses.
+| `offset` | int >= 0 | NOT SUPPORTED BY default DbLang. Reserved for generating 'OFFSET' and similar SQL clauses along with `limit`.
 
 # Methods
 ## addTable
