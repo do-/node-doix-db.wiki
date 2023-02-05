@@ -27,8 +27,8 @@ const myQuery = myModel.createQuery ([['users'], ['roles', {columns: ['label']}]
 | Name | Type | Description
 | ------ | -- | -- |
 | `order` | [Array] | Array of argument lists for `orderBy`. `[name, false]` may be replaced by scalar `name` string.
-| `limit` | int > 0 | NOT SUPPORTED BY default DbLang. Reserved for generating 'LIMIT', 'TOP' and similar SQL clauses.
-| `offset` | int >= 0 | NOT SUPPORTED BY default DbLang. Reserved for generating 'OFFSET' and similar SQL clauses along with `limit`.
+| `limit` | int > 0 | NOT SUPPORTED BY default [DbLang](DbLang). Reserved for generating 'LIMIT', 'TOP' and similar SQL clauses.
+| `offset` | int >= 0 | NOT SUPPORTED BY default [DbLang](DbLang). Reserved for generating 'OFFSET' and similar SQL clauses along with `limit`.
 
 # Methods
 ## addTable
