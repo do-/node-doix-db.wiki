@@ -42,7 +42,7 @@ In the default implementation, for a non-standard `ILIKE` operator, `genComparis
 ## `quoteName`
 Quotes the given `name` according to [ANSI SQL-99](https://github.com/ronsavage/SQL/blob/master/sql-99.bnf) standard: with double quotes.
 
-## appendFilter
+## `appendFilter`
 Given a given String `sql`, an Array of `params`, and a `{expr, params}` object called `filter`, this method pushes all `filter.params` into `params` and returns `sql + filter.expr`.
 
 ## `toParamsSql`
