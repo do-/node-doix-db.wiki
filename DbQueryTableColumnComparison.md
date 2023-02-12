@@ -32,6 +32,3 @@ When created, the new instance adds itself to the `table.filters` list.
 # Methods
 ## setParams
 This internal method, called from the constructor, sets `sql` and `params` based on incoming `op` and `value`.
-
-## clone
-This internal method adds a copy of this filter to a given [DbQueryTable](DbQueryTable)'s `filters` collection.
