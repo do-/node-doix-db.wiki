@@ -12,8 +12,8 @@ For `IN` and `NOT IN` operators, when an empty array is passed as `value`, table
 | `table` | [DbTable](DbTable) | The table this predicate is associated to
 | `column` | [DbColumn](DbColumn) | The column which value is compared (left side)
 | `op` | String | Comparison operator name, uppercase
-| `expr` | String | The SQL fragment to be interpolated in the query
-| `params` | Array | The list of parameters corresponding to all `?` placeholders in `expr`
+| `sql` | String | The SQL fragment to be interpolated in the query
+| `params` | Array | The list of parameters corresponding to all `?` placeholders in `sql`
  
 # Constructor
 ```js
@@ -31,7 +31,7 @@ When created, the new instance adds itself to the `table.filters` list.
 
 # Methods
 ## setParams
-This internal method, called from the constructor, sets `expr` and `params` based on incoming `op` and `value`.
+This internal method, called from the constructor, sets `sql` and `params` based on incoming `op` and `value`.
 
 ## clone
 This internal method adds a copy of this filter to a given [DbQueryTable](DbQueryTable)'s `filters` collection.
