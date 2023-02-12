@@ -30,20 +30,20 @@ For a given object [DbColumn](DbColumn) `col`, returns `${col.type}[(${col.size}
 For a given `String`, returns a Boolean meaning whether the incoming string is a unary operator, like `IS NULL` or `IS NOT NULL`.
 
 ## `genComparisonRightPart`
-For a given [DbQueryTableColumnComparison](DbQueryTableColumnComparison) `filter`, returns a string to be appended to `filter.expr` right to the operator: like, `'?'` for simple binary operators, `'? AND ?'` for BETWEEN, `(?,?...?)` for IN etc. 
+For a given [DbQueryTableColumnComparison](DbQueryTableColumnComparison) `filter`, returns a string to be appended to `filter.sql` right to the operator: like, `'?'` for simple binary operators, `'? AND ?'` for BETWEEN, `(?,?...?)` for IN etc. 
 
 More specifically: 
-* by the time of calling `genComparisonRightPart`, `filter.expr` is the fully qualified name of the field;
-* if `genComparisonRightPart` returns a string, is is appended `filter.expr` along with the `op`;
-* if it returns `null`, nothing is appended to `filter.expr`, but `genComparisonRightPart` may have mutated it as a side effect.
+* by the time of calling `genComparisonRightPart`, `filter.sql` is the fully qualified name of the field;
+* if `genComparisonRightPart` returns a string, is is appended `filter.sql` along with the `op`;
+* if it returns `null`, nothing is appended to `filter.sql`, but `genComparisonRightPart` may have mutated it as a side effect.
 
-In the default implementation, for a non-standard `ILIKE` operator, `genComparisonRightPart` sets `filter.expr` to `UPPER(${table}.${columns}) LIKE UPPER(?)`.
+In the default implementation, for a non-standard `ILIKE` operator, `genComparisonRightPart` sets `filter.sql` to `UPPER(${table}.${columns}) LIKE UPPER(?)`.
 
 ## `quoteName`
 Quotes the given `name` according to [ANSI SQL-99](https://github.com/ronsavage/SQL/blob/master/sql-99.bnf) standard: with double quotes.
 
 ## `appendFilter`
-Given a given String `sql`, an Array of `params`, and a `{expr, params}` object called `filter`, this method pushes all `filter.params` into `params` and returns `sql + filter.expr`.
+Given a given String `sql`, an Array of `params`, and a `{sql, params}` object called `filter`, this method pushes all `filter.params` into `params` and returns `sql + filter.sql`.
 
 ## `toParamsSql`
 For a given [DbQuery](DbQuery), returns an Array of parameters with the SQL text appended to the end of it. Does the `DbQuery.toParamsSql`'s job. Not to be invoked directly.
