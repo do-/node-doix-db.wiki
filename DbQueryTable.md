@@ -7,27 +7,27 @@ Although it's called _"...Table"_, as in SQL-92 [_"table reference"_](https://gi
 | ------ | -- | -- |
 | `query` | [DbQuery](DbQuery) | The query this table belongs to
 | `lang` | [DbLang](DbLang) | Copy of `query.lang`
-| `expr` | String | The expression to be selected (left to the `AS` keyword in the `FROM` clause)
+| `sql` | String | The expression to be selected (left to the `AS` keyword in the `FROM` clause)
 | `alias` | String | The name of this table in this query (right to the `AS` keyword in the `FROM` clause)
 | `qName` | String | Copy of `alias`, safely quoted for interpolation in SQL
-| `relation` | [DbRelation](DbRelation) | The relation from the `query.model.map` which `name` is equal to `expr`. May be undefined.
+| `relation` | [DbRelation](DbRelation) | The relation from the `query.model.map` which `name` is equal to `sql`. May be undefined.
 | `columns` | [[DbQueryColumn](DbQueryColumn)] | [DbQuery](DbQuery)'s columns selected from this table. May be undefined.
 | `isFirst` | Boolean | `true` for `query.tables [0]`, `false` for all other
 | `join` | String | undefined when `isFirst`, otherwise one of 'LEFT', 'INNER' or 'CROSS'
 | `on` | String | logical expression to put after `ON`, verbatim
-| `filters` | Array | list of [DbQueryTableColumnComparison](DbQueryTableColumnComparison)s and, maybe, other `{expr, params}` objects 
+| `filters` | Array | list of [DbQueryTableColumnComparison](DbQueryTableColumnComparison)s and, maybe, other `{sql, params}` objects 
 
 # Constructor
 ## Parameters
 | Name | Type | Description
 | ------ | -- | -- |
 | `query` | [DbQuery](DbQuery) | The query this table belongs to
-| `expr` | String | The name of a [DbRelation](DbRelation) from the `query.model` or an arbitrary expression to be selected 
+| `sql` | String | The name of a [DbRelation](DbRelation) from the `query.model` or an arbitrary expression to be selected 
 | `options` | Object | A bag of options
 ### Options
 | Name | Type | Description
 | ------ | -- | -- |
-| `as` | `String` | The name of this table in this query (defaults to `expr` if it's a `relation` name)
+| `as` | `String` | The name of this table in this query (defaults to `sql` if it's a `relation` name)
 | `columns` | `[String]` | The list of column names to select from the `relation`. If undefined, means all columns (as in `SELECT *`). Zero length array means no column must be selected from this table (it's joined only to filter data)
 | `join` | `String` | for tables other than `query.tables [0]`, 'LEFT' by default
 | `on` | `String` | the JOIN ... ON condition or an argument to derive it with [adjustJoinCondition](#adjustJoinCondition)
