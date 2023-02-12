@@ -55,6 +55,6 @@ const records = myDb.getArray (sql, params)
 
 ## toCountingQuery
 Returns a copy of this query where:
-* the only column is `{expr: 'COUNT(*)', alias: 'cnt'}`;
+* the only column is `{sql: 'COUNT(*)', alias: 'cnt'}`;
 * all tables with LEFT join are removed;
 * the `order` list is empty.
