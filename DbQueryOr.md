@@ -8,5 +8,5 @@
 | Name | Type | Description
 | ------ | -- | -- |
 | `filters` | Array | list of `{sql, params}` objects, such as [DbQueryTableColumnComparison](DbQueryTableColumnComparison) instances 
-| `sql` | String | The SQL fragment to be interpolated in the query: all `filters`' `sql` concatenated with `' OR '`
+| `sql` | String | The SQL fragment to be interpolated in the query: all `filters`' `sql` concatenated with ` OR `
 | `params` | Array | The list of parameters corresponding to all `?` placeholders in `sql`: all `filters`' `params` merged together
