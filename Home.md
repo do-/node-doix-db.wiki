@@ -10,5 +10,6 @@
   * [DbQueryColumn](DbQueryColumn)
   * [DbQueryTable](DbQueryTable)
     * [DbQueryTableColumnComparison](DbQueryTableColumnComparison)
+  * [DbQueryOr](DbQueryOr)
 * [DbPool](DbPool)
   * [DbEventLogger](DbEventLogger)
