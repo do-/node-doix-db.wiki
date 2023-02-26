@@ -4,6 +4,11 @@ The base implementation mostly follows [ANSI SQL](https://github.com/ronsavage/S
 
 An instance of `DbLang` or its descendant must be available as the `.lang` property of each [DbPool](DbPool) and each [DbModel](DbModel).
 
+# Properties
+| Name | Type | Description
+| ------| -- |-- |
+| `model` | [DbModel](DbModel) | The related database model instance
+
 # Methods
 
 ## `genCreateMockView`
