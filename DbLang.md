@@ -34,6 +34,15 @@ For a given object [DbColumn](DbColumn) `col`, returns `${col.type}[(${col.size}
 ## `isUnaryOperator`
 For a given `String`, returns a Boolean meaning whether the incoming string is a unary operator, like `IS NULL` or `IS NOT NULL`.
 
+## `genUpdateParamsSql` 
+For a given [DbRelation](DbRelation) `name`, and the `data` object representing a single record, returns an array or parameters followed by an `UPDATE ... SET f1=?, f2=?,... fn=? WHERE k1=? AND k2=? AND... kn=?` SQL string.
+
+The `WHERE` clause is constructed based on the primary key (the relation's `pk` option). For each `pk` element, there must be defined a non-`null` `data` property; otherwise, an error is thrown.
+
+The `SET` clause is constructed based on all relation's `columns` not in `pk`. All `data` properties not in `columns` are ignored. Properties with `undefined` values are ignored. For not `nullable` columns, explicit `null` values are mapped to the `DEFAULT` keyword instead of a parameter placeholder.
+
+If the SET clause is empty (the `data` contains only the primary key and, maybe, some properties unknown to the model), the returned value is `null`.
+
 ## `genComparisonRightPart`
 For a given [DbQueryTableColumnComparison](DbQueryTableColumnComparison) `filter`, returns a string to be appended to `filter.sql` right to the operator: like, `'?'` for simple binary operators, `'? AND ?'` for BETWEEN, `(?,?...?)` for IN etc. 
 
