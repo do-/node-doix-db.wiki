@@ -39,9 +39,9 @@ For a given [DbRelation](DbRelation) `name`, and the `data` object representing 
 
 The `WHERE` clause is constructed based on the primary key (the relation's `pk` option). For each `pk` element, there must be defined a non-`null` `data` property; otherwise, an error is thrown.
 
-The `SET` clause is constructed based on all relation's `columns` not in `pk`. All `data` properties not in `columns` are ignored. Properties with `undefined` values are ignored. For not `nullable` columns, explicit `null` values are mapped to the `DEFAULT` keyword instead of a parameter placeholder.
+The `SET` clause is constructed based on all relation's `columns` not in `pk`. All `data` properties not in `columns` are ignored. Properties with `undefined` values are ignored. For not `nullable` columns, explicit `null` values are mapped to the `DEFAULT` keyword instead of a `?` placeholder.
 
-If the SET clause is empty (the `data` contains only the primary key and, maybe, some properties unknown to the model), the returned value is `null`.
+If the `SET` clause is empty (so the `data` contains only the primary key and, maybe, some properties unknown to the model), the returned value is `null`, meaning there is nothing to `UPDATE` but this is not an error.
 
 ## `genComparisonRightPart`
 For a given [DbQueryTableColumnComparison](DbQueryTableColumnComparison) `filter`, returns a string to be appended to `filter.sql` right to the operator: like, `'?'` for simple binary operators, `'? AND ?'` for BETWEEN, `(?,?...?)` for IN etc. 
