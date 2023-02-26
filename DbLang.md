@@ -34,6 +34,9 @@ For a given object [DbColumn](DbColumn) `col`, returns `${col.type}[(${col.size}
 ## `isUnaryOperator`
 For a given `String`, returns a Boolean meaning whether the incoming string is a unary operator, like `IS NULL` or `IS NOT NULL`.
 
+## `genInsertParamsSql` 
+For a given [DbRelation](DbRelation) `name`, and the `data` object representing a single record, returns an array or parameters followed by an `INSERT INTO ... (f1, f2, ... fn) VALUES (?, ?,... ?) ` SQL string.
+
 ## `genUpdateParamsSql` 
 For a given [DbRelation](DbRelation) `name`, and the `data` object representing a single record, returns an array or parameters followed by an `UPDATE ... SET f1=?, f2=?,... fn=? WHERE k1=? AND k2=? AND... kn=?` SQL string.
 
