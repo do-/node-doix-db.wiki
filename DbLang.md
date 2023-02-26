@@ -35,7 +35,11 @@ For a given object [DbColumn](DbColumn) `col`, returns `${col.type}[(${col.size}
 For a given `String`, returns a Boolean meaning whether the incoming string is a unary operator, like `IS NULL` or `IS NOT NULL`.
 
 ## `genInsertParamsSql` 
-For a given [DbRelation](DbRelation) `name`, and the `data` object representing a single record, returns an array or parameters followed by an `INSERT INTO ... (f1, f2, ... fn) VALUES (?, ?,... ?) ` SQL string.
+For a given [DbRelation](DbRelation) `name`, and the `data` object representing a single record, returns an array or parameters followed by an `INSERT INTO ... (f1, f2, ... fn) VALUES (?, ?,... ?)` SQL string.
+
+The field list is constructed based on relation's `columns` mentioned in `data`. All `data` properties not in `columns` are ignored. Properties with `undefined` values are ignored (but `null`s are kept).
+
+If the field list is empty (no known column is mentioned), `DEFAULT VALUES` is used instead of `(...) VALUES (...)` clause.
 
 ## `genUpdateParamsSql` 
 For a given [DbRelation](DbRelation) `name`, and the `data` object representing a single record, returns an array or parameters followed by an `UPDATE ... SET f1=?, f2=?,... fn=? WHERE k1=? AND k2=? AND... kn=?` SQL string.
