@@ -67,7 +67,7 @@ Quotes the given `name` according to [ANSI SQL-99](https://github.com/ronsavage/
 Quotes the given `string` according to [ANSI SQL-99](https://github.com/ronsavage/SQL/blob/master/sql-99.bnf) standard: with single quotes, escaping `'` as `''`.
 
 ## `quoteLiteral`
-Returns [ANSI SQL-99](https://github.com/ronsavage/SQL/blob/master/sql-99.bnf) literal representing the given `value` based on its type:
+Returns an [ANSI SQL-99](https://github.com/ronsavage/SQL/blob/master/sql-99.bnf) literal representing the given `value` based on its type:
 * `NULL` for `null` and `undefined`;
 * `TRUE` or `FALSE` for a `Boolean`;
 * .toString () for a `Number` or `BigInt`;
