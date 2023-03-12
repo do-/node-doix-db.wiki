@@ -61,7 +61,10 @@ More specifically:
 In the default implementation, for a non-standard `ILIKE` operator, `genComparisonRightPart` sets `filter.sql` to `UPPER(${table}.${columns}) LIKE UPPER(?)`.
 
 ## `quoteName`
-Quotes the given `name` according to [ANSI SQL-99](https://github.com/ronsavage/SQL/blob/master/sql-99.bnf) standard: with double quotes.
+Quotes the given `name` according to [ANSI SQL-99](https://github.com/ronsavage/SQL/blob/master/sql-99.bnf) standard: with double quotes, escaping `"` as `""`.
+
+## `quoteStringLiteral`
+Quotes the given `string` according to [ANSI SQL-99](https://github.com/ronsavage/SQL/blob/master/sql-99.bnf) standard: with single quotes, escaping `'` as `''`.
 
 ## `appendFilter`
 Given a given String `sql`, an Array of `params`, and a `{sql, params}` object called `filter`, this method pushes all `filter.params` into `params` and returns `sql + filter.sql`.
