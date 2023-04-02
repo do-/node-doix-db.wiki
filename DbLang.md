@@ -34,6 +34,13 @@ For a given object [DbColumn](DbColumn) `col`, returns `${col.type}[(${col.size}
 ## `isUnaryOperator`
 For a given `String`, returns a Boolean meaning whether the incoming string is a unary operator, like `IS NULL` or `IS NOT NULL`.
 
+## `genSelectObjectParamsSql` 
+For a given [DbRelation](DbRelation) `name`, and the Array of parameters corresponding its primary key value, returns the same array or parameters followed by an `SELECT * FROM ... WHERE f1=? AND f2=? AND ... fn=?)` SQL string.
+
+If the 2nd argument (parameters) is not an Array, it is first wrapped in a new Array.
+
+If the 1st argument is not a name of some relation found in the model, it is presumed to be a ready made SQL string and thus is appended to parameters without any modification.
+
 ## `genInsertParamsSql` 
 For a given [DbRelation](DbRelation) `name`, and the `data` object representing a single record, returns an array or parameters followed by an `INSERT INTO ... (f1, f2, ... fn) VALUES (?, ?,... ?)` SQL string.
 
