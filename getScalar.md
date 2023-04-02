@@ -11,3 +11,7 @@ This [DbClient](DbClient)'s asynchronous method executes the given `sql` with th
 //  }
   )
 ```
+# Options
+| Name | Type | Description
+| ---- | ---- | ---------- |
+| `notFound` | any | This value is returned or thrown if no record were selected at all.
