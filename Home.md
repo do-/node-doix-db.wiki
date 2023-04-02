@@ -12,4 +12,5 @@
     * [DbQueryTableColumnComparison](DbQueryTableColumnComparison)
   * [DbQueryOr](DbQueryOr)
 * [DbPool](DbPool)
+  * [DbClient](DbClient)
   * [DbEventLogger](DbEventLogger)
