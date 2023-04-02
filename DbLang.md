@@ -39,7 +39,7 @@ For a given [DbRelation](DbRelation) `name`, and the Array of parameters corresp
 
 If the 2nd argument (parameters) is not an Array, it is first wrapped in a new Array.
 
-If the 1st argument is not a name of some relation found in the model, it is presumed to be a ready made SQL string and thus is appended to parameters without any modification.
+If the 1st argument is not a name of some relation found in the model or no model is set at all, it is presumed to be a ready made SQL string and thus is appended to parameters without any modification.
 
 ## `genInsertParamsSql` 
 For a given [DbRelation](DbRelation) `name`, and the `data` object representing a single record, returns an array or parameters followed by an `INSERT INTO ... (f1, f2, ... fn) VALUES (?, ?,... ?)` SQL string.
