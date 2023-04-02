@@ -1,0 +1,5 @@
+`DbClient` is an abstract class implementing some methods common to all database clients:
+* data fetching methods
+  * [getArray](getArray)
+    * [getObject](getObject)
+      * [getScalar](getScalar)
