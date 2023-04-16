@@ -30,6 +30,7 @@ So `getArray` is a common wrapper method allowing the transparent use of [DbQuer
 //  }
   )
 */
+```
 
 # Options
 | Name | Type | Description
@@ -45,7 +46,7 @@ So `getArray` is a common wrapper method allowing the transparent use of [DbQuer
  `'array'`  | Records as [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)s of field values
  `'scalar'` | For each record, only the first (and, normally, the only) field value is fetched, e. g. `getArray ('SELECT id FROM users')` returns an array of IDs.
   
-```
+
 # Returned Array Extra Properties
 
 The returned [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array) value has some non-standard, [Symbol](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol) named properties
