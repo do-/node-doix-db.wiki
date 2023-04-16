@@ -30,6 +30,20 @@ So `getArray` is a common wrapper method allowing the transparent use of [DbQuer
 //  }
   )
 */
+
+# Options
+| Name | Type | Description
+| ---- | ---- | ---------- |
+| `maxRows` | `Number` | The maximum rows to be physically fetched, 1000 by default. 
+| `rowMode` | `undefined`, `'array'` or `'scalar'` | See [below](#rowMode)
+| `isPartial` | `Boolean` | If `true`, the (sql, params) result may be effectively larger than `maxRows`: only portion of it will be fetched. By default (and for any `isPartial` value but `true`), large result set will cause an Error. This option is reserved for internal use.
+
+## `rowMode`
+| Value | Description
+| ---- | ---------- |
+ `undefined`| Default mode: each record is represented by a plain [Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)
+ `'array'`  | Records as [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)s of field values
+ `'scalar'` | For each record, only the first (and, normally, the only) field value is fetched, e. g. `getArray ('SELECT id FROM users')` returns an array of IDs.
   
 ```
 # Returned Array Extra Properties
