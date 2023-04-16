@@ -38,5 +38,6 @@ The returned [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Ref
 
 | Name |Type| Description
 | ---- | -- |-------- |
+|`Symbol.for('columns')`|[{name, type}]| result column definitions
 |`Symbol.for('query')`|[DbQuery](https://github.com/do-/node-doix-db/wiki/DbQuery)| copy of the 1st parameter, if it was a DbQuery
 |`Symbol.for('count')`|int| The result of [query.toCountingQuery](https://github.com/do-/node-doix-db/wiki/DbQuery#tocountingquery), if the 1st parameter was a DbQuery with `offset` option set.
