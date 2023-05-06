@@ -3,3 +3,5 @@
   * [getArray](getArray), [getArrayBySql](getArrayBySql)
     * [getObject](getObject)
       * [getScalar](getScalar)
+* other
+  * [createMigrationPlan](createMigrationPlan)
