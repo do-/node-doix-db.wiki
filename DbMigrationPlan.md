@@ -1,0 +1,1 @@
+`DbMigrationPlan` is an object implementing basic functionality for building a sequence of SQL statements modifying the database structure and content to comply with the [DbModel](DbModel) requirements.
