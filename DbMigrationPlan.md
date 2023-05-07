@@ -23,9 +23,9 @@ Not to be called directly. Use [createMigrationPlan](createMigrationPlan) instea
 This asynchronous method fills up the `asIs` map with descriptions of the objects that may require some modification with `ALTER` statements or like, specifically:
 * mentioned in `toBe`, 
 * found in the `db` database and 
-* typed accordingly to  `lang.getDbObjectClassesToDiscover` (so, by default, only tables, not SQL views nor anything else).
+* typed accordingly to `lang.getDbObjectClassesToDiscover` (so, by default, this method is synonymous to `loadExistingObjects (DbTable)`).
 
-In general, data tables are mostly considered the only hard object type that worth discovering, comparing, altering etc. as soft objects (SQL views, stored procedures and so on) are easier to drop and [re]create than to track for changes. Nevertheless, some DBMS might support some specific hard object types not representable with [DbTable](DbTable).
+In general, data tables are considered the only common "hard" object type that worth discovering, comparing, altering etc. as "soft" objects (SQL views, stored procedures and so on) are much cheaper to drop and [re]create than to track for changes. Nevertheless, some DBMS might support some specific "hard" object types not representable with [DbTable](DbTable).
 
 ## loadExistingObjects (class)
 For a given [DbObject](DbObject) subclass `DbThing`, this asynchronous method invokes the `db.getStreamOfExisting${Thing}s` method and scans through the obtained stream emitting either `'existing'` or `'unknown'` events. The default `'existing'` handler adds the object to `asIs` map, so by the end of execution `asIs` must contain descriptions of all objects of the mentioned class required by `toBe` and actually present in the database.
