@@ -28,8 +28,6 @@ Implements the [duck typing](https://en.wikipedia.org/wiki/Duck_typing), like: _
 ## `getDbObjectClassesToDiscover`
 Returns the list of [DbObject](DbObject) subclasses that [DbMigrationPlan](DbMigrationPlan) must discover with its `loadStructure` method. In the default implementation, returns `[DbTable]`.
 
-In general, data tables are mostly considered the only hard object type that worth discovering, comparing, altering etc. as soft objects (SQL views, stored procedures and so on) are easier to drop and [re]create than to track for changes. Nevertheless, some DBMS might support some specific hard object types not representable with [DbTable](DbTable).
-
 ## `getDbObjectName`
 For a given object [DbObject](DbObject) `o`, returns `[quoteName (schemaName) + '.' +] quoteName (localName)`.
 
