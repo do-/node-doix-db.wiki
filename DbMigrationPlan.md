@@ -15,9 +15,9 @@ Not to be called directly. Use [createMigrationPlan](createMigrationPlan) instea
 # Events
 | Name | Description | Default handler
 | ------| -- | -- |
-| `existing` | Emitted by `load*` methods for each discovered database object which name is present in `toBe` map | Add it to `asIs` map
-| `unknown` | Emitted by `load*` methods for each discovered database object not in `toBe` map | None (reserved for application housekeeping)
+| `existing` | Emitted by `loadExistingObjects` method for each discovered database object which name is present in `toBe` map | Add it to `asIs` map
+| `unknown` | Emitted by `loadExistingObjects` methods for each discovered database object not in `toBe` map | None (reserved for application housekeeping)
 
 # Methods
-## loadExistingTables
-This asynchronous method invokes `db.getStreamOfExistingTables` (implemented separately for each DBMS) and scans through its results emitting either `existing` or `unknown` events. The default `existing` handler adds the table description to `asIs` map, so by the end of execution `asIs` must contain descriptions of all tables required by `toBe` and actually present in the database.
+## loadExistingObjects (class)
+For a given [DbObject](DbObject) subclass `DbThing`, this asynchronous method invokes the `db.getStreamOfExisting${Thing}s` method and scans through the obtained stream emitting either `'existing'` or `'unknown'` events. The default `'existing'` handler adds the object to `asIs` map, so by the end of execution `asIs` must contain descriptions of all objects of the mentioned class required by `toBe` and actually present in the database.
