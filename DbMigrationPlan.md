@@ -11,3 +11,9 @@ Not to be called directly. Use [createMigrationPlan](createMigrationPlan) instea
 | `model` | [DbModel](DbModel) | The related database model instance. Copy of `db.model`
 | `toBe` | [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) {string => [DbObject](DbObject)} | The required database state. Copy of `db.model.map`
 | `asIs` | [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) {string => [DbObject](DbObject)} | The known existing database state. 
+
+# Events
+| Name | Description | Default handler
+| ------| -- | -- |
+| `existing` | Emitted by `load*` methods for each discovered database object which name is present in `toBe` map | Add it to `asIs` map
+| `unknown` | Emitted by `load*` methods for each discovered database object not in `toBe` map | None (reserved for application housekeeping)
