@@ -18,7 +18,10 @@ Not to be called directly. Use [createMigrationPlan](createMigrationPlan) instea
 | ------| -- | -- |
 | `existing` | Emitted by `loadExistingObjects` method for each discovered database object which name is present in `toBe` map | Add it to `asIs` map
 | `unknown` | Emitted by `loadExistingObjects` method for each discovered database object not in `toBe` map | None (reserved for application housekeeping)
-| `create` | Emitted by `inspectStructure` method for each discoverable database object which name is absent from `asIs` map | Add it to `toDo.get ('create')` array
+| `recreate` | Emitted by `inspectStructure` method for each non-discoverable `toBe` value | Add it to `toDo.get ('recreate')` array
+| `create` | Emitted by `inspectStructure` method for each discoverable `toBe` value which name is absent from `asIs` map | Add it to `toDo.get ('create')` array
+| `alter` | Emitted by `inspectStructure` method for each `toBe` value that requires (only) some `ALTER ...` statements | Add it to `toDo.get ('alter')` array
+| `migrate` | Emitted by `inspectStructure` method for each `toBe` value that requires a complex data migration script | Add it to `toDo.get ('migrate')` array
 
 # Methods
 ## inspectStructure ()
