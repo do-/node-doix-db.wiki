@@ -18,6 +18,7 @@ Not to be called directly. Use [createMigrationPlan](createMigrationPlan) instea
 | ------| -- | -- |
 | `existing` | Emitted by `loadExistingObjects` method for each discovered database object which name is present in `toBe` map | Add it to `asIs` map
 | `unknown` | Emitted by `loadExistingObjects` method for each discovered database object not in `toBe` map | None (reserved for application housekeeping)
+| `create` | Emitted by `inspectStructure` method for each discoverable database object which name is absent from `asIs` map | Add it to `toDo.get ('create')` array
 
 # Methods
 ## inspectStructure ()
