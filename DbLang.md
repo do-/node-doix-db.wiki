@@ -34,7 +34,7 @@ For a given object [DbObject](DbObject) `o`, returns `[quoteName (schemaName) + 
 ## `getDbColumnTypeDim`
 For a given object [DbColumn](DbColumn) `col`, returns `${col.type}[(${col.size}[,${col.scale}])]`.
 
-## getRequiredMutation
+## `getRequiredMutation`
 For a given pair of [DbObject](DbObject)s `asIs` and `toBe`, returns:
 * `'alter'` if `asIs` can be transformed to `toBe` with some `ALTER...` statements;
 * `'migrate'` if `asIs` can be transformed to `toBe` by creating a copy of `asIs` / transferring data / dropping `asIs` / renaming the copy;
