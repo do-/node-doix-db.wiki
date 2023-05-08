@@ -20,6 +20,15 @@ Not to be called directly. Use [createMigrationPlan](createMigrationPlan) instea
 | `unknown` | Emitted by `loadExistingObjects` method for each discovered database object not in `toBe` map | None (reserved for application housekeeping)
 
 # Methods
+## inspectStructure ()
+For each `toBe` entry, emits:
+* `'recreate'` if the object type doesn't belong to `lang.getDbObjectClassesToDiscover` (i. e., it's a [DbView](DbView));
+* `'create'` if the object name misses from `asIs`;
+* whatever [DbLang.getRequiredMutation ()](DbLang#getrequiredmutation) returns in the context of the eponymous `asIs` entry:
+  * `'alter'` if `ALTER ...` statements are to be generated;
+  * `'migrate'` if data migration with temporary copy is required;
+  * nothing at all for an existing object already compatible with `toBe` requirements.
+
 ## loadStructure ()
 This asynchronous method fills up the `asIs` map with descriptions of the objects that may require some modification with `ALTER` statements or like, specifically:
 * mentioned in `toBe`, 
