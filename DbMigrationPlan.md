@@ -22,6 +22,9 @@ Not to be called directly. Use [createMigrationPlan](createMigrationPlan) instea
 | `create` | Emitted by `inspectStructure` method for each discoverable `toBe` value which name is absent from `asIs` map | Add it to `toDo.get ('create')` array
 | `alter` | Emitted by `inspectStructure` method for each `toBe` value that requires (only) some `ALTER ...` statements | Add it to `toDo.get ('alter')` array
 | `migrate` | Emitted by `inspectStructure` method for each `toBe` value that requires a complex data migration script | Add it to `toDo.get ('migrate')` array
+| `add-column` | Emitted by `inspectStructure` method for each [DbColumn](DbColumn) in `toBe` entities without an `asIs` counterpart | Add it to `asIs.get (tableName).toDo.get ('add-column')` array
+| `alter-column` | Emitted by `inspectStructure` method for each [DbColumn](DbColumn) in `toBe` requiring some `ALTER ... COLUMN ...` | Add it to `asIs.get (tableName).toDo.get ('alter-column')` array
+| `migrate-column` | Emitted by `inspectStructure` method for each [DbColumn](DbColumn) in `toBe` requiring some complex data migration script | Add it to `asIs.get (tableName).toDo.get ('migrate-column')` array
 
 # Methods
 ## inspectStructure ()
