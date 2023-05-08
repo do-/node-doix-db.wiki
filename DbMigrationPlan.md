@@ -36,7 +36,7 @@ For each `toBe` entry, emits:
   * `'migrate'` if data migration with temporary copy is required;
   * nothing at all for an existing object already compatible with `toBe` requirements.
 
-For equally typed [DbRelation](DbRelation) compatible `toBe` / `asIs` object pair, `.columns` are compared to emit `add-column` / `alter-column` / `migrate-column` events.
+For equally typed [DbRelation](DbRelation) compatible `toBe` / `asIs` object pair, `.columns` are compared to emit `add-column` / `alter-column` / `migrate-column` events. Default handlers for those events fill up the `asIs.get (tableName).toDo` map, so the existing objects descriptions fetched from the physical database are completed with lists of necessary actions.
 
 ## loadStructure ()
 This asynchronous method fills up the `asIs` map with descriptions of the objects that may require some modification with `ALTER` statements or like, specifically:
