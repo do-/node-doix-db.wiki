@@ -56,6 +56,11 @@ For a given pair of [DbObject](DbObject)s `asIs` and `toBe`, returns:
 * `'migrate'` if `asIs` can be transformed to `toBe` by creating a copy of `asIs` / transferring data / dropping `asIs` / renaming the copy;
 * `null` if no action is needed for such transformation.
 
+## `isEqualColumnDefault`
+For given `asIs` and `toBe` strings, returns a Boolean showing whether they mean the same expression used in a column `DEFAULT` clause.
+
+The base implementation just compares the strings for strict equity.
+
 ## `isUnaryOperator`
 For a given `String`, returns a Boolean meaning whether the incoming string is a unary operator, like `IS NULL` or `IS NOT NULL`.
 
