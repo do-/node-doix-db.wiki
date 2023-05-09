@@ -1,0 +1,1 @@
+`DbTypeArithmeticFloat` is a [DbTypeArithmetic](DbTypeArithmetic) descendant representing floating point fractional number types, such as `REAL`.
