@@ -61,6 +61,13 @@ For given `asIs` and `toBe` [DbType](DbType)s, returns a Boolean showing whether
 
 The base implementation only allows [DbTypeArithmeticInt](DbTypeArithmeticInt) with more `bytes`, i. e. `BIGINT` in place of `INT`.
 
+## `isAdequateColumnTypeDim`
+For given `asIs` and `toBe` [DbColumn](DbColumn)s, returns a Boolean showing whether `asIs` is good to be used in place of `toBe` without any modification.
+
+The base implementation requires:
+* `type`s to be the same or compatible in sense of `isAdequateColumnType`;
+* `size` and `scale` to be same or greater, where appropriate.
+
 ## `isEqualColumnDefault`
 For given `asIs` and `toBe` strings, returns a Boolean showing whether they mean the same expression used in a column `DEFAULT` clause.
 
