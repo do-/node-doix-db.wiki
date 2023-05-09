@@ -1,0 +1,1 @@
+`DbTypeCharacter` is a [DbType](DbType) descendant representing all kinds of character sequences: `CHAR`, `VARCHAR` and so on.
