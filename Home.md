@@ -15,3 +15,4 @@
   * [DbClient](DbClient)
   * [DbEventLogger](DbEventLogger)
 * [DbMigrationPlan](DbMigrationPlan)
+* [DbType](DbType)
