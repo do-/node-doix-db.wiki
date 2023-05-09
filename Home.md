@@ -16,3 +16,4 @@
   * [DbEventLogger](DbEventLogger)
 * [DbMigrationPlan](DbMigrationPlan)
 * [DbType](DbType)
+  * [DbTypeArithmetic](DbTypeArithmetic)
