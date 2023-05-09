@@ -17,3 +17,4 @@
 * [DbMigrationPlan](DbMigrationPlan)
 * [DbType](DbType)
   * [DbTypeArithmetic](DbTypeArithmetic)
+  * [DbTypeCharacter](DbTypeCharacter)
