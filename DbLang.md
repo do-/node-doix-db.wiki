@@ -26,9 +26,14 @@ An instance of `DbLang` or its descendant must be available as the `.lang` prope
 For a given object [DbView](DbView) `view`, returns the `CREATE VIEW ...` statement text describing a view containing all `view.columns` and exactly one row with all `NULL` values.
 
 ## `getCanonicalTypeName`
-For a given string `type` representing some name of data type acceptable by the database product, must return a unique name for all aliases of this type. For example, if `DECIMAL` and `NUMERIC` mean the same thing, it must return either `'DECIMAL'` or `'NUMERIC'` for both.
+For a given string `type` representing some name of data type acceptable by the database product, must return a unique name for all aliases of this type. For example, if `DECIMAL` and `NUMERIC` mean the same thing, it must return either `'DECIMAL'` or `'NUMERIC'` for both: just what is shown in `information_schema` or other product specific introspection tools.
 
 The base implementation just converts the incoming string [toUpperCase ()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/toUpperCase).
+
+## `getTypeDefinition`
+For a given string `type` representing some name of data type acceptable by the database product, must return a [DbType](DbType) instance representing the type with that name: such one of `DbLang.TP_...` static properties.
+
+Unlike `getCanonicalTypeName`, this method must return the very same result for the same argument across different `DbLang` subclasses whenever possible. For example, the PostgreSQL version of `getCanonicalTypeName` maps `'INT'` to `'INT4'` whereas `getTypeDefinition` must return the same `DbLang.TP_INT` for PostgreSQL's `int4` as for ClickHouse's `Int32`.
 
 ## `getDbObjectClass`
 Implements the [duck typing](https://en.wikipedia.org/wiki/Duck_typing), like: _"if it has columns and an SQL query source, it's a view"_. For a given plain Object `o`, returns a [DbObject](DbObject) class descendant to be instantiated with `o`. In the base version:
