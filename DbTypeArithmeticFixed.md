@@ -1,0 +1,1 @@
+`DbTypeArithmeticFixed` is a [DbTypeArithmetic](DbTypeArithmetic) descendant representing fixed point fractional number types, such as `NUMERIC` (alias for `DECIMAL`).
