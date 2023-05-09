@@ -4,7 +4,14 @@ The base implementation mostly follows [ANSI SQL](https://github.com/ronsavage/S
 
 An instance of `DbLang` or its descendant must be available as the `.lang` property of each [DbPool](DbPool) and each [DbModel](DbModel).
 
-# Properties
+# Static Properties
+| Name | Type | Description
+| ------| -- |-- |
+| `TP_SMALLINT` | [DbTypeArithmeticInt](DbTypeArithmeticInt) | 2-byte signed interger
+| `TP_INT` | [DbTypeArithmeticInt](DbTypeArithmeticInt) | 4-byte signed interger
+
+
+# Instance Properties
 | Name | Type | Description
 | ------| -- |-- |
 | `model` | [DbModel](DbModel) | The related database model instance
