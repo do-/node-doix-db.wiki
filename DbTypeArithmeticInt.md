@@ -4,4 +4,4 @@
 | Name | Type | Description
 | ------| -- |-- |
 | `bytes` | int | The number of bytes used to store values of this type (2 for `SMALLINT`, 4 for `INT` etc.)
-| `isSigned` | Boolean | Whether the values of this type can represent negative values (ANSI SQL doesn't support such types)	
+| `isSigned` | Boolean | Whether the values of this type can represent negative values (`false` for all ANSI SQL integer types)	
