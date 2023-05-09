@@ -22,6 +22,13 @@ An instance of `DbLang` or its descendant must be available as the `.lang` prope
 
 # Methods
 
+## `compareColumns`
+For given `asIs` and `toBe` [DbColumn](DbColumn)s, returns an array of strings meaning the names of their differing properties, specifically:
+* `nullable` if `.nullable` values are not strictly equal;
+* `default` if `isEqualColumnDefault ()` returned `false`;
+* `typeDim` if `isAdequateColumnTypeDim ()` returned `false`.
+So, a non-empty result means that `asIs` requires some `ALTER` statement(s) to be applied to comply with the `toBe` definition.
+
 ## `genCreateMockView`
 For a given object [DbView](DbView) `view`, returns the `CREATE VIEW ...` statement text describing a view containing all `view.columns` and exactly one row with all `NULL` values.
 
