@@ -9,7 +9,11 @@ An instance of `DbLang` or its descendant must be available as the `.lang` prope
 | ------| -- |-- |
 | `TP_SMALLINT` | [DbTypeArithmeticInt](DbTypeArithmeticInt) | 2-byte signed interger
 | `TP_INT` | [DbTypeArithmeticInt](DbTypeArithmeticInt) | 4-byte signed interger
-
+| `TP_BIGINT` | [DbTypeArithmeticInt](DbTypeArithmeticInt) | 8-byte signed interger
+| `TP_REAL` | [DbTypeArithmeticFloat](DbTypeArithmeticFloat) | floating point `REAL`
+| `TP_NUMERIC` | [DbTypeArithmeticFixed](DbTypeArithmeticFixed) | the base fixed point arithmetic type (also used for `DECIMAL`)
+| `TP_CHAR` | [DbTypeCharacter](DbTypeCharacter) | string type named `CHAR`
+| `TP_VARCHAR` | [DbTypeCharacter](DbTypeCharacter) | string type named `VARCHAR`
 
 # Instance Properties
 | Name | Type | Description
