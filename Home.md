@@ -18,4 +18,5 @@
 * [DbType](DbType)
   * [DbTypeArithmetic](DbTypeArithmetic)
     * [DbTypeArithmeticFixed](DbTypeArithmeticFixed)
+    * [DbTypeArithmeticFloat](DbTypeArithmeticFloat)
   * [DbTypeCharacter](DbTypeCharacter)
