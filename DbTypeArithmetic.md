@@ -1,0 +1,1 @@
+`DbTypeArithmetic` is a [DbType](DbType) descendant representing all kinds of numeric types: not just `NUMERIC`, but also `REAL`, `INTEGER` and, in general, types any types good for arithmetic operations.
