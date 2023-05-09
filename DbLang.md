@@ -56,6 +56,11 @@ For a given pair of [DbObject](DbObject)s `asIs` and `toBe`, returns:
 * `'migrate'` if `asIs` can be transformed to `toBe` by creating a copy of `asIs` / transferring data / dropping `asIs` / renaming the copy;
 * `null` if no action is needed for such transformation.
 
+## `isAdequateColumnType`
+For given `asIs` and `toBe` [DbType](DbType)s, returns a Boolean showing whether `asIs` is good to be used in place of `toBe` without any modification.
+
+The base implementation only allows [DbTypeArithmeticInt](DbTypeArithmeticInt) with more `bytes`, i. e. `BIGINT` in place of `INT`.
+
 ## `isEqualColumnDefault`
 For given `asIs` and `toBe` strings, returns a Boolean showing whether they mean the same expression used in a column `DEFAULT` clause.
 
