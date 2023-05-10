@@ -9,6 +9,7 @@
 | `comment` | `String` | Comment for this column
 | `reference` | [DbReference](DbReference) | (if present)
 | `type` | `String` | Name of the data type
+| `typeDef` | [DbType](DbType) | The result of [DbLang](DbLang)'s `getTypeDefinition ()`
 | `typeDim` | `String` | `${type}[(${size}[,${scale}])]`
 | `size` | `int` | Maximum size of the data (length for VARCHAR, precision for DECIMAL etc.). The exact meaning (units etc.) and the mere existence meaning depends of the `type`. 
 | `scale` | `int` | For DECIMAL, his synonyms and/or derived types, (NUMERIC etc.) means the length of the fractional part. Must be absent for other types.
