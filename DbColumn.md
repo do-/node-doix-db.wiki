@@ -86,5 +86,6 @@ With the given [DbLang](DbLang) `lang`, calculates all properties specific to th
 In the base implementation:
 * sets `qName` to [`lang.quoteName (this.name)`](DbLang#quotename);
 * if `type` is defined (which is not the case with `reference`):
-  * resets `type` to [`lang.getCanonicalTypeName (this.type)`](DbLang#getcanonicaltypename);
+  * sets `typeDef` to [`lang.getTypeDefinition (this.type)`](DbLang#gettypedefinition);
+  * resets `type` to `typeDef.name` (so it gets normalized);
   * sets `typeDim` to [`lang.getDbColumnTypeDim (this)`](DbLang#getdbcolumntypedim).
