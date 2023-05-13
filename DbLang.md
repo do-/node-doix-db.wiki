@@ -29,9 +29,6 @@ For given `asIs` and `toBe` [DbColumn](DbColumn)s, returns an array of strings m
 * `typeDim` if `isAdequateColumnTypeDim ()` returned `false`.
 So, a non-empty result means that `asIs` requires some `ALTER` statement(s) to be applied to comply with the `toBe` definition.
 
-## `genCreateMockView`
-For a given object [DbView](DbView) `view`, returns the `CREATE VIEW ...` statement text describing a view containing all `view.columns` and exactly one row with all `NULL` values.
-
 ## `getDbObjectClass`
 Implements the [duck typing](https://en.wikipedia.org/wiki/Duck_typing), like: _"if it has columns and an SQL query source, it's a view"_. For a given plain Object `o`, returns a [DbObject](DbObject) class descendant to be instantiated with `o`. In the base version:
 * if `o` has no `columns` property, throws an error;
@@ -108,6 +105,9 @@ More specifically:
 * if it returns `null`, nothing is appended to `filter.sql`, but `genComparisonRightPart` may have mutated it as a side effect.
 
 In the default implementation, for a non-standard `ILIKE` operator, `genComparisonRightPart` sets `filter.sql` to `UPPER(${table}.${columns}) LIKE UPPER(?)`.
+
+## `genDDL ()`
+This generator is called internally by [DbMigrationPlan](DbMigrationPlan) to produce the actual SQL (DDL) sequence.
 
 ## `quoteName`
 Quotes the given `name` according to [ANSI SQL-99](https://github.com/ronsavage/SQL/blob/master/sql-99.bnf) standard: with double quotes, escaping `"` as `""`.
