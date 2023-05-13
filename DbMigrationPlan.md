@@ -27,6 +27,9 @@ Not to be called directly. Use [createMigrationPlan](createMigrationPlan) instea
 | `migrate-column` | Emitted by `inspectStructure` method for each [DbColumn](DbColumn) in `toBe` requiring some complex data migration script | Add it to `asIs.get (tableName).toDo.get ('migrate-column')` array
 
 # Methods
+## genDDL ()
+This generator yields a sequence of [sql, params] arrays to render the underlying database structure up to date with `toBe`. Actually, this is a shortcut to `lang.genDDL ()` that must implement it for each of DBMS supported.
+
 ## inspectStructure ()
 For each `toBe` entry, emits:
 * `'recreate'` if the object type doesn't belong to `lang.getDbObjectClassesToDiscover` (i. e., it's a [DbView](DbView));
