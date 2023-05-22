@@ -125,7 +125,10 @@ Returns an [ANSI SQL-99](https://github.com/ronsavage/SQL/blob/master/sql-99.bnf
 Otherwise (i. e. for any non-`null` Object, including `Date`s and `Array`s), an error is thrown.
 
 ## `genColumnDefault`
-For a given [DbColumn](DbColumn), returns the corresponding `DEFAULT ...` clause to be used in `CREATE TABLE`.
+For a given [DbColumn](DbColumn), returns the corresponding `DEFAULT ...` part of the `genColumnDefinition`.
+
+## `genColumnDefinition`
+For a given [DbColumn](DbColumn), returns the corresponding [definition](https://github.com/ronsavage/SQL/blob/3cfa9bf8cf3ccd986eaf78bfa7e861ef36f88b95/sql-2016.ebnf#L5291).
 
 ## `appendFilter`
 Given a given String `sql`, an Array of `params`, and a `{sql, params}` object called `filter`, this method pushes all `filter.params` into `params` and returns `sql + filter.sql`.
