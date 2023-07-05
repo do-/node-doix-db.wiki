@@ -26,17 +26,17 @@ module.exports = {
     
     pk: 'id',
 
-/* CREATE */
+  /* CREATE */
 
 //  options: 'RECURSIVE',
 
-/* VIEW ${name} */
+  /* VIEW ${name} */
 
 //  specification: '(id)',
 
-/* AS */
+  /* AS */
 
-    sql: 'SELECT 1 AS id' // + ' WITH CHECK OPTION',
+    sql: 'SELECT 1 AS id' // + ' WITH CHECK OPTION'
 
 }
 ```
