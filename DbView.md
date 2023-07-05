@@ -14,7 +14,29 @@
 | `specification` | `String` | Part of `CREATE VIEW` between the view name and `AS` | May contain a custom column list (unrelated to `columns`) and some vendor specific options
 | `options` | `String` |  SQL code to place between `CREATE` and `VIEW` | `RECURSIVE` and so on.
 
-# Constructor
+# Sample description file
 ```js
-new DbView ({columns, pk})
+module.exports = {
+
+    label: 'Some view',
+
+    columns: {
+        id: 'int    // PK',
+    },
+    
+    pk: 'id',
+
+/* CREATE */
+
+//  options: 'RECURSIVE',
+
+/* VIEW ${name} */
+
+//  specification: '(id)',
+
+/* AS */
+
+    sql: 'SELECT 1 AS id' // + ' WITH CHECK OPTION',
+
+}
 ```
