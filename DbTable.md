@@ -10,6 +10,7 @@
 | `qName`| `String` | fully qualified and quoted name of the object safe to be interpolated in SQL, DDL etc. Set by a [DbLang](DbLang) descendant
 | `columns`| {String: [DbColumn](DbColumn)} Object| data columns definitions
 | `pk` | [`String`] | the list of column names composing the primary key
+| `triggers` | [[DbTrigger](DbTrigger)] | the list of table's triggers
 
 # Sample description file
 ```js
