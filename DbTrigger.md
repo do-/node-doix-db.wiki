@@ -12,20 +12,15 @@
 
 # Sample fragment of a [DbTable](DbTable) description file
 ```js
-
-    	{
-
-	/* CREATE */
-//		options: 'CONSTRAINT',
-	/* TRIGGER ${qName} */
-		phase  : 'BEFORE INSERT OR UPDATE',
-	/* ON ${table.qName} */
-		action : 'FOR EACH ROW',
-		sql    : `
-			/* trigger body */
-		`,
-    	},
-
-
-}
+    {
+/* CREATE */
+//	options: 'CONSTRAINT',
+/* TRIGGER ${qName} */
+	phase  : 'BEFORE INSERT OR UPDATE',
+/* ON ${table.qName} */
+	action : 'FOR EACH ROW',
+	sql    : `
+		/* trigger body */
+	`,
+    },
 ```
