@@ -14,7 +14,7 @@
 ```js
     {
 /* CREATE */
-//	options: 'CONSTRAINT',
+//	options: '',
 /* TRIGGER ${qName} */
 	phase  : 'BEFORE INSERT OR UPDATE',
 /* ON ${table.qName} */
