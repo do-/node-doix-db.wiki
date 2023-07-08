@@ -1,4 +1,4 @@
-`DbTrigger` is an object describing a [DbTable](DbTable)'s trigger.
+`DbTrigger` is an [DbObject](DbObject) descendant describing a [DbTable](DbTable)'s trigger.
 
 # Properties
 | Name | Type | Description
