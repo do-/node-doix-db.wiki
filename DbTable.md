@@ -1,4 +1,4 @@
-`DbTable` is [DbRelation](DbRelation) descendant describing a regular relational database table.
+`DbTable` is a [DbRelation](DbRelation) descendant describing a regular relational database table.
 
 # Properties
 | Name | Type | Description
@@ -11,7 +11,30 @@
 | `columns`| {String: [DbColumn](DbColumn)} Object| data columns definitions
 | `pk` | [`String`] | the list of column names composing the primary key
 
-# Constructor
+# Sample description file
 ```js
-new DbTable ({columns, pk})
+module.exports = {
+
+    label: 'Some view',
+
+    columns: {
+        id: 'int    // PK',
+    },
+    
+    pk: 'id',
+
+    triggers: [
+
+    	{
+//		options: 'CONSTRAINT',
+		phase  : 'BEFORE INSERT OR UPDATE',
+		action : 'FOR EACH ROW',
+		sql    : `
+			/* trigger body */
+		`,
+    	},
+
+    ],
+
+}
 ```
