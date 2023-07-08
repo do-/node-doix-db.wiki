@@ -1,4 +1,4 @@
-`DbView` is [DbRelation](DbRelation) descendant describing a [SQL view](https://en.wikipedia.org/wiki/View_(SQL)).
+`DbView` is a [DbRelation](DbRelation) descendant describing a [SQL view](https://en.wikipedia.org/wiki/View_(SQL)).
 
 # Properties
 | Name | Type | Description | Notes
