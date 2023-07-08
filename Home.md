@@ -5,6 +5,7 @@
       * [DbRelation](DbRelation): [DbTable](DbTable), [DbView](DbView)
         * [DbColumn](DbColumn)
           * [DbReference](DbReference)
+        * [DbTrigger](DbTrigger)
     * [DbObjectMerger](DbObjectMerger)
 * [DbQuery](DbQuery)
   * [DbQueryColumn](DbQueryColumn)
