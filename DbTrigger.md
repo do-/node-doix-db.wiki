@@ -18,7 +18,7 @@
 /* TRIGGER ${qName} */
 	phase  : 'BEFORE INSERT OR UPDATE',
 /* ON ${table.qName} */
-	action : 'FOR EACH ROW',
+	action : 'FOR EACH ROW /* WHEN TRUE */',
 	sql    : `
 		/* trigger body */
 	`,
