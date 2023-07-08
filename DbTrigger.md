@@ -3,6 +3,7 @@
 # Properties
 | Name | Type | Description
 | ------| -- |-- |
+| `table`| [DbTable](DbTable) | The table this trigger belongs to
 | `name`| `String` | logical name of this trigger. Normally, generated.
 | `qName`| `String` | quoted name of the trigger safe to be interpolated in SQL, DDL etc. Set by a [DbLang](DbLang) descendant
 | `options`| `String` | The DDL text to place between `CREATE` and `TRIGGER` 
