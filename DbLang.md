@@ -106,6 +106,10 @@ More specifically:
 
 In the default implementation, for a non-standard `ILIKE` operator, `genComparisonRightPart` sets `filter.sql` to `UPPER(${table}.${columns}) LIKE UPPER(?)`.
 
+## `getTriggerName`
+
+For a given [DbTable](DbTable) `table` and an integer `n`, returns a string to be used as the `n`th `table`'s [trigger](DbTrigger) `name`.
+
 ## `genDDL ()`
 This generator is called internally by [DbMigrationPlan](DbMigrationPlan) to produce the actual SQL (DDL) sequence.
 
