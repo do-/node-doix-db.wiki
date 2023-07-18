@@ -9,7 +9,7 @@ module.exports = {
   label: 'Some stored procedure',
 
   lang: 'LMNOPQRST',
-
+/*
   parameters: [
     'id INT',
     'delta DECIMAL (10,2) = 0',
@@ -21,7 +21,7 @@ module.exports = {
       default: "''",
     },
   ],
-
+*/
   body: `
     BEGIN
       /*TODO: implement some feature*/
