@@ -31,9 +31,13 @@ So, a non-empty result means that `asIs` requires some `ALTER` statement(s) to b
 
 ## `getDbObjectClass`
 Implements the [duck typing](https://en.wikipedia.org/wiki/Duck_typing), like: _"if it has columns and an SQL query source, it's a view"_. For a given plain Object `o`, returns a [DbObject](DbObject) class descendant to be instantiated with `o`. In the base version:
-* if `o` has no `columns` property, throws an error;
-* if `o` has the `sql` property, returns [DbView](DbView);
-* otherwise, returns [DbTable](DbTable).
+* if `o` has the `columns` property, returns a [DbRelation](DbRelation) descendant:
+  * either [DbView](DbView) (if the `sql` property is present)
+  * or [DbTable](DbTable)
+* if `o` has the `body` property, returns a [DbRoutine](DbRoutine) descendant:
+  * either [DbFunction](DbFunction) (if the `returns` property is present)
+  * or [DbProcedure](DbProcedure)
+* otherwise, throws an Error.
 
 ## `getDbObjectClassesToDiscover`
 Returns the list of [DbObject](DbObject) subclasses that [DbMigrationPlan](DbMigrationPlan) must discover with its `loadStructure` method. In the default implementation, returns `[DbTable]`.
