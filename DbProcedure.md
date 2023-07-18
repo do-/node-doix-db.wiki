@@ -1,0 +1,1 @@
+`DbProcedure` is a [DbRoutine](DbRoutine) descendant representing a [stored procedure](https://en.wikipedia.org/wiki/Stored_procedure).
