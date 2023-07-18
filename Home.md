@@ -7,6 +7,7 @@
           * [DbReference](DbReference)
         * [DbTrigger](DbTrigger)
       * [DbRoutine](DbRoutine): [DbProcedure](DbProcedure), [DbFunction](DbFunction)
+        * [DbRoutineParameter](DbRoutineParameter)
     * [DbObjectMerger](DbObjectMerger)
 * [DbQuery](DbQuery)
   * [DbQueryColumn](DbQueryColumn)
