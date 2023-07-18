@@ -8,7 +8,6 @@ module.exports = {
 
   label: 'Some stored procedure',
 
-  lang: 'LMNOPQRST',
 /*
   parameters: [
     'id INT',
@@ -22,6 +21,9 @@ module.exports = {
     },
   ],
 */
+
+  lang: 'LMNOPQRST',
+
   body: `
     BEGIN
       /*TODO: implement some feature*/
