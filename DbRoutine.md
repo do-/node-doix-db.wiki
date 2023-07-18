@@ -1,4 +1,4 @@
-`DbRoutine` is a [DbRelation](DbRelation) descendant describing a stored piece of executable code.
+`DbRoutine` is a [DbObject](DbObject) descendant describing a stored piece of executable code.
 
 # Properties
 | Name | Type | Description | Notes
@@ -11,3 +11,4 @@
 | `lang` | `String` | The programming language name | Such as `'SQL'`
 | `parameters` | [[DbRoutineParameter](DbRoutineParameter)] | Parameter list | 
 | `body` | `String` | The source code | In `lang`
+| `options` | [`String`] | Miscellaneous options | Vendor specific
