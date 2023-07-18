@@ -1,5 +1,7 @@
 `DbRoutine` is a [DbObject](DbObject) descendant describing a stored piece of executable code.
 
+This class is considered abstract, instances must be [DbProcedure](DbProcedure)s, [DbFunction](DbFunction)s or, maybe, some vendor specific objects.
+
 # Properties
 | Name | Type | Description | Notes
 | ------| -- |-- |- |
