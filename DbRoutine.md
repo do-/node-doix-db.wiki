@@ -13,4 +13,4 @@ This class is considered abstract, instances must be [DbProcedure](DbProcedure)s
 | `lang` | `String` | The programming language name | Such as `'SQL'`
 | `parameters` | [[DbRoutineParameter](DbRoutineParameter)] | Parameter list | `[]` by default
 | `body` | `String` | The source code | In `lang`
-| `options` | [`String`] | Miscellaneous options | Vendor specific
+| `options` | [`String`] | Miscellaneous options | Vendor specific,  `[]` by default
