@@ -1,0 +1,1 @@
+`DbFunction` is a [DbRoutine](DbRoutine) descendant representing a [user defined function](https://en.wikipedia.org/w/index.php?title=User-defined_function&oldid=1155922654#Databases).
