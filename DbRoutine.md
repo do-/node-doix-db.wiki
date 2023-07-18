@@ -11,6 +11,6 @@ This class is considered abstract, instances must be [DbProcedure](DbProcedure)s
 | `localName`| `String` | Part of `name` from the first `'.'` char to the end, or the copy of `name`. | Unquoted
 | `qName`| `String` | Qualified name | quoted name of the object safe to be interpolated in SQL, DDL etc. Set by a [DbLang](DbLang) descendant
 | `lang` | `String` | The programming language name | Such as `'SQL'`
-| `parameters` | [[DbRoutineParameter](DbRoutineParameter)] | Parameter list | 
+| `parameters` | [[DbRoutineParameter](DbRoutineParameter)] | Parameter list | `[]` by default
 | `body` | `String` | The source code | In `lang`
 | `options` | [`String`] | Miscellaneous options | Vendor specific
