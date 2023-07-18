@@ -4,7 +4,7 @@
 ```js
 module.exports = {
 
-  label: 'Some stored procedure',
+  label: 'My own function',
 /*
   parameters: [
     'id INT',
@@ -18,15 +18,11 @@ module.exports = {
     },
   ],
 */
-  returns: 'TIMESTAMP',
+  returns: 'BOOLEAN',
 
   lang: 'SQL',
 
-  body: `
-    BEGIN
-      /*TODO: implement some feature*/
-    END;
-  `,
+  body: `NOW () IS NULL`,
 
 /*
   options: [
