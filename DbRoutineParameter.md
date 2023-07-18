@@ -13,7 +13,7 @@
 The class implements a tiny DSL to build `DbRoutineParameter` objects from formatted strings.
 ```
 parameter ::= mode? name type ("=" default)
-mode      ::= (IN | OUT | INOUT)
+mode      ::= ("IN" | "OUT" | "INOUT")
 ```
 
 Example:
