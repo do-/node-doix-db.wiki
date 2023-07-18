@@ -8,4 +8,6 @@
 | `schemaName`| `String` | Part of `name` from the beginning to the first `'.'` char, or `null`.| Unquoted
 | `localName`| `String` | Part of `name` from the first `'.'` char to the end, or the copy of `name`. | Unquoted
 | `qName`| `String` | Qualified name | quoted name of the object safe to be interpolated in SQL, DDL etc. Set by a [DbLang](DbLang) descendant
-| `body` | `String` | The source code | 
+| `lang` | `String` | The programming language name | Such as `'SQL'`
+| `parameters` | [[DbRoutineParameter](DbRoutineParameter)] | Parameter list | 
+| `body` | `String` | The source code | In `lang`
