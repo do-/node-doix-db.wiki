@@ -31,9 +31,10 @@ module.exports = {
     keys: {
         label    :  'label'                   // like {parts: ['label']},
         priority : ['priority DESC', 'label'] // like {parts: ['priority DESC', 'label']},
-        name     : {
-          parts   :  ['name'],
-          options :  [
+        a_very_custom_index : {
+//        localName :  ['ix_some_table_cust'],
+          parts     :  ['SUBSTR(name, 1, 10) DESC NULLS FIRST'],
+          options   :  [
             'UNIQUE',
             'USING BTREE',
             'WHERE priority = 10',
