@@ -1,5 +1,7 @@
 `DbIndex` is a [DbObject](DbObject) descendant describing a (secondary) [index](https://en.wikipedia.org/w/index.php?title=Database_index&oldid=1165044408) (normally, a bound to a [DbTable](DbTable)).
 
+Though omnipresent, indexes are completely vendor specific, they are not covered by any ANSI SQL section.
+
 # Properties
 | Name | Type | Description| Notes
 | ------| -- |-- |-- |
