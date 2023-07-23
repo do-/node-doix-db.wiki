@@ -7,4 +7,5 @@
 | `schemaName`| `String` | Part of `name` from the beginning to the first `'.'` char, or `null`.|Normally, copied from `relation`
 | `localName`| `String` | The name of this index in its schema
 | `qName` | `String` | Quoted name of this index, good for SQL (DDL etc.)
-| `parts` | [`String`] | The list of expressions for the `ON` clause | interpolated as it; typically, just column names
+| `parts` | [`String`] | The list of expressions for the `ON` clause | mandatory; interpolated as is; typically, just column names
+| `options` | [`String`] | The list of global options for this index | `[]` by default
