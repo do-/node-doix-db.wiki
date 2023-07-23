@@ -19,15 +19,20 @@ module.exports = {
     label: 'Some table',
 
     columns: {
-        id:    'int    // PK',
-        name:  'text   // Technical name',
-        label: 'text   // Human readable name',
+        id:       'int  // PK',
+        name:     'text // Technical name',
+        label:    'text // Human readable name',
+        priority: 'int  // Bigger values first',
     },
     
     pk: 'id',
 
     keys: {
-
+        label    :  'label'                   // like {parts: ['label']},
+        priority : ['priority DESC', 'label'] // {parts: ['priority DESC', 'label']},
+        name  : {
+          parts: 'name'
+        },
     },
 
     triggers: [
