@@ -7,4 +7,4 @@
 | `name` | `String` | Logical name (identifier) of this index
 | `schemaName`| `String` | Part of `name` from the beginning to the first `'.'` char, or `null`.
 | `localName`| `String` | Part of `name` from the first `'.'` char to the end, or the copy of `name`.
-| `qName` | `String` | Quoted name of this column, good for SQL (DDL etc.)
+| `qName` | `String` | Quoted name of this index, good for SQL (DDL etc.)
