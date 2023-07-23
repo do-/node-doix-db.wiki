@@ -13,6 +13,7 @@ and, possibly other similar things.
 | `qName`| `String` | fully qualified and quoted name of the object safe to be interpolated in SQL, DDL etc. Set by a [DbLang](DbLang) descendant
 | `columns`| {String: [DbColumn](DbColumn)} Object| data columns definitions
 | `pk` | [`String`] | the list of column names composing the primary key
+| `keys`| {String: [DbIndex](DbIndex)} Object| index definitions
 
 # Constructor
 This class is considered abstract, so the constructor
