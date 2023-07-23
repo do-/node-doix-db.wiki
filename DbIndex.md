@@ -2,6 +2,19 @@
 
 Though omnipresent, indexes are completely vendor specific, they are not covered by any ANSI SQL section.
 
+Nevertheless, most popular SQL dialects support statements like
+
+```sql
+CREATE           /* ...options... */ 
+INDEX            /* ...options... */ 
+${index.qName}   /* ...options... */ 
+ON               /* ...options... */ 
+${table.qName}   /* ...options... */ 
+(${index.parts}) /* ...options... */
+```
+
+So, this class represent all components mentioned above, where all `options` are collected in one array. It's up to each [DbLang](DbLang) descendant to distribute them properly.
+
 # Properties
 | Name | Type | Description| Notes
 | ------| -- |-- |-- |
