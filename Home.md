@@ -5,6 +5,7 @@
       * [DbRelation](DbRelation): [DbTable](DbTable), [DbView](DbView)
         * [DbColumn](DbColumn)
           * [DbReference](DbReference)
+        * [DbIndex](DbIndex)
         * [DbTrigger](DbTrigger)
       * [DbRoutine](DbRoutine): [DbProcedure](DbProcedure), [DbFunction](DbFunction)
         * [DbRoutineParameter](DbRoutineParameter)
