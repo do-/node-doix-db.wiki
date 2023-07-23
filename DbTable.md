@@ -32,7 +32,11 @@ module.exports = {
         priority : ['priority DESC', 'label'] // like {parts: ['priority DESC', 'label']},
         name     : {
           parts   :  ['name'],
-          options :  ['WHERE priority = 10'],
+          options :  [
+            'UNIQUE',
+            'USING BTREE',
+            'WHERE priority = 10',
+          ],
         },
     },
 
