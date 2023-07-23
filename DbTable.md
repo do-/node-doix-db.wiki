@@ -31,7 +31,7 @@ module.exports = {
         label    :  'label'                   // like {parts: ['label']},
         priority : ['priority DESC', 'label'] // like {parts: ['priority DESC', 'label']},
         name     : {
-          parts   :  'name' // like {parts: ['name']},
+          parts   :  ['name'],
           options :  ['WHERE priority = 10'],
         },
     },
