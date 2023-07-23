@@ -16,13 +16,19 @@
 ```js
 module.exports = {
 
-    label: 'Some view',
+    label: 'Some table',
 
     columns: {
-        id: 'int    // PK',
+        id:    'int    // PK',
+        name:  'text   // Technical name',
+        label: 'text   // Human readable name',
     },
     
     pk: 'id',
+
+    keys: {
+
+    },
 
     triggers: [
 
