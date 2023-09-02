@@ -24,3 +24,20 @@ So, this class represent all components mentioned above, where all `options` are
 | `qName` | `String` | Quoted name of this index, good for SQL (DDL etc.)
 | `parts` | [`String`] | The list of expressions for the `ON` clause | mandatory; interpolated as is; typically, just column names
 | `options` | [`String`] | The list of global options for this index | `[]` by default
+
+# Sample fragment of a [DbTable](DbTable) description file
+```js
+    keys: {
+        label    :  'label'                   // like {parts: ['label']},
+        priority : ['priority DESC', 'label'] // like {parts: ['priority DESC', 'label']},
+        a_very_custom_index : {
+//        localName :  ['ix_some_table_cust'],
+          parts     :  ['SUBSTR(name, 1, 10) DESC NULLS FIRST'],
+          options   :  [
+            'UNIQUE',
+            'USING BTREE',
+            'WHERE priority = 10',
+          ],
+        },
+    },
+```
