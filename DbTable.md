@@ -29,7 +29,7 @@ module.exports = {
     pk: 'id',
 
     keys: {
-        bad_idea :   null                     // this index will be removed, if not yet        label    :  'label'                   // like {parts: ['label']},
+        bad_idea :   null,                    // this index will be removed, if not yet        label    :  'label'                   // like {parts: ['label']},
         priority : ['priority DESC', 'label'] // like {parts: ['priority DESC', 'label']},
         a_very_custom_index : {
 //        localName :  ['ix_some_table_cust'],
