@@ -28,9 +28,9 @@ So, this class represent all components mentioned above, where all `options` are
 # Sample fragment of a [DbTable](DbTable) description file
 ```js
     keys: {
-        bad_idea :   null                     // this index will be removed, if not yet
-        label    :  'label'                   // like {parts: ['label']}
-        priority : ['priority DESC', 'label'] // like {parts: ['priority DESC', 'label']}
+        bad_idea :   null,                     // this index will be removed, if not yet
+        label    :  'label',                   // like {parts: ['label']}
+        priority : ['priority DESC', 'label'], // like {parts: ['priority DESC', 'label']}
         a_very_custom_index : {
 //        localName :  ['ix_some_table_cust'],
           parts     :  ['SUBSTR(name, 1, 10) DESC NULLS FIRST'],
