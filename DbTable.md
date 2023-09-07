@@ -28,6 +28,11 @@ module.exports = {
     
     pk: 'id',
 
+    data: [             // mandatory data for system dictionaries
+        {id: 1, name: 'admin'},
+        {id: 2, name: 'user'},
+    ],
+
     keys: {
         bad_idea :   null,                     // this index will be removed, if not yet
         label    :  'label',                   // like {parts: ['label']},
