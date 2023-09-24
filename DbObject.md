@@ -8,7 +8,7 @@
 | `schemaName`| `String` | Part of `name` from the beginning to the first `'.'` char, or `null`.
 | `localName`| `String` | Part of `name` from the first `'.'` char to the end, or the copy of `name`.
 | `qName`| `String` | fully qualified and quoted name of the object safe to be interpolated in SQL, DDL etc. Set by a [DbLang](DbLang) descendant
-| `label`| `String` | Human readable descriptive text to be set via `COMMENT ON` like SQL statements
+| `comment`| `String` | Human readable descriptive text to be set via `COMMENT ON` like SQL statements
 
 # Constructor
 This class is considered abstract, so the constructor
