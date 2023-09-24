@@ -23,9 +23,9 @@ Not to be called directly. Use [createMigrationPlan](createMigrationPlan) instea
 | `alter` | Emitted by `inspectStructure` method for each `toBe` value that requires (only) some `ALTER ...` statements | Add it to `toDo.get ('alter')` array
 | `comment` | Emitted by `inspectStructure` method for each `toBe` value that already exists, but requires the comment to be changed | Add it to `toDo.get ('comment')` array
 | `migrate` | Emitted by `inspectStructure` method for each `toBe` value that requires a complex data migration script | Add it to `toDo.get ('migrate')` array
-| `add-column` | Emitted by `inspectStructure` method for each [DbColumn](DbColumn) in `toBe` entities without an `asIs` counterpart | Add it to `asIs.get (tableName).toDo.get ('add-column')` and `toDo.get ('comment-column')` arrays
+| `add-column` | Emitted by `inspectStructure` method for each [DbColumn](DbColumn) in `toBe` entities without an `asIs` counterpart | Add it to `asIs.get (tableName).toDo.get ('add-column')` and `asIs.get (tableName).toDo.get ('comment-column')` arrays
 | `alter-column` | Emitted by `inspectStructure` method for each [DbColumn](DbColumn) in `toBe` requiring some `ALTER ... COLUMN ...` | Add it to `asIs.get (tableName).toDo.get ('alter-column')` array
-| `migrate-column` | Emitted by `inspectStructure` method for each [DbColumn](DbColumn) in `toBe` requiring some complex data migration script | Add it to `asIs.get (tableName).toDo.get ('migrate-column')` and `toDo.get ('comment-column')` arrays
+| `migrate-column` | Emitted by `inspectStructure` method for each [DbColumn](DbColumn) in `toBe` requiring some complex data migration script | Add it to `asIs.get (tableName).toDo.get ('migrate-column')` and `asIs.get (tableName).toDo.get ('comment-column')` arrays
 | `comment-column` | Emitted by `inspectStructure` method for each `toBe` value that already exists, but requires the comment to be changed | Add it to `toDo.get ('comment')` array
 
 # Methods
