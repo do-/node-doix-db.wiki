@@ -26,6 +26,7 @@ Not to be called directly. Use [createMigrationPlan](createMigrationPlan) instea
 | `add-column` | Emitted by `inspectStructure` method for each [DbColumn](DbColumn) in `toBe` entities without an `asIs` counterpart | Add it to `asIs.get (tableName).toDo.get ('add-column')` array
 | `alter-column` | Emitted by `inspectStructure` method for each [DbColumn](DbColumn) in `toBe` requiring some `ALTER ... COLUMN ...` | Add it to `asIs.get (tableName).toDo.get ('alter-column')` array
 | `migrate-column` | Emitted by `inspectStructure` method for each [DbColumn](DbColumn) in `toBe` requiring some complex data migration script | Add it to `asIs.get (tableName).toDo.get ('migrate-column')` array
+| `comment-column` | Emitted by `inspectStructure` method for each `toBe` value that already exists, but requires the comment to be changed | Add it to `toDo.get ('comment')` array
 
 # Methods
 ## genDDL ()
