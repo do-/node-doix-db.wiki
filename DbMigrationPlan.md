@@ -33,11 +33,13 @@ This generator yields a sequence of [sql, params] arrays to render the underlyin
 
 ## inspectStructure ()
 For each `toBe` entry, emits:
-* `'recreate'` if the object type doesn't belong to `lang.getDbObjectClassesToDiscover` (i. e., it's a [DbView](DbView));
-* `'create'` if the object name misses from `asIs`;
+* `'recreate'` and `'comment'` (including a `'comment'` for each of `columns`, if any) when the object type doesn't belong to `lang.getDbObjectClassesToDiscover` (i. e., it's a [DbView](DbView));
+* `'create'` and `'comment'` when the object name misses from `asIs`;
 * whatever [DbLang.getRequiredMutation ()](DbLang#getrequiredmutation) returns in the context of the eponymous `asIs` entry:
-  * `'alter'` if `ALTER ...` statements are to be generated;
+  * `'alter'` if `ALTER ...` statements are to be generated for the object as a whole;
   * `'migrate'` if data migration with temporary copy is required;
+  * `'alter-column'` if `ALTER ...` statements are to be generated for individual columns;
+  * `'migrate-column'` and `'comment'` for columns to be recreated with a temporary copy;
   * nothing at all for an existing object already compatible with `toBe` requirements.
 
 For equally typed [DbRelation](DbRelation) compatible `toBe` / `asIs` object pair, `.columns` are compared to emit `add-column` / `alter-column` / `migrate-column` events. Default handlers for those events fill up the `asIs.get (tableName).toDo` map, so the existing objects descriptions fetched from the physical database are completed with lists of necessary actions.
