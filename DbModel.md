@@ -22,15 +22,15 @@ If `db` is set, the model injects there a reference to itself: `myModel.db.model
 # Properties
 | Name | Type | Description
 | ------| -- |-- |
-| `map` | [DbObjectMap](DbObjectMap) | Collection of [DbRelation](DbRelation)s of the database described
+| `schemata` | Map | Collection of [DbSchema](DbSchema)s of the database described
+| `defaultSchema` | [DbSchema](DbSchema) | The default schema behind this model, alias for `this.schemata.get (null)` 
+| `map` | [DbObjectMap](DbObjectMap) | Contents of the default schema, alias for `this.defaultSchema.map`
 | `db` | [DbPool](DbPool) | Source of physical connections to the database
 | `lang` | [DbLang](DbLang) | Normally, a copy of `db.lang` made by `loadModules ()`
 
 # Events
 | Name | AKA | Description |
 | ---- | ----| ----------  |
-`'modules-loaded'` | `DbModel.EV_MODULES_LOADED` | Emitted by [`loadModules ()`](#loadModules) after [`this.map`](DbObjectMap) is completely loaded with values [merged](DbObjectMerger). By default, the [`createObjects ()`](#createObjects) invoker is subscribed here.
-`'object-created'` | `DbModel.EV_OBJECT_CREATED` | Emitted for each object created during [`createObjects ()`](#createObjects).  [`DbObject.setLang ()`](https://github.com/do-/node-doix-db/wiki/DbObject#setlang) is subscribed here.
 `'objects-created'` | `DbModel.EV_OBJECTS_CREATED` | Emitted at end of [`createObjects ()`](#createObjects). By default, the [`resolveReferences ()`](#resolveReferences) invoker is subscribed here.
 
 
