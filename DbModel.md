@@ -2,12 +2,14 @@
 
 # Constructor
 
-The only parameter, the bag of options, is mostly passed to [DbObjectMap](DbObjectMap), except for `db` option stored as eponymous property.
-
 ```js
 const myDB = // initialize connection
 const myModel = new DbModel ({
   db: myDB,
+  schemata: [
+    [null, 'public'],
+    'logs',
+  ],
   dir: {
     root: ['/opt/myProject'], 
 //    filter: (str, arr) => arr.at (-2) === 'Model', // **/Model/*
