@@ -1,6 +1,7 @@
 * [DbLang](DbLang)
 * [DbModel](DbModel)
   * [DbObjectMap](DbObjectMap)
+  * [DbSchema](DbSchema)
     * [DbObject](DbObject)
       * [DbRelation](DbRelation): [DbTable](DbTable), [DbView](DbView)
         * [DbColumn](DbColumn)
