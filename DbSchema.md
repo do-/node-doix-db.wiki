@@ -16,4 +16,4 @@
 
 # Methods
 ## add
-This synchronous method takes a string `name` and the arbitrary object `options`, sets name therein, calls `lang.getDbObjectClass (options)` and writes to `this.map` the new instance of that class having passed the same argument to the constructor, with `schema`, `model` and `lang` fields injected. Emits `'object-created'`. If `this.map` already has `name` set, throws an error.
+This synchronous method takes a string `name` and the arbitrary object `options`, sets `name` therein, calls `lang.getDbObjectClass (options)` and writes to `this.map` the new instance of that class having passed the same argument to the constructor, with `schema`, `model` and `lang` fields injected. Emits `'object-created'`. If `this.map` already has `name` set, throws an error.
