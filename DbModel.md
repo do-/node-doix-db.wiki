@@ -45,18 +45,6 @@ At this stage, `this.map` is filled up with database object definitions presente
 
 By default, emitting `'modules-loaded'` leads to invoking [`createObjects ()`](#createObjects).
 
-## createObject
-This synchronous method takes a string `name` and the arbitrary object `pojo`, sets `name` therein, calls `lang.getDbObjectClass ()` for the `pojo` and returns the new instance of that class having passed the same argument to the constructor.
-
-## createObjects
-This synchronous method scans `this.map`, invokes `createObject` for each `[name, pojo]` entry and replaces the value with the obtained result.
-
-So, for example, `{columns, pk}` objects become [DbTable](DbTable) instances, with [DbColumn](DbColumn) definitions [parsed](DbColumn#parse-) from DSL sources.
-
-For each object created, the `name` proprty is injected, same as the key in the `map`.
-
-At the end, emits the `'objects-created'` event.
-
 ## resolveReferences
 This synchronous method scans `this.map` for [DbRelation](DbRelation) instances and completes initialization of [DbReference](DbReference)s of their `columns` by setting `targetRelation` / `targetColumnName` / `targetColumn` and copying `targetColumn.type` to the cost column type.
 
