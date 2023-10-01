@@ -4,9 +4,10 @@
 | Name | Type | Description
 | ------| -- |-- |
 |`model`|[DbModel](DbModel)|The model this object belongs to.
-| `name`| `String` | logical name of this object in the containing [DbObjectMap](DbObjectMap). May have the `${schemaName}.${localName}` format.
-| `schemaName`| `String` | Part of `name` from the beginning to the first `'.'` char, or `null`.
-| `localName`| `String` | Part of `name` from the first `'.'` char to the end, or the copy of `name`.
+|`schema`|[DbSchema](DbSchema)|The schema this object belongs to.
+| `name`| `String` | logical name of this object in the containing `schema.map`. 
+| `schemaName`| `String` | Physical name of the schema, alias for `schema.schemaName`.
+| `localName`| `String` | Alias for `name`.
 | `qName`| `String` | fully qualified and quoted name of the object safe to be interpolated in SQL, DDL etc. Set by a [DbLang](DbLang) descendant
 | `comment`| `String` | Human readable descriptive text to be set via `COMMENT ON` like SQL statements
 
