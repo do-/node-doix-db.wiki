@@ -43,9 +43,6 @@ For given `name` and `schemaName`, creates a new [DbSchema](DbSchema) and stores
 ## getSchema
 For given `name`, returns the corresponding [DbSchema](DbSchema).
 
-## allInstancesOf
-For a given [DbObject](DbObject) descendant class, this generator lists all objects contained in the `.map` being instances of this class.
-
 ## loadModules
 This synchronous method loads the database object definitions given as module files. Basically calls `map.load ()`. At the end, emits the `'modules-loaded'` event.
 
