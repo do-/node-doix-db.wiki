@@ -35,6 +35,9 @@ If `db` is set, the model injects there a reference to itself: `myModel.db.model
 
 
 # Methods
+## addSchema
+For given `name` and `schemaName`, creates a new [DbSchema](DbSchema) and stores it into `this.schemata`
+
 ## allInstancesOf
 For a given [DbObject](DbObject) descendant class, this generator lists all objects contained in the `.map` being instances of this class.
 
