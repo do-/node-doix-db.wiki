@@ -23,7 +23,7 @@ If `db` is set, the model injects there a reference to itself: `myModel.db.model
 | Name | Type | Description
 | ------| -- |-- |
 | `schemata` | Map | Collection of [DbSchema](DbSchema)s of the database described
-| `defaultSchema` | [DbSchema](DbSchema) | The default schema behind this model, alias for `this.schemata.get (null)` 
+| `defaultSchema` | [DbSchema](DbSchema) | The default schema behind this model, alias for `this.getSchema (null)` 
 | `map` | [DbObjectMap](DbObjectMap) | Contents of the default schema, alias for `this.defaultSchema.map`
 | `db` | [DbPool](DbPool) | Source of physical connections to the database
 | `lang` | [DbLang](DbLang) | Normally, a copy of `db.lang` made by `loadModules ()`
@@ -37,6 +37,9 @@ If `db` is set, the model injects there a reference to itself: `myModel.db.model
 # Methods
 ## addSchema
 For given `name` and `schemaName`, creates a new [DbSchema](DbSchema) and stores it into `this.schemata`
+
+## getSchema
+For given `name`, returns the corresponding [DbSchema](DbSchema).
 
 ## allInstancesOf
 For a given [DbObject](DbObject) descendant class, this generator lists all objects contained in the `.map` being instances of this class.
