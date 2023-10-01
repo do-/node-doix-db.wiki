@@ -7,7 +7,6 @@
 |`name`| `String` | logical name of this schema in the containing [DbModel](DbModel). `null` for the default schema.
 |`schemaName`| `String` | physical name of this database schema. Must be unique inside a given `model`
 |`map` | [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) | Collection of [DbObject](DbObject)s of the schema described
-|`lang` | [DbLang](DbLang) | copy of `model.lang`
 
 # Events
 | Name | Description |
