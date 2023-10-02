@@ -15,6 +15,14 @@ const myDbSchemaSource = new DbSchemaSource ({
 // merger: new myDbObjectMerger (someMergingOptions)
 })
 ```
+
+## Options
+| Name | Type | Description
+| ------| -- |-- |
+| `schema` | [DbSchema](DbSchema) | The schema this source is for
+| `root` | `String`, `[String]` | Absolute path(s) to read sources from
+
+
 # Methods
 ## load ()
 This method scans through `loader.requireAll ()` result and for each `[name, module]` pair obtained:
