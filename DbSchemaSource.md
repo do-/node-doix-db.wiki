@@ -28,6 +28,12 @@ const myDbSchemaSource = new DbSchemaSource ({
 
 The `root`, `filter`, `dir` and `ext` options are passed to the [ModuleLoader](https://github.com/do-/node-doix/wiki/ModuleLoader) constructor.
 
+# Properties
+| Name | Type | Description
+| ------| -- |-- |
+| `loader` | [ModuleLoader](https://github.com/do-/node-doix/wiki/ModuleLoader) | the directory scanner
+| `merger` | [DbObjectMerger](DbObjectMerger) | the object used to merge the content of equally named modules found in different directories
+
 # Methods
 ## load ()
 This method scans through `loader.requireAll ()` result and for each `[name, module]` pair obtained:
