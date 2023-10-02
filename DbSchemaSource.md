@@ -21,9 +21,9 @@ const myDbSchemaSource = new DbSchemaSource ({
 | ------| -- |-- |
 | `schema` | [DbSchema](DbSchema) | The schema this source is for
 | `root` | `String` or `[String]` | Absolute path(s) to read sources from
-| `filter` | (String, Array) => Boolean | Indicator function to filter relative paths
+| `filter` | `(String, Array) => Boolean` | Indicator function to filter relative paths
 | `dir` | `{root, filter}` | Alternative form of providing these two options
-| `ext` | String | File extension to check for (aside from `filter`)
+| `ext` | `String` | File extension to check for (aside from `filter`)
 | `merger` | [DbObjectMerger](DbObjectMerger)| An instance of custom object merger
 
 The `root`, `filter`, `dir` and `ext` options are passed to the [ModuleLoader](https://github.com/do-/node-doix/wiki/ModuleLoader) constructor.
