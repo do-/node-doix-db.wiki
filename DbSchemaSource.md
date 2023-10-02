@@ -2,8 +2,6 @@
 
 # Constructor
 
-The standard [constructor](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/Map) is totally overridden, there is no way to set the initial content to DbSchemaSource.
-
 ```js
 const myDbSchemaSource = new DbSchemaSource ({
   dir: {
