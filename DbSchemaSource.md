@@ -4,20 +4,17 @@
 
 ```js
 const myDbSchemaSource = new DbSchemaSource ({
-  dir: {
-    root: ['/opt/myProject'], 
-//    filter: (str, arr) => arr.at (-2) === 'Model', // **/Model/*
-  },
+    schema, 
+    root: '/opt/myProject', // or ['/opt/myProject', ...]
+//  filter: (str, arr) => arr.at (-2) === 'Model', // **/Model/*
+//  dir: {
+//    root: ..., 
+//    filter: ...,
+//  },
 // ext: '.js',
 // merger: new myDbObjectMerger (someMergingOptions)
 })
 ```
-
-The `schema` and `merger` options (a new [DbObjectMerger](DbObjectMerger) by default) are stored as is.
-
-`dir`, `ext`, and `filter` are passed to the [ModuleLoader](ModuleLoader) constructor, which result is stored as the `loader` property.
-
-
 # Methods
 ## load ()
 This method scans through `loader.requireAll ()` result and for each `[name, module]` pair obtained:
