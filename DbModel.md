@@ -37,7 +37,12 @@ For each element, the only required field is `root`. A string value may be used 
 
 | Name | Type | Description
 | ------| -- |-- |
-| `name` | String | Schema name. `null` for the default schema. Must be unique across the model.
+| `name` | String | The logical schema name. `null` for the default schema. Must be unique across the model.
+| `schemaName` | String | The physical schema name. If omitted, defaults to `name`. Must be unique across the model.
+| `root` | `String` or `[String]` | see [DbSchemaSource](DbSchemaSource)
+| `filter` | `(String, Array) => Boolean` | see [DbSchemaSource](DbSchemaSource)
+| `ext` | `String` | see [DbSchemaSource](DbSchemaSource)
+| `merger` | [ObjectMerger](https://github.com/do-/node-doix/wiki/ObjectMerger)| see [DbSchemaSource](DbSchemaSource)
 
 # Properties
 | Name | Type | Description
