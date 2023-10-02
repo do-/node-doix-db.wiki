@@ -27,6 +27,14 @@ const myModel = new DbModel ({
 
 If `db` is set, the model injects there a reference to itself: `myModel.db.model === myModel`.
 
+## More on the `src` option
+
+`src` is the prototype of `schemata` property.
+
+| Name | Type | Description
+| ------| -- |-- |
+| `name` | String | Schema name.
+
 # Properties
 | Name | Type | Description
 | ------| -- |-- |
