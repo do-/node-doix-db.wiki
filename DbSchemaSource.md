@@ -4,9 +4,9 @@
 
 ```js
 const myDbSchemaSource = new DbSchemaSource ({
-    schema, 
-    root: '/opt/myProject', // or ['/opt/myProject', ...]
-//  filter: (str, arr) => arr.at (-2) === 'Model', // **/Model/*
+   schema, 
+   root: '/opt/myProject', // or ['/opt/myProject', ...]
+// filter: (str, arr) => arr.at (-2) === 'Model', // **/Model/*
 // ext: '.js',
 // merger: new myDbObjectMerger (someMergingOptions)
 })
