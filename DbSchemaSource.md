@@ -7,10 +7,6 @@ const myDbSchemaSource = new DbSchemaSource ({
     schema, 
     root: '/opt/myProject', // or ['/opt/myProject', ...]
 //  filter: (str, arr) => arr.at (-2) === 'Model', // **/Model/*
-//  dir: {
-//    root: ..., 
-//    filter: ...,
-//  },
 // ext: '.js',
 // merger: new myDbObjectMerger (someMergingOptions)
 })
@@ -22,11 +18,10 @@ const myDbSchemaSource = new DbSchemaSource ({
 | `schema` | [DbSchema](DbSchema) | The schema this source is for
 | `root` | `String` or `[String]` | Absolute path(s) to read sources from
 | `filter` | `(String, Array) => Boolean` | An indicator function to filter relative paths (the 1st parameter is the path string, the 2nd is same string split by path separators)
-| `dir` | `{root, filter}` | Alternative form of providing these two options
 | `ext` | `String` | File extension to check for (aside from `filter`)
 | `merger` | [ObjectMerger](https://github.com/do-/node-doix/wiki/ObjectMerger)| An instance of custom object merger, in case when the default [DbObjectMerger](DbObjectMerger) is not enough
 
-The `root`, `filter`, `dir` and `ext` options are passed to the [ModuleLoader](https://github.com/do-/node-doix/wiki/ModuleLoader) constructor.
+The `root`, `filter` and `ext` options are passed to the [ModuleLoader](https://github.com/do-/node-doix/wiki/ModuleLoader) constructor.
 
 # Properties
 | Name | Type | Description
