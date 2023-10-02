@@ -12,17 +12,19 @@ const myDbSchemaSource = new DbSchemaSource ({
 // merger: new myDbObjectMerger (someMergingOptions)
 })
 ```
-The only parameter here is a bag of options where:
-* `dir`, `ext`, and `watch` are passed to the [ModuleLoader](ModuleLoader) constructor, which result is stored as the `loader` property;
-* these option is stored as is:
-  * `merger`, a new [DbObjectMerger](DbObjectMerger) by default;
+
+The `schema` and `merger` options (a new [DbObjectMerger](DbObjectMerger) by default) are stored as is.
+
+`dir`, `ext`, and `filter` are passed to the [ModuleLoader](ModuleLoader) constructor, which result is stored as the `loader` property.
+
 
 # Methods
 ## load ()
 This method scans through `loader.requireAll ()` result and for each `[name, module]` pair obtained:
 * stores it by calling `set (name, module)` (with merging, see below);
-* finally, emits the `complete` event by means of [`merger`](ObjectMerger) for each existing entry.
-
+* emits the `'complete'` event by means of [`merger`](ObjectMerger) for each existing entry;
+* finally calls `schema.add ()` for each resulting key-value pair. 
+ 
 ## set (key, value)
 The standard [set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/set) method is rewritten so for an existing `key`, the new `value` is [`merged`](DbObjectMerger) into the old one instead of overwriting it.
 
