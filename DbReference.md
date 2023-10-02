@@ -9,6 +9,8 @@ For other table like objects (SQL views etc.) foreign keys may not be available,
 | Name | Type | Description | Note
 | ------ | -- | -- | -- |
 | `column` | [DbColumn](DbColumn) | parent to this reference
+| `targetSchemaName` | `String` | Name of the schema targeted by this reference. `null` for default model's schema, `undefined` for same schema (local reference)
+| `targetSchema` | [DbSchema](DbSchema) | The schema targeted by this reference | fetched by `targetSchemaName`
 | `targetRelationName` | `String` | Name of the relation targeted by this reference 
 | `targetRelation` | [DbRelation](DbRelation) | The relation targeted by this reference | fetched by `targetRelationName`
 | `targetColumnName` | `String` | Name of the column targeted by this reference | inferred by `targetRelation.pk`
