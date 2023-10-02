@@ -24,7 +24,7 @@ const myDbSchemaSource = new DbSchemaSource ({
 | `filter` | `(String, Array) => Boolean` | Indicator function to filter relative paths
 | `dir` | `{root, filter}` | Alternative form of providing these two options
 | `ext` | `String` | File extension to check for (aside from `filter`)
-| `merger` | [DbObjectMerger](DbObjectMerger)| An instance of custom object merger
+| `merger` | [ObjectMerger](https://github.com/do-/node-doix/wiki/ObjectMerger)| An instance of custom object merger, in case when the default [DbObjectMerger](DbObjectMerger) is not enough
 
 The `root`, `filter`, `dir` and `ext` options are passed to the [ModuleLoader](https://github.com/do-/node-doix/wiki/ModuleLoader) constructor.
 
@@ -32,7 +32,7 @@ The `root`, `filter`, `dir` and `ext` options are passed to the [ModuleLoader](h
 | Name | Type | Description
 | ------| -- |-- |
 | `loader` | [ModuleLoader](https://github.com/do-/node-doix/wiki/ModuleLoader) | the directory scanner
-| `merger` | [DbObjectMerger](DbObjectMerger) | the object used to merge the content of equally named modules found in different directories
+| `merger` | [ObjectMerger](https://github.com/do-/node-doix/wiki/ObjectMerger) | the object used to merge the content of equally named modules found in different directories
 
 # Methods
 ## load ()
