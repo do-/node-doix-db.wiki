@@ -5,12 +5,21 @@
 ```js
 const myDB = // initialize connection
 const myModel = new DbModel ({
-  db: myDB,
-  schemata: [
-    [null, 'public'],
-    'logs',
-  ],
-  dir: {
+   db: myDB,
+// src: '/my/project/db/model',   //  {root}
+// src: ['/my/project/db/model'], // [{root}]
+   src: [
+     {
+//     name: null,   
+//     schemaName: 'public',   
+       root: '/my/project/db/model',
+//     filter: (str, arr) => arr.at (-2) === 'Model', // **/Model/*
+//     ext: '.js',
+//     merger: new myDbObjectMerger (someMergingOptions),
+     },
+     ...
+   ],
+   dir: {
     root: ['/opt/myProject'], 
 //    filter: (str, arr) => arr.at (-2) === 'Model', // **/Model/*
   },
