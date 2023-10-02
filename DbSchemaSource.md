@@ -1,4 +1,4 @@
-`DbSchemaSource` is a [ModuleMap](https://github.com/do-/node-doix/wiki/ModuleMap) descendant used to fill in a [DbSchema](DbSchema) from a directory of modules.
+`DbSchemaSource` is a [ModuleMap](https://github.com/do-/node-doix/wiki/ModuleMap) descendant used to fill in a [DbSchema](DbSchema) from source files.
 
 # Constructor
 
