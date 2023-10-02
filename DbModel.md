@@ -33,9 +33,11 @@ In general, `src` is a list of elements corresponding to individual `schemata` e
 
 If the model contains only one schema, `src` may be a single object instead of a 1-element Array.
 
+For each element, the only required field is `root`. A string value may be used instead of the Object element: in this case, the it is considered the `root` value.
+
 | Name | Type | Description
 | ------| -- |-- |
-| `name` | String | Schema name.
+| `name` | String | Schema name. `null` for the default schema. Must be unique across the model.
 
 # Properties
 | Name | Type | Description
