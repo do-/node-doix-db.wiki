@@ -1,6 +1,4 @@
-`DbSchemaSource` is a [`Map`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) descendant representing a collection of [DbRelation](https://github.com/do-/node-doix-db/wiki/DbRelation)s:
-* [merged](DbObjectMerger) from parts presented as distinct [modules](https://nodejs.org/dist/latest/docs/api/modules.html#requireid);
-* and then, normally, converted (by the containing [schema](DbSchema)) to instances of [appropriated](DbObjectTypeDetector) classes, such as [DbTable](DbTable), [DbView](DbView) and so on.
+`DbSchemaSource` is a [ModuleMap](https://github.com/do-/node-doix/wiki/ModuleMap) descendant used to fill in a [DbSchema](DbSchema) from a directory of modules.
 
 # Constructor
 
