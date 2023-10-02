@@ -26,7 +26,7 @@ If `db` is set, the model injects there a reference to itself: `myModel.db.model
 | ------| -- |-- |
 | `schemata` | Map | Collection of [DbSchema](DbSchema)s of the database described
 | `defaultSchema` | [DbSchema](DbSchema) | The default schema behind this model, alias for `this.getSchema (null)` 
-| `map` | [DbObjectMap](DbObjectMap) | Contents of the default schema, alias for `this.defaultSchema.map`
+| `map` | [DbSchemaSource](DbSchemaSource) | Contents of the default schema, alias for `this.defaultSchema.map`
 | `db` | [DbPool](DbPool) | Source of physical connections to the database
 | `lang` | [DbLang](DbLang) | Normally, a copy of `db.lang` made by `loadModules ()`
 
