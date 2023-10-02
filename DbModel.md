@@ -29,7 +29,9 @@ If `db` is set, the model injects there a reference to itself: `myModel.db.model
 
 ## More on the `src` option
 
-`src` is the prototype of `schemata` property.
+In general, `src` is a list of elements corresponding to individual `schemata` entries. 
+
+If the model contains only one schema, `src` may be a single object instead of a 1-element Array.
 
 | Name | Type | Description
 | ------| -- |-- |
