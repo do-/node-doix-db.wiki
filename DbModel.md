@@ -21,13 +21,7 @@ const myModel = new DbModel ({
 //     merger: new myDbObjectMerger (someMergingOptions),
      },
      ...
-   ],
-   dir: {
-    root: ['/opt/myProject'], 
-//    filter: (str, arr) => arr.at (-2) === 'Model', // **/Model/*
-  },
-// ext: '.js',
-// merger: new myDbObjectMerger (someMergingOptions)
+   ]
 })
 ```
 
