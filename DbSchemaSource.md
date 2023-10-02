@@ -7,10 +7,8 @@ const myDbSchemaSource = new DbSchemaSource ({
   dir: {
     root: ['/opt/myProject'], 
 //    filter: (str, arr) => arr.at (-2) === 'Model', // **/Model/*
-//    live: false,
   },
 // ext: '.js',
-// watch: false,
 // merger: new myDbObjectMerger (someMergingOptions)
 })
 ```
