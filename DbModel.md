@@ -69,11 +69,7 @@ For a given `src` element (see above), creates a new [DbSchema](DbSchema) and st
 For given `name`, returns the corresponding [DbSchema](DbSchema).
 
 ## loadModules
-This synchronous method loads the database object definitions given as module files. Basically calls `map.load ()`. At the end, emits the `'modules-loaded'` event.
-
-At this stage, `this.map` is filled up with database object definitions presented as plain objects.
-
-By default, emitting `'modules-loaded'` leads to invoking [`createObjects ()`](#createObjects).
+This synchronous method scans `schemata` and calls `schema.src.load ()` wherever available (thus, loading schema content from module files). At the end, the `'objects-created'` event is emitted.
 
 ## resolveReferences
 This synchronous method scans `this.map` for [DbRelation](DbRelation) instances and completes initialization of [DbReference](DbReference)s of their `columns` by setting `targetRelation` / `targetColumnName` / `targetColumn` and copying `targetColumn.type` to the cost column type.
