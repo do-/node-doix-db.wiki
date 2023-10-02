@@ -12,7 +12,10 @@ const myModel = new DbModel ({
      {
 //     name: null,   
 //     schemaName: 'public',   
-       root: '/my/project/db/model',
+       root: // [
+         '/my/project/db/model',
+//       ...
+//     ],
 //     filter: (str, arr) => arr.at (-2) === 'Model', // **/Model/*
 //     ext: '.js',
 //     merger: new myDbObjectMerger (someMergingOptions),
