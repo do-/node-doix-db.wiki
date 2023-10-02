@@ -35,7 +35,7 @@ If the model contains only one schema, `src` may be a single object instead of a
 
 A string value may be used instead of the Object element: in this case, the it is considered the `root` value.
 
-Any model contains the default schema called 'null'. The completely missing `src` acts as `src: [{name: null}]`.
+Any model contains the default schema which `name` is `null`. The completely missing `src` acts as `src: [{name: null}]`.
 
 | Name | Type | Description
 | ------| -- |-- |
@@ -63,7 +63,7 @@ Any model contains the default schema called 'null'. The completely missing `src
 
 # Methods
 ## addSchema
-For given `name` and `schemaName`, creates a new [DbSchema](DbSchema) and stores it into `this.schemata`
+For a given `src` element (see above), creates a new [DbSchema](DbSchema) and stores it into `this.schemata`.
 
 ## getSchema
 For given `name`, returns the corresponding [DbSchema](DbSchema).
