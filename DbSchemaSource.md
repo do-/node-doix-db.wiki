@@ -20,8 +20,10 @@ const myDbSchemaSource = new DbSchemaSource ({
 | Name | Type | Description
 | ------| -- |-- |
 | `schema` | [DbSchema](DbSchema) | The schema this source is for
-| `root` | `String`, `[String]` | Absolute path(s) to read sources from
-
+| `root` | `String` or `[String]` | Absolute path(s) to read sources from
+| `filter` | (String, Array) => Boolean | Indicator function to filter relative paths
+| `ext` | String | File extension to check for (aside from `filter`)
+| `merger` | [DbObjectMerger](DbObjectMerger)| An instance of custom object merger
 
 # Methods
 ## load ()
