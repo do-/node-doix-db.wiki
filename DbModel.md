@@ -66,7 +66,10 @@ Any model contains the default schema which `name` is `null`. The completely mis
 For a given `src` element (see above), creates a new [DbSchema](DbSchema) and stores it into `this.schemata`.
 
 ## getSchema
-For given `name`, returns the corresponding [DbSchema](DbSchema).
+For a given `name`, returns the corresponding [DbSchema](DbSchema).
+
+## find
+For a given `name` in the `defaultSchema` or `${schemaName}.${objectName}`, returns the corresponding [DbObject](DbObject) or `undefined` unless it exists.
 
 ## loadModules
 This synchronous method scans `schemata` and calls `schema.src.load ()` wherever available (thus, loading schema content from module files). At the end, the `'objects-created'` event is emitted.
