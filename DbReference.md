@@ -22,10 +22,12 @@ For other table like objects (SQL views etc.) foreign keys may not be available,
 The class implements a tiny DSL to build `DbReference` objects from formatted strings
 ```
 reference ::= "(" on_delete? relation ")"
+relation ::= (targetSchemaName ".")? targetRelationName
 on_delete ::= ("-" | "~")
 ```
 where
-* `targetRelationName` must be the name of some relation in the same database as the containing column's table;
+* `targetSchemaName` is either a schema name or an empty string (for the default schema);
+* `targetRelationName` is the name of some relation in the corresponding schema;
 * `on_delete` is translated to `on.DELETE` as
   * `CASCADE` for `"-"`
   * `SET DEFAULT` for `"~"` when the parent column has a default value;
