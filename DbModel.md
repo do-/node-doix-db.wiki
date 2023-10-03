@@ -51,7 +51,6 @@ Any model contains the default schema which `name` is `null`. The completely mis
 | ------| -- |-- |
 | `schemata` | Map | Collection of [DbSchema](DbSchema)s of the database described
 | `defaultSchema` | [DbSchema](DbSchema) | The default schema behind this model, alias for `this.getSchema (null)` 
-| `map` | [DbSchemaSource](DbSchemaSource) | Contents of the default schema, alias for `this.defaultSchema.map`
 | `db` | [DbPool](DbPool) | Source of physical connections to the database
 | `lang` | [DbLang](DbLang) | Normally, a copy of `db.lang` made by `loadModules ()`
 
