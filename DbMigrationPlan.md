@@ -9,7 +9,7 @@ Not to be called directly. Use [createMigrationPlan](createMigrationPlan) instea
 | `db` | [DbClient](DbClient) | The database connection this migration plan is bound to
 | `lang` | [DbLang](DbLang) | The SQL generator. Copy of `db.lang`
 | `model` | [DbModel](DbModel) | The related database model instance. Copy of `db.model`
-| `toBe` | [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) {string => [DbObject](DbObject)} | The required database state. Copy of `db.model.map`
+| `toBe` | [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) {string => [DbObject](DbObject)} | The required database state. Merged from `db.model.schemata.*.map`
 | `asIs` | [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) {string => [DbObject](DbObject)} | The known existing database state. 
 | `toDo` | [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) {string => [[DbObject](DbObject)]} | The roster of required modifications. 
 
