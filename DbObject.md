@@ -28,6 +28,7 @@ In the base implementation, the constructor basically just copies all properties
 | `name`| `String` | logical name of this object in the containing [DbSchema](DbSchema)|
 | `schemaName`| `String` | Physical name of the schema | Copy of `schema.schemaName`, unquoted
 | `localName`| `String` | Physical name of the object in the schema | Often a copy of `name`, unquoted
+| `fullName`| `String` | The object's name to use with [DbModel's find](DbModel#find) | Copy of `name` for the `defaultSchema`, `${schema.name}.${name}` otherwise
 | `qName`| `String` | Qualified name | quoted name of the object safe to be interpolated in SQL, DDL etc. Set by a [DbLang](DbLang) descendant
 
 # Methods
