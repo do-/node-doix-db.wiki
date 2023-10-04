@@ -1,4 +1,6 @@
-`DbSchema` is named [DbObject](DbObject) collection representing a single [schema](https://github.com/ronsavage/SQL/blob/master/sql-2016.ebnf#L5083) of a database.
+`DbSchema` is a named [DbObject](DbObject) collection representing a single [schema](https://github.com/ronsavage/SQL/blob/master/sql-2016.ebnf#L5083) of a database.
+
+Besides being a container, `DbSchema` acts as the objects factory: each [DbObject](DbObject) instance should appear as a result of its [create](#create) method, normally, in the course of [add](#add)'ing it to the registry, e. g. when [load](DbSchemaSource#load)ing it from source files.
 
 # Properties
 | Name | Type | Description
