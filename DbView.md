@@ -13,9 +13,10 @@ See [DbRelation's Properties](DbRelation#Properties)
 | `specification` | `String` | Part of `CREATE VIEW` between the view name and `AS` | May contain a custom column list (unrelated to `columns`) and some vendor specific options
 | `options` | `String` |  SQL code to place between `CREATE` and `VIEW` | `RECURSIVE` and so on.
 
-# Sample description file
+# Sample description
 ```js
-module.exports = {
+// module.exports = 
+{
 
     label: 'Some view',
 
