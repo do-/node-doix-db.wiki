@@ -28,8 +28,15 @@
 
 This synchronous method:
 * sets `options.name` to `name`;
-* calls `lang.getDbObjectClass (options)`;
+* creates a new [DbObject](DbObject) instance of with `create (options)`;
+* stores the object into `this.map` using `name` as the key.
+* emits the `'object-added'` event with the instance as the payload;
+
+## `create`
+This synchronous method:
+* takes the bag of `options.name`;
+* calls  `lang.getDbObjectClass (options)`;
 * creates a new instance of the resulting class with `options` passed as a parameter;
 * injects `schema`, `model` and `lang` fields therein;
 * emits the `'object-created'` event with the instance as the payload;
-* stores the object into `this.map` using `name` as the key.
+* returns the object created.
