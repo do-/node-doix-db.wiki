@@ -11,9 +11,10 @@
 |`src`|[DbSchemaSource](DbSchemaSource)|Where to find source files to load
 
 # Events
-| Name | Description |
-| ---- | ----------  |
-`'object-created'` | Emitted for each object created during [`add ()`](#add).
+| Name | Description | Note
+| ---- | ----------  | - |
+`'object-created'` | Emitted for each object [`create`](#create)d in the context of this schema | But not necessarily made its part
+`'object-added'` | Emitted for each object actually [`add`](#add)ed to the model | 
 
 # Methods
 ## `add`
