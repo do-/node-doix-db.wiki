@@ -1,5 +1,7 @@
 `DbTable` is a [DbRelation](DbRelation) descendant describing a regular relational database table.
 
+As for all [DbObject](DbObject)'s descendants, instances of this class should only be created by calling `DbSchema`'s [add](DbSchema#add) method.
+
 # Properties
 See [DbObject's Properties](DbObject#Properties)
 
