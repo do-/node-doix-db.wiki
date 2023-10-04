@@ -14,6 +14,7 @@ See [DbRelation's Properties](DbRelation#Properties)
 
 # Sample description 
 ```js
+// module.exports = 
 {
 
     label: 'Some table',
