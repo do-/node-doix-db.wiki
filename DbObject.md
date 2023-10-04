@@ -20,6 +20,16 @@ should never be called explicitly. Moreover, all its ancestors should be created
 
 In the base implementation, the constructor basically just copies all properties from the given argument to `this` plus copies `name` to `localName`.
 
+# Properties
+| Name | Type | Description | Notes
+| ------| -- |-- |- |
+| `schema` |[DbSchema](DbSchema) |The schema this object belongs to|
+| `model` |[DbModel](DbModel) |The model this object belongs to (via schema)|
+| `name`| `String` | logical name of this object in the containing [DbSchema](DbSchema)|
+| `schemaName`| `String` | Physical name of the schema | Copy of `schema.schemaName`, unquoted
+| `localName`| `String` | Physical name of the object in the schema | Often a copy of `name`, unquoted
+| `qName`| `String` | Qualified name | quoted name of the object safe to be interpolated in SQL, DDL etc. Set by a [DbLang](DbLang) descendant
+
 # Methods
 ## setLang
 With the given [DbLang](DbLang) `lang`, calculates all properties specific to this language/dialect.
