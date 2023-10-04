@@ -2,7 +2,7 @@
 
 Its interface is totally inherited from [DbRoutine](DbRoutine), without any addition.
 
-As for all [DbObject](DbObject)'s descendants, instances of this class should only be created by calling `DbSchema`'s [add](DbSchema#add) method.
+As for all [DbObject](DbObject)'s descendants, instances of this class should only be created by calling `DbSchema`'s [create](DbSchema#create) method (normally, in the course of [add](DbSchema#add)ing).
 
 # Sample description
 ```js
