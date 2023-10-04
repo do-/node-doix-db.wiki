@@ -1,4 +1,4 @@
-`DbSchema` is named [DbObject](DbObject) collection representing a single schema of a database.
+`DbSchema` is named [DbObject](DbObject) collection representing a single [schema](https://github.com/ronsavage/SQL/blob/master/sql-2016.ebnf#L5083) of a database.
 
 # Properties
 | Name | Type | Description
