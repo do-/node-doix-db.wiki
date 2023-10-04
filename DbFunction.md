@@ -9,9 +9,10 @@ See [DbRoutine's Properties](DbRoutine#Properties)
 | ------| -- |-- |
 |`returns`| String | The return data type name|
 
-# Sample description file
+# Sample description
 ```js
-module.exports = {
+//module.exports = 
+{
 
   label: 'My own function',
 /*
