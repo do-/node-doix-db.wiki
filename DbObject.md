@@ -1,4 +1,4 @@
-`DbObject` is a class describing an element of database schema, such as [DbRelation](DbRelation) ([DbTable](DbTable), [DbView](DbView) etc.) or another entity like stored procedure and so on.
+`DbObject` is a class describing an element of database schema, such as [DbRelation](DbRelation) ([DbTable](DbTable), [DbView](DbView) etc.) a [DbRoutine](DbRoutine) of some kind or another entity.
 
 # Properties
 | Name | Type | Description
