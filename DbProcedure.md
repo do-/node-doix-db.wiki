@@ -6,7 +6,8 @@ As for all [DbObject](DbObject)'s descendants, instances of this class should on
 
 # Sample description
 ```js
-module.exports = {
+// module.exports = 
+{
 
   label: 'Some stored procedure',
 
