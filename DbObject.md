@@ -16,12 +16,9 @@ This class is considered abstract, so the constructor
 ```js
 new DbObject ({name})
 ```
-should never be called explicitly.
+should never be called explicitly. Moreover, all its ancestors should be created only by calling `DbSchema`'s [add](DbSchema#add) method.
 
-In the base implementation, it just:
-* checks `name` for being a non empty string,
-* splits it into `schemaName` and `localName` and
-* copies all properties from the given argument to `this`.
+In the base implementation, it basically just copies all properties from the given argument to `this`.
 
 # Methods
 ## setLang
