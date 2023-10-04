@@ -18,7 +18,7 @@ new DbObject ({name})
 ```
 should never be called explicitly. Moreover, all its ancestors should be created only by calling `DbSchema`'s [add](DbSchema#add) method.
 
-In the base implementation, it basically just copies all properties from the given argument to `this`.
+In the base implementation, the constructor basically just copies all properties from the given argument to `this` plus copies `name` to `localName`.
 
 # Methods
 ## setLang
