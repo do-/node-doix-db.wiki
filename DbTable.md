@@ -2,6 +2,7 @@
 
 # Properties
 See [DbObject's Properties](DbObject#Properties)
+
 See [DbRelation's Properties](DbRelation#Properties)
 
 | Name | Type | Description
