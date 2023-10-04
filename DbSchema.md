@@ -39,5 +39,6 @@ This synchronous method:
 * calls  `lang.getDbObjectClass (options)`;
 * creates a new instance of the resulting class with `options` passed as a parameter;
 * injects `schema`, `model` and `lang` fields therein;
+* calls [setLang](DbObject#setLang) for the object created (which triggers vendor dependent adjustments);
 * emits the `'object-created'` event with the instance as the payload;
 * returns the object created.
