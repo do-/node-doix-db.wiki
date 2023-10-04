@@ -11,7 +11,7 @@ See [DbRoutine's Properties](DbRoutine#Properties)
 
 # Sample description
 ```js
-//module.exports = 
+// module.exports = 
 {
 
   label: 'My own function',
