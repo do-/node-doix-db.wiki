@@ -16,5 +16,20 @@
 `'object-created'` | Emitted for each object created during [`add ()`](#add).
 
 # Methods
-## add
-This synchronous method takes a string `name` and the arbitrary object `options`, sets `name` therein, calls `lang.getDbObjectClass (options)` and writes to `this.map` the new instance of that class having passed the same argument to the constructor, with `schema`, `model` and `lang` fields injected. Emits `'object-created'`. If `this.map` already has `name` set, throws an error.
+## `add`
+### Parameters
+
+| Name | Type | Description |
+| ---- | ---- |----|
+| `name` | `String` | The name of the [DbObject](DbObject) instance to create
+| `options` | `Object` | The bag of options to pass to the constructor
+
+### Description
+
+This synchronous method:
+* sets `options.name` to `name`;
+* calls `lang.getDbObjectClass (options)`;
+* creates a new instance of the resulting class with `options` passed as a parameter;
+* injects `schema`, `model` and `lang` fields therein;
+* emits the `'object-created'` event with the instance as the payload;
+* stores the object into `this.map` using `name` as the key.
