@@ -15,7 +15,7 @@ The purpose of `DbQuery` objects is to facilitate the SQL generation in simple c
 | `options` | Object | copy of the `options` argument to constructor
 
 # Constructor
-Normally, not to be invoked directly. Call [DbModel#createQuery](DbModel#createquery) instead:
+Not to be invoked directly. Call [DbModel#createQuery](DbModel#createquery) instead:
 ```js
 const myQuery = myModel.createQuery (
   [
@@ -29,7 +29,6 @@ const myQuery = myModel.createQuery (
     ]
   }
 )
-// const myQuery = new DbQuery (myModel, [['users'], ['roles', {columns: ['label']}]], {order: ['label', ['roles.label', true]]}) // same thing
 ```
 # Parameters
 | Name | Type | Description
