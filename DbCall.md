@@ -3,7 +3,7 @@
 # Options
 | Name | Type | Default | Description
 | ------ | -- | -- | -- |
-| `sql` | String |  | The SQL source of the statement to execute
+| `sql` | String | `''` | The SQL source of the statement to execute
 | `params` | Array | `[]` | List of parameters for this call
 | `maxRows` | Number | `0` | Maximal number of records to be fetched
 | `rowMode` | see [below](#rowMode) | `'object'` | Expected record format
