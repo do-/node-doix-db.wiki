@@ -11,6 +11,7 @@
         * [DbRoutineParameter](DbRoutineParameter)
     * [DbSchemaSource](DbSchemaSource)
       * [DbObjectMerger](DbObjectMerger)
+* [DbCall](DbCall)
 * [DbQuery](DbQuery)
   * [DbQueryColumn](DbQueryColumn)
   * [DbQueryTable](DbQueryTable)
