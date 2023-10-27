@@ -30,3 +30,11 @@
 | `'object'` | Each result column is represented by an object property
 | `'array'` | Flat array of field values corresponding to `columns`
 | `'scalar'` | Only 1st field is fetched, others are discarded
+
+# Events
+| Name | Defined properties | Description
+| ------ | -- | -- |
+| `start` | `sql`, `params` | The call is about to be executed
+| `result` | `result`, `columns`, `rows` | The result is obtained (but may be not yet completely fetched)
+| `error` | `error` | An error is occurred during the statement execution or the stream reading
+| `finish` | | The ultimate ending of the call's lifecycle
