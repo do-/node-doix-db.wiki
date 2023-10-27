@@ -12,9 +12,9 @@
 | `rowMode` | see [below](#Row-Modes) | `undefined` | Expected record format
 
 ## maxRows
-| Value | records type | Description
+| Value | `records` type | Description
 | ------ | -- | -- |
-| `0` | `null` | No records are fetched (e. g. for DML, DDL statements)
+| `0` | `undefined` | No records are fetched (e. g. for DML, DDL statements)
 | finite positive | Array | 
 | `Infinity` | [stream.Readable](https://nodejs.org/dist/latest/docs/api/stream.html#class-streamreadable) | 
 
