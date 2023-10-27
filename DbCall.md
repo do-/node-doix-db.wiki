@@ -56,3 +56,7 @@ const cl = db.call (
 # Methods
 ## `exec`
 This asynchronous method 
+* adjusts `sql` and `params`;
+* emits the `start` event (what causes listening [DbClient](DbClient) to make a request to the database);
+* on `result`, returns `this.rows`
+* on `error`, throws `this.error`
