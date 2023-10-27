@@ -1,4 +1,8 @@
-`DbQuery` is a class representing a query to a database which structure is described by [DbModel](DbModel). It uses some basic SQL concepts, but corresponds to its very limited subset. The purpose of `DbQuery` objects is to facilitate the SQL generation in simple cases.
+`DbQuery` is a class representing a query to a database which structure is described by [DbModel](DbModel). 
+
+It uses some basic SQL concepts, but corresponds to its very limited subset. 
+
+The purpose of `DbQuery` objects is to facilitate the SQL generation in simple cases like backing Web search forms with multiple mostly independent filters on scalar fields.
 
 # Properties
 | Name | Type | Description
@@ -13,7 +17,18 @@
 # Constructor
 Normally, not to be invoked directly. Call [DbModel#createQuery](DbModel#createquery) instead:
 ```js
-const myQuery = myModel.createQuery ([['users'], ['roles', {columns: ['label']}]], {order: ['label', ['roles.label', true]]})
+const myQuery = myModel.createQuery (
+  [
+    ['users'], 
+    ['roles', {columns: ['label']}]
+  ], 
+  {
+    order: [
+      'label', 
+      ['roles.label', true]
+    ]
+  }
+)
 // const myQuery = new DbQuery (myModel, [['users'], ['roles', {columns: ['label']}]], {order: ['label', ['roles.label', true]]}) // same thing
 ```
 # Parameters
