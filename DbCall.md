@@ -9,13 +9,13 @@
 | `rowMode` | see [below](#rowMode) | `'object'` | Expected record format
 
 # Properties
-| Name | Type | Default | Description
-| ------ | -- | -- | -- |
-| `db` | [DbClient](DbClient) |  | The client this call belongs to
-| `rows` | see [below](#maxRows) |  | The records fetched
+| Name | Type | Description
+| ------ | -- | -- | 
+| `db` | [DbClient](DbClient) | The client this call belongs to
+| `rows` | see [below](#maxRows) | The records fetched
 | `columns` | [{name, type}] | result column definitions
-| `error` | Error |  | The error occurred during the call 
-| `result` | any |  | The driver dependent internal result of the call
+| `error` | Error | The error occurred during the call 
+| `result` | any | The driver dependent internal result of the call
 
 ## maxRows
 | Value | `rows` type | Description
