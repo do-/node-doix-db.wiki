@@ -8,12 +8,13 @@
 | `params` | Array | `[]` | List of parameters for this call
 | `result` | any |  | The driver dependent internal result of the call
 | `error` | Error |  | The error occurred during the call 
-| `records` | see [below](#maxRows) |  | The records fetched
+| `columns` | [{name, type}] | result column definitions
+| `rows` | see [below](#maxRows) |  | The records fetched
 | `maxRows` | Number | `0` | Maximal number of records to be fetched
 | `rowMode` | see [below](#rowMode) | `undefined` | Expected record format
 
 ## maxRows
-| Value | `records` type | Description
+| Value | `rows` type | Description
 | ------ | -- | -- |
 | `0` | `undefined` | No records are fetched (e. g. for DML, DDL statements)
 | finite positive | Array | 
