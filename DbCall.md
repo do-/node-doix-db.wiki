@@ -52,3 +52,7 @@ const cl = db.call (
 | `result` | `result`, `columns`, `rows` | The result is obtained (but may be not yet completely fetched)
 | `error` | `error` | An error is occurred during the statement execution or the stream reading
 | `finish` | | The ultimate ending of the call's lifecycle
+
+# Methods
+## `exec`
+This asynchronous method 
