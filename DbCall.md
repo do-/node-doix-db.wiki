@@ -20,8 +20,8 @@ const cl = db.call (
 | ------ | -- | -- | -- |
 | `sql` | String | | The SQL source of the statement to execute
 | `params` | Array | `[]` | List of parameters for this call
-| `maxRows` | Number | `0` | Maximal number of records to be fetched
-| `rowMode` | see [below](#rowMode) | `'object'` | Expected record format
+| `options.maxRows` | Number | `0` | Maximal number of records to be fetched
+| `options.rowMode` | see [below](#rowMode) | `'object'` | Expected record format
 
 # Properties
 | Name | Type | Description
