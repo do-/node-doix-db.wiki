@@ -22,7 +22,7 @@
 | ------ | -- | -- |
 | `0` | `undefined` | No records are fetched (e. g. for DML, DDL statements)
 | finite positive | Array | 
-| `Infinity` | [stream.Readable](https://nodejs.org/dist/latest/docs/api/stream.html#class-streamreadable) | 
+| `Infinity` | [stream.Readable](https://nodejs.org/dist/latest/docs/api/stream.html#class-streamreadable) | object mode, chunks are [records](#rowMode)
 
 ## rowMode
 | Name | Description
