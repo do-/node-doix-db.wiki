@@ -9,7 +9,7 @@
 | `result` | any |  | The driver dependent internal result of the call
 | `records` | see [below](#maxRows) |  | The records fetched
 | `maxRows` | Number | `0` | Maximal number of records to be fetched
-| `rowMode` | see [below](#Row-Modes) | `undefined` | Expected record format
+| `rowMode` | see [below](#rowMode) | `undefined` | Expected record format
 
 ## maxRows
 | Value | `records` type | Description
@@ -18,7 +18,7 @@
 | finite positive | Array | 
 | `Infinity` | [stream.Readable](https://nodejs.org/dist/latest/docs/api/stream.html#class-streamreadable) | 
 
-## Row Modes
+## rowMode
 | Name | Description
 | ------ | -- |
 | `undefined` | No result is expected to be returned
