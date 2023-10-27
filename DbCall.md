@@ -7,6 +7,7 @@
 | `sql` | String |  | The SQL source of the statement to execute
 | `params` | Array | `[]` | List of parameters for this call
 | `result` | any |  | The driver dependent internal result of the call
+| `error` | Error |  | The error occurred during the call 
 | `records` | see [below](#maxRows) |  | The records fetched
 | `maxRows` | Number | `0` | Maximal number of records to be fetched
 | `rowMode` | see [below](#rowMode) | `undefined` | Expected record format
