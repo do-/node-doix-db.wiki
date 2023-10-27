@@ -6,3 +6,4 @@
 | `db` | [DbClient](DbClient) |  | The client this call belongs to
 | `sql` | String |  | The SQL source of the statement to execute
 | `params` | Array | `[]` | List of parameters for this call
+| `rowMode` | see below | `undefined` | Expected record format
