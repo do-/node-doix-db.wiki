@@ -1,0 +1,1 @@
+`DbCall` is a class representing a single call to a database.
