@@ -1,9 +1,23 @@
 `DbCall` is a class representing a single call to a database.
 
+# Constructor
+Not to be called directly. Instances of this class are created by [DbClient](DbClient)s:
+
+```js
+const cl = db.call (
+  'SELECT ts FROM log',
+// [],
+// {
+//   maxRows: Infinity,
+//   rowMode: 'scalar',
+// }
+})
+```
+
 # Options
 | Name | Type | Default | Description
 | ------ | -- | -- | -- |
-| `sql` | String | `''` | The SQL source of the statement to execute
+| `sql` | String | | The SQL source of the statement to execute
 | `params` | Array | `[]` | List of parameters for this call
 | `maxRows` | Number | `0` | Maximal number of records to be fetched
 | `rowMode` | see [below](#rowMode) | `'object'` | Expected record format
