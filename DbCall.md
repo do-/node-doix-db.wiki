@@ -6,7 +6,17 @@
 | `db` | [DbClient](DbClient) |  | The client this call belongs to
 | `sql` | String |  | The SQL source of the statement to execute
 | `params` | Array | `[]` | List of parameters for this call
+| `result` | any |  | The driver dependent internal result of the call
+| `records` | see [below](#maxRows) |  | The records fetched
+| `maxRows` | Number | `0` | Maximal number of records to be fetched
 | `rowMode` | see [below](#Row-Modes) | `undefined` | Expected record format
+
+## maxRows
+| Value | records type | Description
+| ------ | -- | -- |
+| `0` | `null` | No records are fetched (e. g. for DML, DDL statements)
+| finite positive | Array | 
+| `Infinity` | [stream.Readable](https://nodejs.org/dist/latest/docs/api/stream.html#class-streamreadable) | 
 
 ## Row Modes
 | Name | Description
