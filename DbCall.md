@@ -57,7 +57,7 @@ const cl = db.call (
 # Methods
 ## `exec`
 This asynchronous method 
-* adjusts `sql` and `params`;
+* adjusts `sql` and `params` by calling [normalizeSQL](https://github.com/do-/node-doix-db/wiki/DbLang#normalizesql)
 * emits the `start` event;
 * performs the actual query to the database and
   * upon receiving a result:
