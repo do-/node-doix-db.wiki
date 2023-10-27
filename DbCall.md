@@ -27,6 +27,6 @@
 ## rowMode
 | Name | Description
 | ------ | -- |
-| `'scalar'` | Records as scalars (only 1st field is fetched, others are discarded)
-| `'array'` | Records as Arrays
-| `'object'` | Records as Objects (field names are property names)
+| `'object'` | Each result column is represented by an object property
+| `'array'` | Flat array of field values corresponding to `columns`
+| `'scalar'` | Only 1st field is fetched, others are discarded
