@@ -5,9 +5,9 @@ Not to be called directly. Instances of this class are created by [DbClient](DbC
 
 ```js
 const cl = db.call (
-  'SELECT ts FROM log',
-// [],
-// {
+  'SELECT ts FROM log',   // SQL
+// [],                    // params
+// {                      // other options
 //   maxRows: Infinity,
 //   rowMode: 'scalar',
 // }
