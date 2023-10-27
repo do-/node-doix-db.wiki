@@ -57,13 +57,15 @@ const cl = db.call (
 # Methods
 ## `exec`
 This asynchronous method 
-* adjusts `sql` and `params` by calling [normalizeSQL](https://github.com/do-/node-doix-db/wiki/DbLang#normalizesql)
+* adjusts `sql` and `params` by calling [normalizeSQL](https://github.com/do-/node-doix-db/wiki/DbLang#normalizesql);
+* schedules calling `finish ()` for any `error` received;
 * emits the `start` event;
 * performs the actual query to the database and
   * upon receiving a result:
     * emits `result`, 
-    * schedules emitting `finish` to the end of data fetching, 
     * sets and returns `this.rows`;
   * upon intercepting an error:
-    * emits `error` and `finish`, 
     * sets `this.rows` and throws it.
+
+## `finish`
+Emits `finish` and removes all listeners registered for that event. Thus, it's safe to call this method multiple times: handlers will be invoked only for the first one.
