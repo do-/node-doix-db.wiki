@@ -12,3 +12,6 @@
 | Name | Description
 | ------ | -- |
 | `undefined` | No result is expected to be returned
+| `'scalar'` | Records as scalars (only 1st field is fetched, others are discarded)
+| `'array'` | Records as Arrays
+| `'object'` | Records as Objects (field names are property names)
