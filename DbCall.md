@@ -77,3 +77,6 @@ This asynchronous method fetches the [stream.Readable](https://nodejs.org/dist/l
 The number of records to fetch is limited by `options.maxRows`. This works in to modes:
 * `!options.checkOverflow`: the stream can have any size, the fetching just stops at `options.maxRows`;
 * `options.checkOverflow`: the stream is presumed to have no more than `options.maxRows` records, an Error is thrown on the first extra record.
+
+## `flattenArray`
+Provided that `this.rows` is an Array of Arrays, replaces each element by its 1st entry.
