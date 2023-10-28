@@ -28,6 +28,7 @@ const cl = db.call (
 | Name | Type | Description
 | ------ | -- | -- | 
 | `db` | [DbClient](DbClient) | The client this call belongs to
+| `objectMode` | Boolean | `true` iif `options.rowMode === 'object'`
 | `rows` | see [below](#maxRows) | The records fetched
 | `columns` | [{name, type}] | result column definitions
 | `error` | Error | The error occurred during the call 
