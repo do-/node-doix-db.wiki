@@ -80,3 +80,6 @@ The number of records to fetch is limited by `options.maxRows`. This works in to
 
 ## `flattenArray`
 Provided that `this.rows` is an Array of Arrays, replaces each element by its 1st entry.
+
+## `flattenStream`
+Provided that `this.rows` is an Readable stream of Arrays, replaces it by the stream of 1st elements.
