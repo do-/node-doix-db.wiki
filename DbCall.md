@@ -94,3 +94,9 @@ This asynchronous method fetches the [stream.Readable](https://nodejs.org/dist/l
 Provided that `this.rows` is an Array, performs all necessary actions to complete the call:
 * if `rowMode` is `scalar`, calls `flattenArray`
 * calls `finish`
+
+## `processStream`
+Provided that `this.rows` is an [stream.Readable](https://nodejs.org/dist/latest/docs/api/stream.html#class-streamreadable), performs all necessary actions to complete the call:
+* if `rowMode` is `scalar`, calls `flattenStream`;
+* sets necessary event handlers by calling `observeStream`;
+* if `maxRows` is finite, reads the stream into an array by calling `fetchStream`.
