@@ -21,6 +21,7 @@ const cl = db.call (
 | `sql` | String | | The SQL source of the statement to execute
 | `params` | Array | `[]` | List of parameters for this call
 | `options.maxRows` | Number | `0` | Maximal number of records to be fetched
+| `options.checkOverflow` | Boolean | `false` | Is `options.maxRows` overrun an error
 | `options.rowMode` | see [below](#rowMode) | `'object'` | Expected record format
 
 # Properties
@@ -69,3 +70,10 @@ This asynchronous method
 
 ## `finish`
 Emits `finish` and removes all listeners registered for that event. Thus, it's safe to call this method multiple times: handlers will be invoked only for the first one.
+
+## `fetch`
+This asynchronous method fetches the [stream.Readable](https://nodejs.org/dist/latest/docs/api/stream.html#class-streamreadable) `this.rows` into an Array stored as the same property.
+
+The number of records to fetch is limited by `options.maxRows`. This works in to modes:
+* `!options.checkOverflow`: the stream can have any size, the fetching just stops at `options.maxRows`;
+* `options.checkOverflow`: the stream is presumed to have to more than `options.maxRows` records, an Error is thrown on the first extra record.
