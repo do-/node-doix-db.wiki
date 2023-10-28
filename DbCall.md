@@ -82,5 +82,10 @@ Provided that `this.rows` is an Array of Arrays, replaces each element by its 1s
 ## `flattenStream`
 Provided that `this.rows` is an Readable stream of Arrays, replaces it by the stream of 1st elements.
 
+## `observeStream`
+Provided that `this.rows` is an Readable stream, sets necessary event handlers:
+* on `error`, to echo it
+* on `end` and `close`, to call `this.finish ()`
+
 ## `fetchStream`
 This asynchronous method fetches the [stream.Readable](https://nodejs.org/dist/latest/docs/api/stream.html#class-streamreadable) `this.rows` into an Array stored as the same property.
