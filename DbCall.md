@@ -72,9 +72,6 @@ This asynchronous method
 ## `finish`
 Emits `finish` and removes all listeners registered for that event. Thus, it's safe to call this method multiple times: handlers will be invoked only for the first one.
 
-## `fetch`
-This asynchronous method fetches the [stream.Readable](https://nodejs.org/dist/latest/docs/api/stream.html#class-streamreadable) `this.rows` into an Array stored as the same property.
-
 The number of records to fetch is limited by `options.maxRows`. This works in to modes:
 * `!options.checkOverflow`: the stream can have any size, the fetching just stops at `options.maxRows`;
 * `options.checkOverflow`: the stream is presumed to have no more than `options.maxRows` records, an Error is thrown on the first extra record.
@@ -84,3 +81,6 @@ Provided that `this.rows` is an Array of Arrays, replaces each element by its 1s
 
 ## `flattenStream`
 Provided that `this.rows` is an Readable stream of Arrays, replaces it by the stream of 1st elements.
+
+## `fetchStream`
+This asynchronous method fetches the [stream.Readable](https://nodejs.org/dist/latest/docs/api/stream.html#class-streamreadable) `this.rows` into an Array stored as the same property.
