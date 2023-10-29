@@ -31,15 +31,17 @@ const cl = db.call (
 | `objectMode` | Boolean | `true` iif `options.rowMode === 'object'`
 | `rows` | see [below](#maxRows) | The records fetched
 | `columns` | [{name, type}] | result column definitions
+| `result` | see [below](#maxRows) | The calculated `exec ()`'s return value
 | `error` | Error | The error occurred during the call 
-| `result` | any | The driver dependent internal result of the call
+| `raw` | any | The driver dependent internal result of the call
 
 ## maxRows
-| Value | `rows` type | Description
-| ------ | -- | -- |
-| `0` | `undefined` | No records are fetched (e. g. for DML, DDL statements)
-| finite positive | Array | 
-| `Infinity` | [stream.Readable](https://nodejs.org/dist/latest/docs/api/stream.html#class-streamreadable) | object mode, chunks are [records](#rowMode)
+| Value | `rows` type | `result` | Description
+| ------ | -- | -- | -- |
+| `0` | `undefined` | `undefined` | No records are fetched (e. g. for DML, DDL statements)
+| `1` | Array | `rows [0]` | When `maxRows == 1`, `rows` is Array, but the result is its 1st record
+| `1 < maxRows < Infinity` | Array | `rows` | 
+| `Infinity` | [stream.Readable](https://nodejs.org/dist/latest/docs/api/stream.html#class-streamreadable) | `rows` | object mode, chunks are [records](#rowMode)
 
 ## rowMode
 | Name | Description
