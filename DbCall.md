@@ -12,6 +12,8 @@ The asynchronous `exec ()` method sends the request to the parent DB server and 
 * do some general result transformations (including safely fetching a stream into an array);
 * routing errors.
 
+The actual interaction with DB servers is done via [DbClient](https://github.com/do-/node-doix-db/wiki/DbClient)'s `exec` method.
+
 # Constructor
 Not to be called directly. Instances of this class are created by [DbClient](DbClient)s:
 
