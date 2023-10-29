@@ -10,7 +10,7 @@ The asynchronous `exec ()` method sends the request to the parent DB server and 
 `DbCall` is a general purpose class not intended to be inherited. Everything it does is:
 * verifying options;
 * guaranteeing proper events to be fired at proper moments, once per lifecycle;
-* do some general result transformations (including safely fetching a stream into an array);
+* do some general result transformations (including safely fetching a stream into an array) based on `maxRows` and `rowMode` options;
 * routing errors.
 
 The actual interaction with DB servers is done via [DbClient](https://github.com/do-/node-doix-db/wiki/DbClient)'s `exec` method.
