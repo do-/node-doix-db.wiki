@@ -64,12 +64,15 @@ This asynchronous method
 * adjusts `sql` and `params` by calling [normalizeSQL](https://github.com/do-/node-doix-db/wiki/DbLang#normalizesql);
 * schedules calling `finish ()` for any `error` received;
 * emits the `start` event;
-* performs the actual query to the database and
-  * upon receiving a result:
-    * emits `result`, 
-    * sets and returns `this.rows`;
+* performs the actual query to the database with `db.call (this)` and
   * upon intercepting an error:
-    * sets `this.rows` and throws it.
+    * sets `this.error` and throws it.
+  * upon receiving a result:
+    * emits `'result'`, 
+    * for a non-zero `maxRows`:
+      * calls either `processArray ()` or `processStream ()` based on `this.rows` type;
+      * calls `fetchStream` if needed (`maxRows` is finite but `this.rows` are stream);
+    * returns `result`. 
 
 ## `finish`
 Emits `finish` and removes all listeners registered for that event. Thus, it's safe to call this method multiple times: handlers will be invoked only for the first one.
