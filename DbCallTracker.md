@@ -1,6 +1,6 @@
 `DbCallTracker` is a [LifeCycleTracker](https://github.com/do-/node-doix/wiki/LifeCycleTracker) descendant for tracking and logging database client's lifecycle.
 
-It must be the default `trackerClass` used by database pool objects. Application developers may replace it by another similar class but should never need to instantiate it directly.
+It's the default for [DbPool](https://github.com/do-/node-doix-db/wiki/DbPool)'s `trackerClass`. Application developers may replace it by another similar class but should never need to instantiate it directly.
 
 Basically, it's a SQL + parameters formatter for log files.
 
