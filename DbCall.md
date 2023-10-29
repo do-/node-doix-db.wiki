@@ -2,8 +2,9 @@
 
 From the application perspective, each `DbCall` instance is basically a `sql` string with a `params` list plus some `options`.
 
-The asynchronous `exec ()` method sends the request to the parent DB server and returns when some kind of result is available. Here, we have two major cases:
-* the result may be finite (undefined or an Array instance);
+The asynchronous `exec ()` method sends the request to the parent DB server and returns when some kind of result is available. Here, we have three major cases:
+* no result data at all;
+* an Array or records;
 * or an object mode readable stream.
 
 `DbCall` is a general purpose class not intended to be inherited. Everything it does is:
