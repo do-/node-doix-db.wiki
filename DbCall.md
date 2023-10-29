@@ -1,5 +1,8 @@
 `DbCall` is a class representing a single call to a database.
 
+From the application perspective, its instance is a `sql` string sent to a DB server with a `params` list at some point of time (when the `start` event is emitted).
+
+
 # Constructor
 Not to be called directly. Instances of this class are created by [DbClient](DbClient)s:
 
