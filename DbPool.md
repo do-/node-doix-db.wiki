@@ -14,7 +14,7 @@ super ({
 | Name | Description
 | ------------- | ------------- |
 | `logger` | A [winston](https://github.com/winstonjs/winston) like Logger object. Unless mentioned, all output goes to containing [Job](https://github.com/do-/node-doix/wiki/Job)'s loggers.
-| `eventLoggerClass` | An [EventLogger](https://github.com/do-/node-doix/wiki/EventLogger) descendant class to create for each new client instance. By default, [DbEventLogger](https://github.com/do-/node-doix-db/wiki/DbEventLogger) is used.
+| `trackerClass` | An [LifeCycleTracker](https://github.com/do-/node-doix/wiki/LifeCycleTracker) descendant class to create for each new call instance. By default, [DbCallTracker](https://github.com/do-/node-doix-db/wiki/DbCallTracker) is used.
 
 # Properties
 | Name | Description
