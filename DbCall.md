@@ -1,7 +1,16 @@
 `DbCall` is a class representing a single call to a database.
 
-From the application perspective, its instance is a `sql` string sent to a DB server with a `params` list at some point of time (when the `start` event is emitted).
+From the application perspective, each `DbCall` instance is basically a `sql` string with a `params` list plus some `options`.
 
+The asynchronous `exec ()` method sends the request to the parent DB server and returns when some kind of result is available. Here, we have two major cases:
+* the result may be finite (undefined or an Array instance);
+* or an object mode readable stream.
+
+`DbCall` is a general purpose class not intended to be inherited. Everything it does is:
+* verifying options;
+* guaranteeing proper events to be fired at proper moments, once per lifecycle;
+* do some general result transformations (including safely fetching a stream into an array);
+* routing errors.
 
 # Constructor
 Not to be called directly. Instances of this class are created by [DbClient](DbClient)s:
