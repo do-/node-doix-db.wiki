@@ -19,7 +19,7 @@
   * [DbQueryOr](DbQueryOr)
 * [DbPool](DbPool)
   * [DbClient](DbClient)
-  * [DbEventLogger](DbEventLogger)
+  * [DbCallTracker](DbCallTracker)
 * [DbMigrationPlan](DbMigrationPlan)
 * [DbType](DbType)
   * [DbTypeArithmetic](DbTypeArithmetic)
