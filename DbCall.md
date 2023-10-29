@@ -43,6 +43,7 @@ const cl = db.call (
 | Name | Type | Description
 | ------ | -- | -- | 
 | `db` | [DbClient](DbClient) | The client this call belongs to
+| `ord` | Number | The serial number of this call in the `db` context
 | `objectMode` | Boolean | `true` iif `options.rowMode === 'object'`
 | `rows` | see [below](#maxRows) | The records fetched
 | `columns` | [{name, type}] | result column definitions
