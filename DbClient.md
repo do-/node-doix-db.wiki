@@ -1,12 +1,4 @@
 `DbClient` is an abstract class implementing some methods common to all database clients.
-* general purpose
-  * [call](https://github.com/do-/node-doix-db/wiki/DbCall)
-* data fetching methods
-  * [getArray](getArray)
-  * [getObject](getObject)
-  * [getScalar](getScalar)
-* other
-  * [createMigrationPlan](createMigrationPlan)
 
 # Properties
 | Name | Type | Description
@@ -18,6 +10,10 @@
 This synchronous method creates and returns a new [DbCall](https://github.com/do-/node-doix-db/wiki/DbCall) instance for the query `q` with parameters `p` and options `o` where `q` is:
 * either a SQL string with placeholders for all parameters from the Array `p`;
 * or a [DbQuery](https://github.com/do-/node-doix-db/wiki/DbQuery) instance — in which case `p` is ignored.
+No actual request is sent to the database, the `DbCall` created is left to be manipulated.
+
+## `do (sql, params, options)`
+This synchronous method executes the `sql` satement with the `params` list and returns the corresponding [DbCall](https://github.com/do-/node-doix-db/wiki/DbCall) instance. This method invokes `call` with `maxRows` option forcibly set to `0` (to communicate that no result set is expected) and awaits for it to `exec ()`.
 
 ## `createMigrationPlan ()`
 This synchronous method creates a new [DbMigrationPlan](DbMigrationPlan) instance bound to this database connection.
