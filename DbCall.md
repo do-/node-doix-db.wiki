@@ -48,7 +48,7 @@ const cl = db.call (
 | `objectMode` | Boolean | `true` iif `options.rowMode === 'object'`
 | `rows` | see [below](#maxRows) | The records fetched
 | `columns` | [{name, type}] | result column definitions
-| `result` | see [below](#maxRows) | The calculated `exec ()`'s return value
+| `result` | see [below](#maxRows) | The calculated `exec ()`'s return value.
 | `error` | Error | The error occurred during the call 
 | `raw` | any | The driver dependent internal result of the call
 
@@ -56,7 +56,7 @@ const cl = db.call (
 | Value | `rows` type | `result` | Description
 | ------ | -- | -- | -- |
 | `0` | `undefined` | `undefined` | No records are fetched (e. g. for DML, DDL statements)
-| `1` | Array | `rows [0]` | When `maxRows == 1`, `rows` is Array, but the result is its 1st record
+| `1` | Array | `rows [0]` | 
 | `1 < maxRows < Infinity` | Array | `rows` | 
 | `Infinity` | [stream.Readable](https://nodejs.org/dist/latest/docs/api/stream.html#class-streamreadable) | `rows` | object mode, chunks are [records](#rowMode)
 
@@ -89,8 +89,8 @@ This asynchronous method
     * for a non-zero `maxRows`:
       * calls either `processArray ()` or `processStream ()` based on `this.rows` type;
       * calls `fetchStream` if needed (`maxRows` is finite but `this.rows` are stream);
-      * checks for `minRows`, may throw an Error
-    * returns `result`. 
+    * returns `result`
+      * checks for `minRows`, may throw an Error.
 
 ## `finish`
 Emits `finish` and removes all listeners registered for that event. Thus, it's safe to call this method multiple times: handlers will be invoked only for the first one.
