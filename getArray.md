@@ -3,7 +3,7 @@ This [DbClient](DbClient)'s asynchronous method executes
 * or the given [DbQuery](DbQuery)
 and returns the limited portion of the resulting record set as an [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array).
 
-The actual work is done by the internal [getArrayBySql](getArrayBySql) method taking only plain SQL.
+The actual work is done by the internal [getArrayOnly](getArrayOnly) method taking only plain SQL.
 
 So `getArray` is a common wrapper method allowing the transparent use of [DbQuery](DbQuery) objects.
 
