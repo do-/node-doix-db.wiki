@@ -27,7 +27,9 @@ In the latter case, due to a node.js streams limitation, NULLs are represented b
 ## `getArray (q, p, options)`
 This asynchronous method executes `call (q, p, options)` and returns the corresponding result set an Array. 
 
-`options.maxRows` is guaranteed to be a finite positive number, `1000` by default.
+`options.maxRows` is guaranteed to be a finite positive number, `1000` unless provided.
+
+By default, records are represented by name-value POJOs, but this may be changed to flat Arrays of field values (`rowMode: 'array'`) or arbitrary JS values representing the 1st column (`rowMode: 'scalar'`).
 
 If `q` is a [DbQuery](https://github.com/do-/node-doix-db/wiki/DbQuery) instance with `offset` option, an additional `SELECT COUNT...` query is executed and its result (the number of records without `LIMIT` clause).
 
