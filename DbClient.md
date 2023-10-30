@@ -16,9 +16,13 @@ No actual request is sent to the database, the `DbCall` created is left to be ma
 This asynchronous method executes the `sql` satement with the `params` list and returns the corresponding [DbCall](https://github.com/do-/node-doix-db/wiki/DbCall) instance. This method invokes `call` with `maxRows` option forcibly set to `0` (to communicate that no result set is expected) and awaits for it to `exec ()`.
 
 ## `getStream (q, p, options)`
-This asynchronous method executes `call (q, p, options)` and returns the corresponding result set a [Readable](https://nodejs.org/dist/latest/docs/api/stream.html#class-streamreadable) stream. 
+This asynchronous method executes `call (q, p, options)` and returns the corresponding result set a [Readable](https://nodejs.org/dist/latest/docs/api/stream.html#class-streamreadable) stream.
 
 `options.maxRows` is forcibly set to `Infinity` to communicate that the stream result is expected.
+
+The stream returned is always in object mode, but the nature of objects depends on `options.rowMode`: other than default name-value POJOs, it may be flat Arrays of field values (`rowMode: 'array'`) or arbitrary JS values representing the 1st column (`rowMode: 'scalar'`).
+
+In the latter case, due to a node.js streams limitation, NULLs are represented by special `Symbol.for ('NULL')` values instead of plain `null`s.
 
 ## `getArray (q, p, options)`
 This asynchronous method executes `call (q, p, options)` and returns the corresponding result set an Array. 
