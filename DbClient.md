@@ -2,9 +2,9 @@
 * general purpose
   * [call](https://github.com/do-/node-doix-db/wiki/DbCall)
 * data fetching methods
-  * [getArray](getArray), [getArrayBySql](getArrayBySql)
-    * [getObject](getObject)
-      * [getScalar](getScalar)
+  * [getArray](getArray)
+  * [getObject](getObject)
+  * [getScalar](getScalar)
 * other
   * [createMigrationPlan](createMigrationPlan)
 
