@@ -19,6 +19,7 @@ This asynchronous method executes the `sql` satement with the `params` list and 
 This asynchronous method executes 
 * either the given `sql` with the given `params` list 
 * or the given [DbQuery](DbQuery)
+
 and returns the corresponding result set a [Readable](https://nodejs.org/dist/latest/docs/api/stream.html#class-streamreadable) stream. 
 
 Internally invokes `call` with `maxRows` option forcibly set to `Infinity` (to communicate that the stream result is expected) and awaits for it to `exec ()`.
