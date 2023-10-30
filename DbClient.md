@@ -20,8 +20,6 @@ This asynchronous method executes `call (q, p, options)` and returns the corresp
 
 `options.maxRows` is forcibly set to `Infinity` to communicate that the stream result is expected.
 
-The `DbCall` instance is available as the special `[Symbol.for ('call')]` property of the stream returned. 
-
 ## `getArray (q, p, options)`
 This asynchronous method executes `call (q, p, options)` and returns the corresponding result set an Array. 
 
@@ -29,16 +27,16 @@ This asynchronous method executes `call (q, p, options)` and returns the corresp
 
 If `q` is a [DbQuery](https://github.com/do-/node-doix-db/wiki/DbQuery) instance with `offset` option, an additional `SELECT COUNT...` query is executed and its result (the number of records without `LIMIT` clause).
 
-The array returned has the following extra properties:
+## `createMigrationPlan ()`
+This synchronous method creates a new [DbMigrationPlan](DbMigrationPlan) instance bound to this database connection.
+```js
+const plan = this.db.createMigrationPlan ()
+```
+
+# Result Sets Extra Properties
 | Name |Type| Description
 | ---- | -- |-------- |
 |`Symbol.for ('call')`|[DbCall](https://github.com/do-/node-doix-db/wiki/DbCall)| the request lifecycle details
 |`Symbol.for ('columns')`|[{name, type}]| result column definitions
 |`Symbol.for ('query')`|[DbQuery](https://github.com/do-/node-doix-db/wiki/DbQuery)| copy of the 1st parameter, if it was a DbQuery
 |`Symbol.for ('count')`|int| The result of [query.toCountingQuery](https://github.com/do-/node-doix-db/wiki/DbQuery#tocountingquery), if the 1st parameter was a DbQuery with `offset` option set.
-
-## `createMigrationPlan ()`
-This synchronous method creates a new [DbMigrationPlan](DbMigrationPlan) instance bound to this database connection.
-```js
-const plan = this.db.createMigrationPlan ()
-```
