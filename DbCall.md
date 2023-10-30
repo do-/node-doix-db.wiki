@@ -38,6 +38,7 @@ const cl = db.call (
 | `options.maxRows` | Number | `0` | Maximal number of records to be fetched
 | `options.minRows` | Number | | Minimal number of records to be fetched (requires `1 < maxRows < Infinity`)
 | `options.checkOverflow` | Boolean | `false` | Is `options.maxRows` overrun an error
+| `options.notFound` | any |  | The value to return as `result` instead of throwing an Error in case when the `minRows` check fails
 | `options.rowMode` | see [below](#rowMode) | `'object'` | Expected record format
 
 # Properties
