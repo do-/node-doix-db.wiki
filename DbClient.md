@@ -30,9 +30,16 @@ If `q` is a [DbQuery](https://github.com/do-/node-doix-db/wiki/DbQuery) instance
 ## `getObject (q, p, options)`
 This asynchronous method executes `call (q, p, options)` and returns only the first record of the result set. 
 
-`options.maxRows` is forcibly set to `1`.
+`options.minRows` and `options.maxRows` are forcibly set to `1`.
 
-For an empty result, `options.notFound` is returned if it's set explicitly, an Error is thrown otherwise.
+For an empty result, `options.notFound` is returned if it was set explicitly. Otherwise, an Error is thrown.
+
+## `getScalar (q, p, options)`
+This asynchronous method executes `call (q, p, options)` and returns only the first field of the first record of the result set. 
+
+`options.minRows` and `options.maxRows` are forcibly set to `1`, and `options.rowMode` to `'scalar'`.
+
+For an empty result, `options.notFound` is returned, `undefined` by default. Unlike `getObject`, `getScalar` never throw Errors when no data are found.
 
 ## `createMigrationPlan ()`
 This synchronous method creates a new [DbMigrationPlan](DbMigrationPlan) instance bound to this database connection.
