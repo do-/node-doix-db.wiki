@@ -17,8 +17,8 @@ This asynchronous method executes the `sql` satement with the `params` list and 
 
 ## `getStream (q, p, options)`
 This asynchronous method executes 
-* either the given `sql` with the given `params` list 
-* or the given [DbQuery](DbQuery)
+* either the given SQL string `q` with the given `p`[arameters] list;
+* or the given [DbQuery](DbQuery) (in which case `p` is ingnored)
 
 and returns the corresponding result set a [Readable](https://nodejs.org/dist/latest/docs/api/stream.html#class-streamreadable) stream. 
 
