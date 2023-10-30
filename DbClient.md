@@ -15,7 +15,7 @@
 
 # Methods
 ## `call (q, p, o)`
-This synchronous method creates a new [DbCall](https://github.com/do-/node-doix-db/wiki/DbCall) instance for the query `q` with parameters `p` and options `o` where `q` is:
+This synchronous method creates and returns a new [DbCall](https://github.com/do-/node-doix-db/wiki/DbCall) instance for the query `q` with parameters `p` and options `o` where `q` is:
 * either a SQL string with placeholders for all parameters from the Array `p`;
 * or a [DbQuery](https://github.com/do-/node-doix-db/wiki/DbQuery) instance — in which case `p` is ignored.
 
