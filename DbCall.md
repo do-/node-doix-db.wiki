@@ -36,6 +36,7 @@ const cl = db.call (
 | `sql` | String | | The SQL source of the statement to execute
 | `params` | Array | `[]` | List of parameters for this call
 | `options.maxRows` | Number | `0` | Maximal number of records to be fetched
+| `options.minRows` | Number | | Minimal number of records to be fetched (requires `1 < maxRows < Infinity`)
 | `options.checkOverflow` | Boolean | `false` | Is `options.maxRows` overrun an error
 | `options.rowMode` | see [below](#rowMode) | `'object'` | Expected record format
 
@@ -88,6 +89,7 @@ This asynchronous method
     * for a non-zero `maxRows`:
       * calls either `processArray ()` or `processStream ()` based on `this.rows` type;
       * calls `fetchStream` if needed (`maxRows` is finite but `this.rows` are stream);
+      * checks for `minRows`, may throw an Error
     * returns `result`. 
 
 ## `finish`
