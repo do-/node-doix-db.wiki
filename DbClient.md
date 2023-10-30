@@ -27,6 +27,13 @@ This asynchronous method executes `call (q, p, options)` and returns the corresp
 
 If `q` is a [DbQuery](https://github.com/do-/node-doix-db/wiki/DbQuery) instance with `offset` option, an additional `SELECT COUNT...` query is executed and its result (the number of records without `LIMIT` clause).
 
+## `getObject (q, p, options)`
+This asynchronous method executes `call (q, p, options)` and returns only the first record of the result set. 
+
+`options.maxRows` is forcibly set to `1`.
+
+For an empty result, `options.notFound` is returned if it's set explicitly, an Error is thrown otherwise.
+
 ## `createMigrationPlan ()`
 This synchronous method creates a new [DbMigrationPlan](DbMigrationPlan) instance bound to this database connection.
 ```js
