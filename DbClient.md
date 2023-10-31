@@ -1,5 +1,11 @@
 `DbClient` is an abstract class implementing some methods common to all database clients. Instances of its descendants are available in [Job](https://github.com/do-/node-doix/wiki/Job) context as resources. By convention, the basic `Job`'s `DbClient` should be visible as `this.db`.
 
+```js
+const {db} = this
+
+db.do ('INSERT INTO log (ts, message) VALUES (NOW (), ?)', ['Test'])
+
+```
 
 # Methods
 ## DB Interaction
