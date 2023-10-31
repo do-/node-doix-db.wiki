@@ -46,10 +46,10 @@ For an empty result, `options.notFound` is returned, `undefined` by default. Unl
 Objects returned by methods described in this section have the following non-enumerable properties (if applicable):
 | Name |Type| Description
 | ---- | -- |-------- |
-|`Symbol.for ('call')`|[DbCall](https://github.com/do-/node-doix-db/wiki/DbCall)| the request lifecycle details
+|`Symbol.for ('call')`|[DbCall](https://github.com/do-/node-doix-db/wiki/DbCall)| the `call` behind this result
 |`Symbol.for ('columns')`|[{name, type}]| result column definitions
-|`Symbol.for ('query')`|[DbQuery](https://github.com/do-/node-doix-db/wiki/DbQuery)| copy of the 1st parameter, if it was a DbQuery
-|`Symbol.for ('count')`|int| The result of [query.toCountingQuery](https://github.com/do-/node-doix-db/wiki/DbQuery#tocountingquery), if the 1st parameter was a DbQuery with `offset` option set.
+|`Symbol.for ('query')`|[DbQuery](https://github.com/do-/node-doix-db/wiki/DbQuery)| copy of `q`, if it was a DbQuery
+|`Symbol.for ('count')`|int| `SELECT COUNT (*)...` with `LIMIT` omitted
 
 So, for example, `rs = getArray (sql)` returns a regular JS Array `rs`, yet the source SQL is available via `rs [Symbol.for ('call')].sql`.
 
@@ -69,7 +69,7 @@ This asynchronous method executes `call (q, p, options)` and returns the corresp
 
 By default, records are represented by name-value POJOs, but this may be changed to flat Arrays of field values (`rowMode: 'array'`) or arbitrary JS values representing the 1st column (`rowMode: 'scalar'`).
 
-If `q` is a [DbQuery](https://github.com/do-/node-doix-db/wiki/DbQuery) instance with `offset` option, an additional `SELECT COUNT...` query is executed and its result (the number of records without `LIMIT` clause).
+If `q` is a [DbQuery](https://github.com/do-/node-doix-db/wiki/DbQuery) instance with `offset` option, an additional `SELECT COUNT...` ([query.toCountingQuery](https://github.com/do-/node-doix-db/wiki/DbQuery#tocountingquery)) query is executed and its result is published as the `Symbol.for ('count')` property.
 
 ## Other
 ### `createMigrationPlan ()`
