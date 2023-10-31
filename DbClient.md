@@ -4,7 +4,7 @@
 const {db} = this
 
 await db.call ('CREATE TEMP TABLE log (id INTEGER PRIMARY KEY, dt DATETIME, message VARCHAR (255))').exec ()
-await db.do ('INSERT INTO log (id, dt, message) VALUES (?, NOW (), ?)', [1, 'Test'])
+await db.do ('INSERT INTO log (id, dt, message) VALUES (?, NOW (), ?)', [1, 'Test']) // call + exec
 
 const object = await db.getObject ('SELECT * FROM log WHERE id = ?', [1]) // same
 // const object = await db.getObject ([['log', {filters: [['id', '=', 1]]}]]) // same
