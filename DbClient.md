@@ -7,6 +7,13 @@
 
 # Methods
 ## DB Interaction
+In this section, all methods have the following parameters:
+| Name | Type | Description
+| ------ | -- | -- | 
+| `q` | String or [DbQuery](https://github.com/do-/node-doix-db/wiki/DbQuery) | The query to be executed
+| `p` | Array | For a SQL string `q`, the list of parameters to be bound. For a `DbQuery`, ignored
+| `options` | Object | see [DbCall](https://github.com/do-/node-doix-db/wiki/DbCall)
+
 ### General purpose
 #### `call (q, p, options)`
 This synchronous method creates and returns a new [DbCall](https://github.com/do-/node-doix-db/wiki/DbCall) instance for the query `q` with parameters `p` and given `options` where `q` is:
