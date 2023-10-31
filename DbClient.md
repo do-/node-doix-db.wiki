@@ -43,6 +43,15 @@ This asynchronous method executes `call (q, p, options)` and returns only the fi
 For an empty result, `options.notFound` is returned, `undefined` by default. Unlike `getObject`, `getScalar` never throw Errors when no data are found.
 
 #### Result Sets
+Objects returned by methods described in this section have the following non-enumerable properties (if applicable):
+| Name |Type| Description
+| ---- | -- |-------- |
+|`Symbol.for ('call')`|[DbCall](https://github.com/do-/node-doix-db/wiki/DbCall)| the request lifecycle details
+|`Symbol.for ('columns')`|[{name, type}]| result column definitions
+|`Symbol.for ('query')`|[DbQuery](https://github.com/do-/node-doix-db/wiki/DbQuery)| copy of the 1st parameter, if it was a DbQuery
+|`Symbol.for ('count')`|int| The result of [query.toCountingQuery](https://github.com/do-/node-doix-db/wiki/DbQuery#tocountingquery), if the 1st parameter was a DbQuery with `offset` option set.
+
+So, for example, `rs = getArray (sql)` returns a regular JS Array `rs`, yet the source SQL is available via `rs [Symbol.for ('call')].sql`.
 
 ##### `getStream (q, p, options)`
 This asynchronous method executes `call (q, p, options)` and returns the corresponding result set a [Readable](https://nodejs.org/dist/latest/docs/api/stream.html#class-streamreadable) stream.
@@ -61,14 +70,6 @@ This asynchronous method executes `call (q, p, options)` and returns the corresp
 By default, records are represented by name-value POJOs, but this may be changed to flat Arrays of field values (`rowMode: 'array'`) or arbitrary JS values representing the 1st column (`rowMode: 'scalar'`).
 
 If `q` is a [DbQuery](https://github.com/do-/node-doix-db/wiki/DbQuery) instance with `offset` option, an additional `SELECT COUNT...` query is executed and its result (the number of records without `LIMIT` clause).
-
-# Result Sets Extra Properties
-| Name |Type| Description
-| ---- | -- |-------- |
-|`Symbol.for ('call')`|[DbCall](https://github.com/do-/node-doix-db/wiki/DbCall)| the request lifecycle details
-|`Symbol.for ('columns')`|[{name, type}]| result column definitions
-|`Symbol.for ('query')`|[DbQuery](https://github.com/do-/node-doix-db/wiki/DbQuery)| copy of the 1st parameter, if it was a DbQuery
-|`Symbol.for ('count')`|int| The result of [query.toCountingQuery](https://github.com/do-/node-doix-db/wiki/DbQuery#tocountingquery), if the 1st parameter was a DbQuery with `offset` option set.
 
 ## Other
 ### `createMigrationPlan ()`
