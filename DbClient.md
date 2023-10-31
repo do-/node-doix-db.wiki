@@ -6,6 +6,7 @@
 | `count` | Number | The number of times `call` was invoked
 
 # Methods
+## DB Interaction
 ## `call (q, p, options)`
 This synchronous method creates and returns a new [DbCall](https://github.com/do-/node-doix-db/wiki/DbCall) instance for the query `q` with parameters `p` and given `options` where `q` is:
 * either a SQL string with placeholders for all parameters from the Array `p`;
@@ -47,12 +48,6 @@ This asynchronous method executes `call (q, p, options)` and returns only the fi
 
 For an empty result, `options.notFound` is returned, `undefined` by default. Unlike `getObject`, `getScalar` never throw Errors when no data are found.
 
-## `createMigrationPlan ()`
-This synchronous method creates a new [DbMigrationPlan](DbMigrationPlan) instance bound to this database connection.
-```js
-const plan = this.db.createMigrationPlan ()
-```
-
 # Result Sets Extra Properties
 | Name |Type| Description
 | ---- | -- |-------- |
@@ -60,3 +55,10 @@ const plan = this.db.createMigrationPlan ()
 |`Symbol.for ('columns')`|[{name, type}]| result column definitions
 |`Symbol.for ('query')`|[DbQuery](https://github.com/do-/node-doix-db/wiki/DbQuery)| copy of the 1st parameter, if it was a DbQuery
 |`Symbol.for ('count')`|int| The result of [query.toCountingQuery](https://github.com/do-/node-doix-db/wiki/DbQuery#tocountingquery), if the 1st parameter was a DbQuery with `offset` option set.
+
+## Other
+### `createMigrationPlan ()`
+This synchronous method creates a new [DbMigrationPlan](DbMigrationPlan) instance bound to this database connection.
+```js
+const plan = this.db.createMigrationPlan ()
+```
