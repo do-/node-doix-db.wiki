@@ -7,16 +7,18 @@
 
 # Methods
 ## DB Interaction
-## `call (q, p, options)`
+### General purpose
+#### `call (q, p, options)`
 This synchronous method creates and returns a new [DbCall](https://github.com/do-/node-doix-db/wiki/DbCall) instance for the query `q` with parameters `p` and given `options` where `q` is:
 * either a SQL string with placeholders for all parameters from the Array `p`;
 * or a [DbQuery](https://github.com/do-/node-doix-db/wiki/DbQuery) instance — in which case `p` is ignored.
 No actual request is sent to the database, the `DbCall` created is left to be manipulated.
 
-## `do (sql, params, options)`
+#### `do (sql, params, options)`
 This asynchronous method executes the `sql` satement with the `params` list and returns the corresponding [DbCall](https://github.com/do-/node-doix-db/wiki/DbCall) instance. This method invokes `call` with `maxRows` option forcibly set to `0` (to communicate that no result set is expected) and awaits for it to `exec ()`.
 
-## `getStream (q, p, options)`
+### Data Fetching
+#### `getStream (q, p, options)`
 This asynchronous method executes `call (q, p, options)` and returns the corresponding result set a [Readable](https://nodejs.org/dist/latest/docs/api/stream.html#class-streamreadable) stream.
 
 `options.maxRows` is forcibly set to `Infinity` to communicate that the stream result is expected.
@@ -25,7 +27,7 @@ The stream returned is always in object mode, but the nature of objects depends 
 
 In the latter case, due to a node.js streams limitation, NULLs are represented by special `Symbol.for ('NULL')` values instead of plain `null`s.
 
-## `getArray (q, p, options)`
+#### `getArray (q, p, options)`
 This asynchronous method executes `call (q, p, options)` and returns the corresponding result set an Array. 
 
 `options.maxRows` is guaranteed to be a finite positive number, `1000` unless provided.
@@ -34,14 +36,14 @@ By default, records are represented by name-value POJOs, but this may be changed
 
 If `q` is a [DbQuery](https://github.com/do-/node-doix-db/wiki/DbQuery) instance with `offset` option, an additional `SELECT COUNT...` query is executed and its result (the number of records without `LIMIT` clause).
 
-## `getObject (q, p, options)`
+#### `getObject (q, p, options)`
 This asynchronous method executes `call (q, p, options)` and returns only the first record of the result set. 
 
 `options.minRows` and `options.maxRows` are forcibly set to `1`.
 
 For an empty result, `options.notFound` is returned if it was set explicitly. Otherwise, an Error is thrown.
 
-## `getScalar (q, p, options)`
+#### `getScalar (q, p, options)`
 This asynchronous method executes `call (q, p, options)` and returns only the first field of the first record of the result set. 
 
 `options.minRows` and `options.maxRows` are forcibly set to `1`, and `options.rowMode` to `'scalar'`.
