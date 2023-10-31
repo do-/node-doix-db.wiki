@@ -1,4 +1,7 @@
-`doix-db` is a plug in for [doix](https://github.com/do-/node-doix) framework implementing a common interface to relational databases. For each individual DBMS product, it requires a specific library, such as:
+`doix-db` is a plug in for [doix](https://github.com/do-/node-doix) framework implementing a common interface to relational databases. It features:
+* [DbClient](DbClient) — the database API available to `doix` [Job](https://github.com/do-/node-doix/wiki/Job)s;
+
+For each individual DBMS product, it requires a specific library, such as:
 * [doix-db-postgresql](https://github.com/do-/node-doix-db-postgresql)
 * [doix-db-clickhouse](https://github.com/do-/node-doix-db-clickhouse)
 
