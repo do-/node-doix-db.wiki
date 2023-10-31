@@ -29,6 +29,8 @@ This asynchronous method executes `call (q, p, options)` and returns the `DbCall
 ##### `getObject (q, p, options)`
 This asynchronous method executes `call (q, p, options)` and returns only the first record of the result set. 
 
+Here, `q` and `p` may also be the name of a table and the array of its primary key values.
+
 `options.minRows` and `options.maxRows` are forcibly set to `1`.
 
 For an empty result, `options.notFound` is returned if it was set explicitly. Otherwise, an Error is thrown.
