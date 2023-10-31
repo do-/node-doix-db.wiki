@@ -17,6 +17,12 @@ const objects = await db.getArray ('SELECT * FROM log', [])
 // const objects = await db.getArray ([['log']]) // same
 const ids = await db.getArray ('SELECT id FROM log', [], {rowMode: 'scalar'})
 // const ids = await db.getArray ([['log'], {columns: ['dt']}], [], {rowMode: 'scalar'}) // same
+
+const oStream = await db.getStream ('SELECT * FROM log', [])
+// const oStream = await db.getStream ([['log']]) // same
+const idStream = await db.getStream ('SELECT id FROM log', [], {rowMode: 'scalar'})
+// const idStream = await db.getStream ([['log'], {columns: ['dt']}], [], {rowMode: 'scalar'}) // same
+
 ```
 
 # Methods
