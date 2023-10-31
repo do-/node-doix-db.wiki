@@ -6,13 +6,17 @@ const {db} = this
 await db.call ('CREATE TEMP TABLE log (id INTEGER PRIMARY KEY, dt DATETIME, message VARCHAR (255))').exec ()
 await db.do ('INSERT INTO log (id, dt, message) VALUES (?, NOW (), ?)', [1, 'Test'])
 
-const r = await db.getObject ('SELECT * FROM log WHERE id = ?', [1]) // same
-// const r = await db.getObject ([['log', {filters: [['id', '=', 1]]}]]) // same
-// const r = await db.getObject ('log', [1])
+const object = await db.getObject ('SELECT * FROM log WHERE id = ?', [1]) // same
+// const object = await db.getObject ([['log', {filters: [['id', '=', 1]]}]]) // same
+// const object = await db.getObject ('log', [1])
 
 const dt = await db.getScalar ('SELECT dt FROM log WHERE id = ?', [1]) // same
 // const dt = await db.getScalar ([['log', {columns: ['dt'], filters: [['id', '=', 1]]}]])
 
+const objects = await db.getArray ('SELECT * FROM log', [])
+// const objects = await db.getArray ([['log']]) // same
+const ids = await db.getArray ('SELECT id FROM log', [], {rowMode: 'scalar'})
+// const ids = await db.getArray ([['log'], {columns: ['dt']}], [], {rowMode: 'scalar'}) // same
 ```
 
 # Methods
