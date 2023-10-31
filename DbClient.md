@@ -1,9 +1,5 @@
-`DbClient` is an abstract class implementing some methods common to all database clients.
+`DbClient` is an abstract class implementing some methods common to all database clients. Instances of its descendants are available in [Job](https://github.com/do-/node-doix/wiki/Job) context as resources. By convention, the basic `Job`'s `DbClient` should be visible as `this.db`.
 
-# Properties
-| Name | Type | Description
-| ------ | -- | -- | 
-| `count` | Number | The number of times `call` was invoked
 
 # Methods
 ## DB Interaction
@@ -77,3 +73,8 @@ This synchronous method creates a new [DbMigrationPlan](DbMigrationPlan) instanc
 ```js
 const plan = this.db.createMigrationPlan ()
 ```
+
+# Properties
+| Name | Type | Description
+| ------ | -- | -- | 
+| `count` | Number | The number of times `call` was invoked
