@@ -15,7 +15,6 @@ const dt = await db.getScalar ('SELECT dt FROM log WHERE id = ?', [1]) // same
 
 const slice = await db.getArray ([['log', {order: ['id'], limit: 10, offset: 0}]])
 const total = slice [Symbol.for ('count')]
-
 // const slice = await db.getArray ('SELECT * FROM log ORDER BY id LIMIT ? OFFSET ?', [10, 0])
 // const total = await db.getScalar ('SELECT COUNT(*) FROM log ORDER BY id', []) 
 
@@ -24,6 +23,7 @@ const ids = await db.getArray ('SELECT id FROM log', [], {rowMode: 'scalar'})
 
 const oStream = await db.getStream ('SELECT * FROM log', [])
 // const oStream = await db.getStream ([['log']]) // same
+
 const idStream = await db.getStream ('SELECT id FROM log', [], {rowMode: 'scalar'})
 // const idStream = await db.getStream ([['log'], {columns: ['dt']}], [], {rowMode: 'scalar'}) // same
 
