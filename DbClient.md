@@ -24,7 +24,25 @@ This asynchronous method executes `call (q, p, options)` and returns the `DbCall
 `options.maxRows` is forcibly set to `0` to communicate that no result data are expected.
 
 ### Data Fetching
-#### `getStream (q, p, options)`
+#### Single Values
+
+##### `getObject (q, p, options)`
+This asynchronous method executes `call (q, p, options)` and returns only the first record of the result set. 
+
+`options.minRows` and `options.maxRows` are forcibly set to `1`.
+
+For an empty result, `options.notFound` is returned if it was set explicitly. Otherwise, an Error is thrown.
+
+##### `getScalar (q, p, options)`
+This asynchronous method executes `call (q, p, options)` and returns only the first field of the first record of the result set. 
+
+`options.minRows` and `options.maxRows` are forcibly set to `1`, and `options.rowMode` to `'scalar'`.
+
+For an empty result, `options.notFound` is returned, `undefined` by default. Unlike `getObject`, `getScalar` never throw Errors when no data are found.
+
+#### Result Sets
+
+##### `getStream (q, p, options)`
 This asynchronous method executes `call (q, p, options)` and returns the corresponding result set a [Readable](https://nodejs.org/dist/latest/docs/api/stream.html#class-streamreadable) stream.
 
 `options.maxRows` is forcibly set to `Infinity` to communicate that the stream result is expected.
@@ -33,7 +51,7 @@ The stream returned is always in object mode, but the nature of objects depends 
 
 In the latter case, due to a node.js streams limitation, NULLs are represented by special `Symbol.for ('NULL')` values instead of plain `null`s.
 
-#### `getArray (q, p, options)`
+##### `getArray (q, p, options)`
 This asynchronous method executes `call (q, p, options)` and returns the corresponding result set an Array. 
 
 `options.maxRows` is guaranteed to be a finite positive number, `1000` unless provided.
@@ -41,20 +59,6 @@ This asynchronous method executes `call (q, p, options)` and returns the corresp
 By default, records are represented by name-value POJOs, but this may be changed to flat Arrays of field values (`rowMode: 'array'`) or arbitrary JS values representing the 1st column (`rowMode: 'scalar'`).
 
 If `q` is a [DbQuery](https://github.com/do-/node-doix-db/wiki/DbQuery) instance with `offset` option, an additional `SELECT COUNT...` query is executed and its result (the number of records without `LIMIT` clause).
-
-#### `getObject (q, p, options)`
-This asynchronous method executes `call (q, p, options)` and returns only the first record of the result set. 
-
-`options.minRows` and `options.maxRows` are forcibly set to `1`.
-
-For an empty result, `options.notFound` is returned if it was set explicitly. Otherwise, an Error is thrown.
-
-#### `getScalar (q, p, options)`
-This asynchronous method executes `call (q, p, options)` and returns only the first field of the first record of the result set. 
-
-`options.minRows` and `options.maxRows` are forcibly set to `1`, and `options.rowMode` to `'scalar'`.
-
-For an empty result, `options.notFound` is returned, `undefined` by default. Unlike `getObject`, `getScalar` never throw Errors when no data are found.
 
 # Result Sets Extra Properties
 | Name |Type| Description
