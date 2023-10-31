@@ -14,8 +14,10 @@ This synchronous method creates and returns a new [DbCall](https://github.com/do
 * or a [DbQuery](https://github.com/do-/node-doix-db/wiki/DbQuery) instance — in which case `p` is ignored.
 No actual request is sent to the database, the `DbCall` created is left to be manipulated.
 
-#### `do (sql, params, options)`
-This asynchronous method executes the `sql` satement with the `params` list and returns the corresponding [DbCall](https://github.com/do-/node-doix-db/wiki/DbCall) instance. This method invokes `call` with `maxRows` option forcibly set to `0` (to communicate that no result set is expected) and awaits for it to `exec ()`.
+#### `do (q, p, options)`
+This asynchronous method executes `call (q, p, options)` and returns the `DbCall` instance after its `.exec ()` is finished.
+
+`options.maxRows` is forcibly set to `0` to communicate that no result data are expected.
 
 ### Data Fetching
 #### `getStream (q, p, options)`
