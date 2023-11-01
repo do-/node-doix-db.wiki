@@ -3,8 +3,12 @@
 ```js
 const {db} = this
 
-await db.call ('CREATE TEMP TABLE log (id INTEGER PRIMARY KEY, dt DATETIME, message VARCHAR (255))').exec ()
-await db.do ('INSERT INTO log (id, dt, message) VALUES (?, NOW (), ?)', [1, 'Test']) // call + exec
+await db.call ('CREATE TEMP TABLE log (id INTEGER PRIMARY KEY, dt DATETIME DEFAULT NOW (), message VARCHAR (255))').exec ()
+await db.do ('INSERT INTO log (id, dt, message) VALUES (?, ?)', [1, 'Test']) // call + exec
+// await db.insert ('log', {id: 1, message: 'Test'} // same
+
+await db.do ('UPDATE log SET message = ? WHERE id = ?', ['The test', 1])
+// await db.update ('log', {id: 1, message: 'The test'} // same
 
 const object = await db.getObject ('SELECT * FROM log WHERE id = ?', [1]) // same
 // const object = await db.getObject ([['log', {filters: [['id', '=', 1]]}]]) // same
