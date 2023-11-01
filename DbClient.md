@@ -107,7 +107,7 @@ In this section, all methods have the following parameters:
 This is a superposition of [genInsertParamsSql](https://github.com/do-/node-doix-db/wiki/DbLang#geninsertparamssql) and `this.do (sql, params)`.
 
 ##### `update (tableName, record, options)`
-[genUpdateParamsSql](https://github.com/do-/node-doix-db/wiki/DbLang#genupdateparamssql)
+This is a superposition of [genUpdateParamsSql](https://github.com/do-/node-doix-db/wiki/DbLang#genupdateparamssql) and `this.do (sql, params)`.
 
 ## Other
 ### `createMigrationPlan ()`
