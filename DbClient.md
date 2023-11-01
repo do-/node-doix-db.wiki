@@ -104,10 +104,10 @@ In this section, all methods have the following parameters:
 | `options` | Object | Reserved for vendor dependent extras
 
 ##### `insert (tableName, record, options)`
-This asynchronous method...
+This is a superposition of [genInsertParamsSql](https://github.com/do-/node-doix-db/wiki/DbLang#geninsertparamssql) and `this.do (sql, params)`.
 
 ##### `update (tableName, record, options)`
-This asynchronous method...
+[genUpdateParamsSql](https://github.com/do-/node-doix-db/wiki/DbLang#genupdateparamssql)
 
 ## Other
 ### `createMigrationPlan ()`
