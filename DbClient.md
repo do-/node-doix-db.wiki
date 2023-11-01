@@ -31,7 +31,7 @@ const idStream = await db.getStream ('SELECT id FROM log', [], {rowMode: 'scalar
 
 # Methods
 ## DB Interaction
-In this section, all methods have the following parameters:
+In two first sections, all methods have the following parameters:
 | Name | Type | Description
 | ------ | -- | -- | 
 | `q` | String or [DbQuery](https://github.com/do-/node-doix-db/wiki/DbQuery) | The query to be executed
@@ -94,6 +94,20 @@ This asynchronous method executes `call (q, p, options)` and returns the corresp
 By default, records are represented by name-value POJOs, but this may be changed to flat Arrays of field values (`rowMode: 'array'`) or arbitrary JS values representing the 1st column (`rowMode: 'scalar'`).
 
 If `q` is a [DbQuery](https://github.com/do-/node-doix-db/wiki/DbQuery) instance with `offset` option, an additional `SELECT COUNT...` ([query.toCountingQuery](https://github.com/do-/node-doix-db/wiki/DbQuery#tocountingquery)) query is executed and its result is published as the `Symbol.for ('count')` property.
+
+### Data modification
+In this section, all methods have the following parameters:
+| Name | Type | Description
+| ------ | -- | -- | 
+| `tableName` | String | The name of a table
+| `record` | Object | A data record
+| `options` | Object | Reserved for vendor dependent extras
+
+##### `insert (tableName, record, options)`
+This asynchronous method...
+
+##### `update (tableName, record, options)`
+This asynchronous method...
 
 ## Other
 ### `createMigrationPlan ()`
