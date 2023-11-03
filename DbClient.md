@@ -113,6 +113,16 @@ This is a superposition of [genInsertParamsSql](https://github.com/do-/node-doix
 ##### `update (tableName, record, options)`
 This is a superposition of [genUpdateParamsSql](https://github.com/do-/node-doix-db/wiki/DbLang#genupdateparamssql) and `this.do (sql, params)`.
 
+The 1st argument is the name of a [DbRelation](https://github.com/do-/node-doix-db/wiki/DbRelation) (most probably [DbTable](https://github.com/do-/node-doix-db/wiki/DbTable)) in a [db.model](https://github.com/do-/node-doix-db/wiki/DbModel).
+
+The 2nd agrument is the data object (the record to be stored) that must contain:
+* all primary key (`pk`) components;
+* all properties with known new values.
+
+`undefined` and unknown properties are silently ignored.
+
+`null`s for non-`nullable` `columns` mean reset to `DEFAULT` values.
+
 ## Other
 ### `createMigrationPlan ()`
 This synchronous method creates a new [DbMigrationPlan](DbMigrationPlan) instance bound to this database connection.
