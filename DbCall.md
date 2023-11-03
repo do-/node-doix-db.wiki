@@ -93,6 +93,8 @@ This asynchronous method
     * returns `result`
       * checks for `minRows`, may throw an Error.
 
+Note that the `exec` actually emits the `start` event but takes care about `finish` only when `maxRows != 0` (via either `processArray` or `processStream`). With `maxRows == 0`, it'up to the caller to invoke `finish ()`, as it does [DbClient.do](https://github.com/do-/node-doix-db/wiki/DbClient#do-q-p-options)
+
 ## `finish`
 Emits `finish` and removes all listeners registered for that event. Thus, it's safe to call this method multiple times: handlers will be invoked only for the first one.
 
