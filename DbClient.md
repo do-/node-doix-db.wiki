@@ -47,7 +47,7 @@ In two first sections, all methods have the following parameters:
 This synchronous method creates and returns a new [DbCall](https://github.com/do-/node-doix-db/wiki/DbCall) instance. No actual request is sent to the database, the `DbCall` created is left as is for further manipulations. This is the base for all other DB interaction methods.
 
 #### `do (q, p, options)`
-This asynchronous method executes `call (q, p, options)` and returns the `DbCall` instance after its `.exec ()` is finished. It's designed mostly for DML, DDL statements like 'INSERT', 'CREATE TABLE' and so on.
+This asynchronous method executes `call (q, p, options)` and returns the `DbCall` instance after its `.exec ()` is complete and `'finish'` is emitted. It's designed mostly for DML, DDL statements like 'INSERT', 'CREATE TABLE' and so on.
 
 `options.maxRows` is forcibly set to `0` to communicate that no result data are expected.
 
