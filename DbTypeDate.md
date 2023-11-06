@@ -1,0 +1,1 @@
+`DbTypeDate` is a [DbTypeTemporal](DbTypeTemporal) descendant representing the ANSI SQL `DATE` type (so, date values without time parts, unlike in Oracle database).
