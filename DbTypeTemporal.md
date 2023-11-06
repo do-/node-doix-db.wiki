@@ -1,0 +1,1 @@
+`DbTypeTemporal` is a [DbType](DbType) descendant and ancestor to all types representing points in time, like `DATE` and `TIMESTAMP`.
