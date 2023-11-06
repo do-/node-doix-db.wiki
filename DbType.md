@@ -14,3 +14,6 @@ Instances of the base `DbType` class are presumed to represent special types not
   * [DbTypeArithmeticFloat](DbTypeArithmeticFloat)
   * [DbTypeArithmeticInt](DbTypeArithmeticInt)
 * [DbTypeCharacter](DbTypeCharacter)
+* [DbTypeTemporal](DbTypeTemporal)
+  * [DbTypeDate](DbTypeDate)
+  * [DbTypeTimestamp](DbTypeTimestamp)
