@@ -1,0 +1,1 @@
+`DbTypeTimestamp` is a [DbTypeTemporal](DbTypeTemporal) descendant representing the ANSI SQL `TIMESTAMP` type.
