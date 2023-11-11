@@ -15,3 +15,7 @@ const toCSV = new DbCsvPrinter ({
 
 myReadableObjectStream.pipe (toCSV).pipe (myWritableBinaryStream)
 ```
+# Options
+|Name|Type|Description
+|-|-|-|
+|table|[DbRelation](DbRelation)|THe dataset description. May be omitted
