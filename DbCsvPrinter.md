@@ -19,4 +19,4 @@ myReadableObjectStream.pipe (toCSV).pipe (myWritableBinaryStream)
 |Name|Type|Description
 |-|-|-|
 |table|[DbRelation](DbRelation)|The dataset description. May be omitted
-|columns|[String] or {String: String}|List of `table`'s column names or a name keyed object of [DbColumn](DbColumn) definitions
+|columns|[String] or {String: String} or {String: [DbColumn](DbColumn)}|List of `table`'s column names or a name keyed object of [DbColumn](DbColumn) definitions
