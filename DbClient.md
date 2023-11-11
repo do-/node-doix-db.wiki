@@ -129,11 +129,8 @@ This synchronous method creates a new [DbMigrationPlan](DbMigrationPlan) instanc
 ```js
 const plan = this.db.createMigrationPlan ()
 ```
-
-# Properties
-| Name | Type | Description
-| ------ | -- | -- | 
-| `count` | Number | The number of times `call` was invoked
+### `toCsv ()`
+This synchronous method creates a new [DbCsvPrinter](DbCsvPrinter) with the given set of options.
 
 ```js
 myReadableObjectStream.pipe (db.toCsv () ({
@@ -143,6 +140,7 @@ myReadableObjectStream.pipe (db.toCsv () ({
 // NULL: '\\N',
 })).pipe (myWritableBinaryStream)
 ```
-
-### `toCsv ()`
-This synchronous method creates a new [DbCsvPrinter](DbCsvPrinter) with the given set of options.
+# Properties
+| Name | Type | Description
+| ------ | -- | -- | 
+| `count` | Number | The number of times `call` was invoked
