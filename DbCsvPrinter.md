@@ -31,3 +31,7 @@ Fields are separated by `','`.
 `null` and `undefined` (including missing) values are printed as the copy of `NULL` option. By default, it's a zero length string.
 
 `false` and `true` are always printed as `0` and `1`, respectively.
+
+`Infinity` values are not supported.
+
+For [DbTypeCharacter](DbTypeCharacter) fields, the content is enclosed in double quotes (`"`), internal double quotes are doubled.
