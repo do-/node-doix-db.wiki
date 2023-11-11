@@ -36,4 +36,6 @@ Fields are separated by `','`.
 
 For [DbTypeCharacter](DbTypeCharacter) columns, the content is enclosed in double quotes (`"`), internal double quotes are doubled.
 
-For [DbTypeArithmeticFixed](DbTypeArithmeticFixed) columns, the values are formatted with [toFixed ()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toFixed)
+For [DbTypeArithmeticFixed](DbTypeArithmeticFixed) columns, the values are formatted with [toFixed ()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toFixed).
+
+For [DbTypeDate](DbTypeDate) columns, [Date](Date)s are formatted as `YYYY-MM-DD` (ISO), string values are truncated to 10 characters.
