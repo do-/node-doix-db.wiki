@@ -39,3 +39,5 @@ For [DbTypeCharacter](DbTypeCharacter) columns, the content is enclosed in doubl
 For [DbTypeArithmeticFixed](DbTypeArithmeticFixed) columns, the values are formatted with [toFixed ()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toFixed).
 
 For [DbTypeDate](DbTypeDate) columns, [Date](Date)s are formatted as `YYYY-MM-DD` (ISO), string values are truncated to 10 characters.
+
+For [DbTypeTimestamp](DbTypeTimestamp) columns, [Date](Date)s are formatted as `YYYY-MM-DD hh:mm:ss.iii` (ISO). Without the `scale` set for the column to a positive number, the value is truncated to 19 characters. With a positive `scale`, up do `1 + scale` more characters are printed (`.` + the fractional part).
