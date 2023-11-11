@@ -12,4 +12,6 @@ const toCSV = new DbCsvPrinter ({
 // lang: db.lang, // needed unless `table` is set
 // NULL: '\\N',
 })
+
+myReadableObjectStream.pipe (toCSV).pipe (myWritableBinaryStream)
 ```
