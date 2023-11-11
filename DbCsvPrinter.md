@@ -34,4 +34,6 @@ Fields are separated by `','`.
 
 `Infinity` values are not supported.
 
-For [DbTypeCharacter](DbTypeCharacter) fields, the content is enclosed in double quotes (`"`), internal double quotes are doubled.
+For [DbTypeCharacter](DbTypeCharacter) columns, the content is enclosed in double quotes (`"`), internal double quotes are doubled.
+
+For [DbTypeArithmeticFixed](DbTypeArithmeticFixed) columns, the values are formatted with [toFixed ()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toFixed)
