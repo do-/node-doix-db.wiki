@@ -1,0 +1,1 @@
+`DbCsvPrinter` is a [Transform stream](https://nodejs.org/dist/latest/docs/api/stream.html#class-streamtransform)
