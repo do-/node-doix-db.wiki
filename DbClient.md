@@ -134,3 +134,15 @@ const plan = this.db.createMigrationPlan ()
 | Name | Type | Description
 | ------ | -- | -- | 
 | `count` | Number | The number of times `call` was invoked
+
+### `toCsv ()`
+This synchronous method creates a new [DbCsvPrinter](DbCsvPrinter) with the given set of options.
+
+```js
+myReadableObjectStream.pipe (db.toCsv () ({
+   table: db.model.find ('users'),
+   columns: ['uuid', 'label'],
+// columns: {uuid: 'UUID!', label: 'VARCHAR (255)'}, // ad hoc definition
+// NULL: '\\N',
+})).pipe (myWritableBinaryStream)
+```
