@@ -24,5 +24,8 @@ myReadableObjectStream.pipe (toCSV).pipe (myWritableBinaryStream)
 |`NULL`|String|How to represent NULL values in CSV text. Zero length string by default, may be overridden with `'\\N'` and other special values.
 
 # Encoding rules
+Each record is printed as a text line terminated with '\n'.
+
+Fields are separated by ','.
 
 `null` and `undefined` (including missing) values are printed as the copy of `NULL` option (unquoted empty string by default).
