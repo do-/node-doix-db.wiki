@@ -133,6 +133,9 @@ For a given [DbColumn](DbColumn), returns the corresponding `DEFAULT ...` part o
 ## `genColumnDefinition`
 For a given [DbColumn](DbColumn), returns the corresponding [definition](https://github.com/ronsavage/SQL/blob/3cfa9bf8cf3ccd986eaf78bfa7e861ef36f88b95/sql-2016.ebnf#L5291).
 
+## `genCreateTempTable`
+For a given [DbTable](DbTable) and `options` object, returns the corresponding `CREATE TEMPORARY TABLE ...` statement. If `options.onlyIfMissing` is set, `IF NOT EXISTS` is added.
+
 ## `appendFilter`
 Given a given String `sql`, an Array of `params`, and a `{sql, params}` object called `filter`, this method pushes all `filter.params` into `params` and returns `sql + filter.sql`.
 
