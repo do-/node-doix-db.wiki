@@ -130,7 +130,7 @@ This synchronous method creates a new [DbMigrationPlan](DbMigrationPlan) instanc
 const plan = this.db.createMigrationPlan ()
 ```
 
-### `genCreateTempTable (tableOrName, options)`
+### `createTempTable (tableOrName, options)`
 This asynchronous method creates a [temporary table](https://github.com/do-/node-doix-db/wiki/DbLang#gencreatetemptable)
  by definition. `options.onlyIfMissing` triggers `IF NOT EXISTS` addition.
 
