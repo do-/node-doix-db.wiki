@@ -100,15 +100,23 @@ By default, records are represented by name-value POJOs, but this may be changed
 If `q` is a [DbQuery](https://github.com/do-/node-doix-db/wiki/DbQuery) instance with `offset` option, an additional `SELECT COUNT...` ([query.toCountingQuery](https://github.com/do-/node-doix-db/wiki/DbQuery#tocountingquery)) query is executed and its result is published as the `Symbol.for ('count')` property.
 
 ### Data modification
-In this section, all methods have the following parameters:
+In this section, the following parameter names are in use:
 | Name | Type | Description
 | ------ | -- | -- | 
 | `tableName` | String | The name of a table
 | `record` | Object | A data record
-| `options` | Object | Reserved for vendor dependent extras
+| `records` | [Object] | An array of data records
+| `recordStream` | Readable | An object mode readable of data records
+| `options` | Object | Extra parameters, mostly vendor dependent
 
-##### `insert (tableName, record, options)`
-This is a superposition of [genInsertParamsSql](https://github.com/do-/node-doix-db/wiki/DbLang#geninsertparamssql) and `this.do (sql, params)`.
+##### `insertObject (tableName, record, options)`
+This is a superposition of [genInsertParamsSql](https://github.com/do-/node-doix-db/wiki/DbLang#geninsertparamssql) and `this.do (sql, params)`. Insert a single record in the specified table.
+
+##### `insertArray (tableName, records, options)`
+Insert an array of records in the specified table. In the base implementation, uses `insertStream`.
+
+##### `insertStream (tableName, recordStream, {columns,...})`
+Pipes a readable object stream into the specified table. Based on the `putObjectStream (tableName, columns, options)` method absent from the base implementation. For each backend, those methods return writable object streams emitting a non standard `complete` event upon each successful operation. The `column` option, if provided, must contain the array of column names to be written. If absent, this list is calculated from the first record read: in this case it must contain all necessary fields, or a data loss is possible.
 
 ##### `update (tableName, record, options)`
 This is a superposition of [genUpdateParamsSql](https://github.com/do-/node-doix-db/wiki/DbLang#genupdateparamssql) and `this.do (sql, params)`.
