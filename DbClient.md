@@ -109,6 +109,9 @@ In this section, the following parameter names are in use:
 | `recordStream` | Readable | An object mode readable of data records
 | `options` | Object | Extra parameters, mostly vendor dependent
 
+##### `insert (tableName, record[s], options)`
+The convenience method invoking `insertObject`, `insertArray` or `insertStream` based on the type of the 2nd argument.
+
 ##### `insertObject (tableName, record, options)`
 This is a superposition of [genInsertParamsSql](https://github.com/do-/node-doix-db/wiki/DbLang#geninsertparamssql) and `this.do (sql, params)`. Insert a single record in the specified table.
 
