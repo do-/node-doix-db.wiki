@@ -57,6 +57,13 @@ This asynchronous method executes `call (sql, p, options)` and returns the `DbCa
 #### `doAll (statements, streamOptions)`
 This asynchronous method takes an [Iterable](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols) (e. g. an array) or a [readable stream](https://nodejs.org/docs/latest/api/stream.html#readable-streams) of `{sql, params}` objects and executes each `sql` with the corresonding `params`.
 
+The `streamOptions` are passed to `batch` (see below)
+
+#### `batch (streamOptions)`
+This synchronous method returns a [writable stream](https://nodejs.org/docs/latest/api/stream.html#writable-streams) ready to accept `{sql, params}` objects and execute each `sql` with the corresonding `params`.
+
+The `streamOptions` are passed to the Writable constructor: `highWaterMark` etc.
+
 ### Data Fetching
 #### Single Values
 
