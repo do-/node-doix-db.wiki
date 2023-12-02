@@ -7,7 +7,10 @@ await db.call ('CREATE TEMP TABLE log (id INTEGER PRIMARY KEY, dt DATETIME DEFAU
 await db.do ('INSERT INTO log (id, dt, message) VALUES (?, ?)', [1, 'Test']) // call + exec
 // await db.insert ('log', {id: 1, message: 'Test'}) // same
 
-await db.do ('UPDATE log SET message = ? WHERE id = ?', ['The test', 1])
+await db.doAll ([
+  {sql: 'UPDATE log SET message = ? WHERE id = ?', params: ['The test', 1]}
+])
+// await db.do ('UPDATE log SET message = ? WHERE id = ?', ['The test', 1])
 // await db.update ('log', {id: 1, message: 'The test'}) // same
 
 const object = await db.getObject ('SELECT * FROM log WHERE id = ?', [1]) // same
@@ -46,10 +49,13 @@ In two first sections, all methods have the following parameters:
 #### `call (q, p, options)`
 This synchronous method creates and returns a new [DbCall](https://github.com/do-/node-doix-db/wiki/DbCall) instance. No actual request is sent to the database, the `DbCall` created is left as is for further manipulations. This is the base for all other DB interaction methods.
 
-#### `do (q, p, options)`
-This asynchronous method executes `call (q, p, options)` and returns the `DbCall` instance after its `.exec ()` is complete and `'finish'` is emitted. It's designed mostly for DML, DDL statements like 'INSERT', 'CREATE TABLE' and so on.
+#### `do (sql, p, options)`
+This asynchronous method executes `call (sql, p, options)` and returns the `DbCall` instance after its `.exec ()` is complete and `'finish'` is emitted. It's designed mostly for DML, DDL statements like 'INSERT', 'CREATE TABLE' and so on.
 
 `options.maxRows` is forcibly set to `0` to communicate that no result data are expected.
+
+#### `doAll (statements, streamOptions)`
+This asynchronous method takes an [Iterable](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols) (e. g. an array) or a [readable stream](https://nodejs.org/docs/latest/api/stream.html#readable-streams) of `{sql, params}` objects and executes each `sql` with the corresonding `params`.
 
 ### Data Fetching
 #### Single Values
