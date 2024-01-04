@@ -175,3 +175,4 @@ myReadableObjectStream.pipe (db.toCsv () ({
 | Name | Type | Description
 | ------ | -- | -- | 
 | `count` | Number | The number of times `call` was invoked
+| `txn` | Object | Vendor dependent info about the transaction in progress: null by default and after successful COMMIT/ROLLBACK, it maybe just {} after BEGIN or may contain some information about isolation level, savepoints etc.
