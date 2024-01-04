@@ -1,4 +1,8 @@
-is a [`doix` ResourcePool](https://github.com/do-/node-doix/wiki/ResourcePool) of connections to a database, an ancestor for database driver wrappers.
+`DbPool` is a [`doix` ResourcePool](https://github.com/do-/node-doix/wiki/ResourcePool) of connections to a database, an ancestor for database driver wrappers.
+
+All derived pools are presumed to be transaction safe, so:
+* every connection just came from a pool is in auto commit mode (`db.txn === null`);
+* prior to releasing, any unfinished transactions are rolled back automatically.
 
 # Constructor
 This is an abstract class, so the constructor must be invoked only in descendants, as `super ()`.
