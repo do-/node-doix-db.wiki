@@ -24,6 +24,7 @@ So, this class represent all components mentioned above, where all `options` are
 | `qName` | `String` | Quoted name of this index, good for SQL (DDL etc.)
 | `parts` | [`String`] | The list of expressions for the `ON` clause | mandatory; interpolated as is; typically, just column names
 | `options` | [`String`] | The list of global options for this index | `[]` by default
+| `message` | `Error` => `String` | Custom error message generator | For unique indexes
 
 # Sample fragment of a [DbTable](DbTable) description file
 ```js
@@ -39,6 +40,7 @@ So, this class represent all components mentioned above, where all `options` are
             'USING BTREE',
             'WHERE priority = 10',
           ],
+//        message : err => `You're so wrong: ${err.details}`,
         },
     },
 ```
