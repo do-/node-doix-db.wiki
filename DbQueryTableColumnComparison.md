@@ -4,7 +4,9 @@
 <table name>.<column name> <comp op> <value>
 ```
 
-For `IN` and `NOT IN` operators, when an empty array is passed as `value`, table and column names are ignored and the whole expression is replaced by `0=1` for `IN` (in empty set == false) and `0=0` for `NOT IN`.
+For `IN` and `NOT IN` operators:
+* when an empty array is passed as `value`, table and column names are ignored and the whole expression is replaced by `0=1` for `IN` (in empty set == false) and `0=0` for `NOT IN`
+* a `{sql, params}` object can be used as `value`: in this case, the `...IN (${sql})` fragment is generated and `params` are bound appropriately.
 
 # Properties
 | Name | Type | Description
