@@ -9,7 +9,7 @@ For `IN` and `NOT IN` operators, when an empty array is passed as `value`, table
 # Properties
 | Name | Type | Description
 | ------ | -- | -- |
-| `table` | [DbTable](DbTable) | The table this predicate is associated to
+| `table` | [DbQueryTable](DbQueryTable) | The table this predicate is associated to
 | `column` | [DbColumn](DbColumn) | The column which value is compared (left side)
 | `op` | String | Comparison operator name, uppercase
 | `sql` | String | The SQL fragment to be interpolated in the query
@@ -24,7 +24,7 @@ When created, the new instance adds itself to the `table.filters` list.
 ## Parameters
 | Name | Type | Description
 | ------ | -- | -- |
-| `table` | [DbTable](DbTable) | The table this predicate is associated to
+| `table` | [DbQueryTable](DbQueryTable) | The table this predicate is associated to
 | `name` | String | `column`'s name.
 | `op` | String | Comparison operator name, any case
 | `value` | any | The value(s) the `column` is compared to. Missing for [unary](DbLang#isunaryoperator) operators.
