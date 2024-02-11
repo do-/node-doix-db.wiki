@@ -16,6 +16,7 @@ Although it's called _"...Table"_, as in SQL-92 [_"table reference"_](https://gi
 | `join` | String | undefined when `isFirst`, otherwise one of 'LEFT', 'INNER' or 'CROSS'
 | `on` | String | logical expression to put after `ON`, verbatim
 | `filters` | Array | list of `{sql, params}` objects, such as [DbQueryTableColumnComparison](DbQueryTableColumnComparison) or [DbQueryOr](DbQueryOr) instances 
+| `unknownColumnComparisons` | Array | list of `[name, op, value]` arrays, part of `filters` option with `name` not in `relation.columns` (if defined)
 
 # Constructor
 ## Parameters
