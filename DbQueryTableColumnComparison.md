@@ -21,7 +21,6 @@ For `IN` and `NOT IN` operators:
 ```js
 const myComp = new DbQueryTableColumnComparison (myQueryTable, 'id', 'IN', [1, 2])
 ```
-When created, the new instance adds itself to the `table.filters` list.
 
 ## Parameters
 | Name | Type | Description
