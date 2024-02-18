@@ -48,6 +48,6 @@ Calls `createColumnComparison` with same parameters and pushes its result, unles
 ## createColumnComparison 
 Given `name`, `op` and `value`, this method returns a new instance of [DbQueryTableColumnComparison](DbQueryTableColumnComparison) bound to `this` table and carrying incoming parameters.
 
-If `value` is `null` or `undefined` and [`isUnaryOperator (op)`](https://github.com/do-/node-doix-db/wiki/DbLang#isunaryoperator) is `false`, returns `null` (that is, binary comparisons with null values are ignored, which is standard practice for web search forms).
+If the `value` is `null` or `undefined` and [`isUnaryOperator (op)`](https://github.com/do-/node-doix-db/wiki/DbLang#isunaryoperator) is `false`, returns `null` (that is, fields left empty are ignored, which is a standard practice for search forms).
 
-If `relation` is defined, but `name` correspond to none of its `columns`, the return value, too, is `null`, but in this case `[name, op, value]` is pushed into `unknownColumnComparisons` as a side effect.
+If the `relation` is defined, but `name` correspond to none of its `columns`, the return value, too, is `null`, but in this case `[name, op, value]` is pushed into `unknownColumnComparisons` as a side effect (to implement additional search parameters that cannot be directly bound to individual columns).
