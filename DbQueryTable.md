@@ -50,4 +50,4 @@ Given `name`, `op` and `value`, this method returns a new instance of [DbQueryTa
 
 If the `value` is `null` or `undefined` and [`isUnaryOperator (op)`](https://github.com/do-/node-doix-db/wiki/DbLang#isunaryoperator) is `false`, returns `null` (that is, fields left empty are ignored, which is a standard practice for search forms).
 
-If the `relation` is defined, but `name` correspond to none of its `columns`, the return value, too, is `null`, but in this case `[name, op, value]` is pushed into `unknownColumnComparisons` as a side effect (to implement additional search parameters that cannot be directly bound to individual columns).
+For a non-empty `value`, if the `relation` is defined, but the `name` corresponds to none of its `columns`, the return value, too, is `null`, but in this case `[name, op, value]` is pushed into `unknownColumnComparisons` as a side effect (to implement additional search parameters that cannot be directly bound to individual columns).
