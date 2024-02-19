@@ -10,3 +10,7 @@ NOT <boolean test>
 | `filter` | `{sql, params}` | an object, such as a [DbQueryTableColumnComparison](DbQueryTableColumnComparison) instance
 | `sql` | String | The SQL fragment to be interpolated in the query: `NOT (${filter.sql})`
 | `params` | Array | copy of `filter.params`
+
+# Static methods
+## `from`
+`from (null)` returns `null`, `from (filter)` for any non-null `filter` — a new instance `DbQueryNot` instance built around the `filter`.
