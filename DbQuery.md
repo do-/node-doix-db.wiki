@@ -13,6 +13,7 @@ The purpose of `DbQuery` objects is to facilitate the SQL generation in simple c
 | `tables` | [[DbQueryTable](DbQueryTable)] | the sequence of tables or similar objects for the FROM clause
 | `order` | [[DbQueryColumn](DbQueryColumn)] | the sequence of columns constituting the ORDER BY clause
 | `options` | Object | copy of the `options` argument to constructor
+| `root` | [DbQueryTable](DbQueryTable) | `tables[0]` (computed property)
 
 # Constructor
 Not to be invoked directly. Call [DbModel#createQuery](DbModel#createquery) instead:
