@@ -43,7 +43,10 @@ If `this.on` is a string `${referringTableAlias}.${referringColumnName}`, it is 
 If `this.on` is undefined, there must be exactly one [DbReference](DbReference) to the underlying `relation` among preceding `query.tables`, and it will be used to derive the real `joinCondition`.
 
 ## addColumnComparison 
-Calls `createColumnComparison` with same parameters and pushes its result, unless `null`, into `filters`.
+Calls `createColumnComparison` with same parameters and then `addFilter` with its result.
+
+## addFilter 
+For a `null` or `undefined` argument, does nothing. Otherwise, pushes the argument into `filters`.
 
 ## createColumnComparison 
 Given `name`, `op` and `value`, this method returns a new instance of [DbQueryTableColumnComparison](DbQueryTableColumnComparison) bound to `this` table and carrying incoming parameters.
