@@ -14,6 +14,6 @@
 # Static methods
 ## `from`
 For a given `filters` list, removes all `null` entries from it and then:
-* if no one left, returns `null`;
-* if a single entry is left, returns it;
+* if not one entry is left, returns `null`;
+* if a single filter is left, returns it;
 * otherwise, constructs and returns the corresponding `DbQueryAnd` instance.
