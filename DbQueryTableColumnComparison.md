@@ -23,6 +23,12 @@ For `IN` and `NOT IN` operators:
 const myComp = new DbQueryTableColumnComparison (myQueryTable, 'id', 'IN', [1, 2])
 ```
 
+Using [DbQueryTable's createColumnComparison](https://github.com/do-/node-doix-db/wiki/DbQueryTable#createcolumncomparison) method is encouraged.
+
+```js
+const myComp = myQueryTable.createColumnComparison ('id', 'IN', [1, 2])
+```
+
 ## Parameters
 | Name | Type | Description
 | ------ | -- | -- |
