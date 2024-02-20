@@ -29,7 +29,7 @@ const myComp = new DbQueryTableColumnComparison (myQueryTable, 'id', 'IN', [1, 2
 | `table` | [DbQueryTable](DbQueryTable) | The table this predicate is associated to
 | `name` | String | `column`'s name.
 | `op` | String | Comparison operator name, any case
-| `value` | any | The value(s) the `column` is compared to. Missing for [unary](DbLang#isunaryoperator) operators.
+| `value` | any | The value(s) the `column` is compared to. Ignored for [unary](DbLang#isunaryoperator) operators.
 
 # Methods
 ## setParams
