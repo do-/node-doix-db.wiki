@@ -22,6 +22,8 @@ const myQuery = myModel.createQuery (
   [
     ['users', {
       filters: [
+        ['login', '=', login],
+        ['hash',  'IN', {sql: 'SELECT compute_hash (?)', params: [password]}],
         ['id_role', 'IN', 
           myModel.createQuery ([
             ['roles', {
@@ -30,8 +32,6 @@ const myQuery = myModel.createQuery (
             }]
           ])
         ],
-        ['login', '=', login],
-        ['hash',  'IN', {sql: 'SELECT compute_hash (?)', params: [password]}],
       ],
     }], 
     ['roles', {columns: ['label']}]
