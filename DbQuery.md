@@ -30,7 +30,8 @@ const myQuery = myModel.createQuery (
             }]
           ])
         ],
-        ['label', 'LIKE', '%'],
+        ['login', '=', login],
+        ['hash',  'IN', {sql: 'SELECT compute_hash (?)', params: [password]}],
       ],
     }], 
     ['roles', {columns: ['label']}]
