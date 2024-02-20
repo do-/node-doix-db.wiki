@@ -20,7 +20,19 @@ Not to be invoked directly. Call [DbModel#createQuery](DbModel#createquery) inst
 ```js
 const myQuery = myModel.createQuery (
   [
-    ['users'], 
+    ['users', {
+      filters: [
+        ['id_role', 'IN', 
+          myModel.createQuery ([
+            ['roles', {
+              columns: ['id'], 
+              filters: [['label', '=', 'admin']]
+            }]
+          ])
+        ],
+        ['label', 'LIKE', '%'],
+      ],
+    }], 
     ['roles', {columns: ['label']}]
   ], 
   {
