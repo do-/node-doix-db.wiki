@@ -65,7 +65,7 @@ Any model contains the default schema which `name` is `null`. The completely mis
 For a given `src` element (see above), creates a new [DbSchema](DbSchema) and stores it into `this.schemata`.
 
 ## assignData
-For a given `record` Object and an Array of [DbTable](DbTable) names, copies the `.data` property from each of them to `record` under the corresponding name.
+For a given `record` Object and an Array of [DbTable](DbTable) names, copies the `.data` property from each of them to `record` under the corresponding name. Returns the modified `record`.
 
 ## createQuery
 This synchronous method takes no parameters and returns a new instance of [DbQuery](DbQuery) for the underlying database.
