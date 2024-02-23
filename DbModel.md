@@ -64,6 +64,12 @@ Any model contains the default schema which `name` is `null`. The completely mis
 ## addSchema
 For a given `src` element (see above), creates a new [DbSchema](DbSchema) and stores it into `this.schemata`.
 
+## assignData
+For a given `record` Object and an Array of [DbTable](DbTable) names, copies the `.data` property from each of them to `record` under the corresponding name.
+
+## createQuery
+This synchronous method takes no parameters and returns a new instance of [DbQuery](DbQuery) for the underlying database.
+
 ## getSchema
 For a given `name`, returns the corresponding [DbSchema](DbSchema).
 
@@ -75,6 +81,3 @@ This synchronous method scans `schemata` and calls `schema.src.load ()` wherever
 
 ## resolveReferences
 This synchronous method scans `this.map` for [DbRelation](DbRelation) instances and completes initialization of [DbReference](DbReference)s of their `columns` by setting `targetRelation` / `targetColumnName` / `targetColumn` and copying `targetColumn.type` to the cost column type.
-
-## createQuery
-This synchronous method takes no parameters and returns a new instance of [DbQuery](DbQuery) for the underlying database.
