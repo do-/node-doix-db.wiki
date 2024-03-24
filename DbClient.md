@@ -128,13 +128,13 @@ In this section, the following parameter names are in use:
 The convenience method invoking `insertRecord`, `insertArray` or `insertStream` based on the type of the 2nd argument.
 
 ##### `insertRecord (tableName, record, options)`
-This is a superposition of [genInsertParamsSql](https://github.com/do-/node-doix-db/wiki/DbLang#geninsertparamssql) and `this.do (sql, params)`. Insert a single record in the specified table.
+This is a superposition of [genInsertParamsSql](https://github.com/do-/node-doix-db/wiki/DbLang#geninsertparamssql) and `this.do (sql, params)`. Inserts a single record in the specified table. In the base implementation, returns the corresponding [DbCall](DbCall) instance.
 
 ##### `insertArray (tableName, records, options)`
 Insert an array of records in the specified table. In the base implementation, uses `insertStream`.
 
 ##### `insertStream (tableName, recordStream, {columns,...})`
-Pipes a readable object stream into the specified table. Based on the `putObjectStream (tableName, columns, options)` method absent from the base implementation. For each backend, those methods return writable object streams emitting a non standard `complete` event upon each successful operation. The `column` option, if provided, must contain the array of column names to be written. If absent, this list is calculated from the first record read: in this case it must contain all necessary fields, or a data loss is possible.
+Pipes a readable object stream into the specified table. Based on the `putObjectStream (tableName, columns, options)` method absent from the base implementation. For each backend, those methods return writable object streams emitting a non standard `complete` event upon each successful operation. The `column` option, if provided, must contain the array of column names to be written. If absent, this list is calculated from the first record read: in this case it must contain all necessary fields, or a data loss is possible. In the base implementation the return value is `undefined`.
 
 ##### `update (tableName, record, options)`
 This is a superposition of [genUpdateParamsSql](https://github.com/do-/node-doix-db/wiki/DbLang#genupdateparamssql) and `this.do (sql, params)`.
