@@ -9,6 +9,7 @@ See [DbRelation's Properties](DbRelation#Properties)
 | Name | Type | Description | Notes
 | ------| -- |-- |- |
 | `sql` | `String` | The SQL query source | Part of `CREATE VIEW` after `AS`. May end with `WITH CHECK OPTION` etc.
+| `wrap` | `Boolean` | If `true`, the raw `sql` is replaced with `SELECT ${columns} FROM (${sql})` | Ensures the column list consistency when `SELECT *` is in use, but may impact performance, so `false` by default
 | `specification` | `String` | Part of `CREATE VIEW` between the view name and `AS` | May contain a custom column list (unrelated to `columns`) and some vendor specific options
 | `options` | `String` |  SQL code to place between `CREATE` and `VIEW` | `RECURSIVE` and so on.
 
