@@ -8,8 +8,9 @@ See [DbRelation's Properties](DbRelation#Properties)
 
 | Name | Type | Description | Notes
 | ------| -- |-- |- |
-| `sql` | `String` | The SQL query source | Part of `CREATE VIEW` after `AS`
-| `wrap` | `Boolean` | If `true`, the raw `sql` is replaced with `SELECT ${columns} FROM (${sql})` | Ensures the column list consistency when `SELECT *` is in use, but may impact performance, so `false` by default
+| `sql` | `String` | The effective SQL query source | Part of `CREATE VIEW` after `AS`
+| `rawSql` | `String` | The original SQL query source | Normally, equals `sql`, but the latter may be adjusted (see `wrap`)
+| `wrap` | `Boolean` | If `true`, `rawSql` is replaced with `SELECT ${columns} FROM (${rawSql})` | Ensures the column list consistency when `SELECT *` is in use, but may impact performance, so `false` by default
 | `specification` | `String` | Part of `CREATE VIEW` between the view name and `AS` | May contain a custom column list (unrelated to `columns`) and some vendor specific options
 | `options` | `String` |  SQL code to place between `CREATE` and `VIEW` | `RECURSIVE` and so on.
 
