@@ -142,5 +142,8 @@ Given a given String `sql`, an Array of `params`, and a `{sql, params}` object c
 ## `toParamsSql`
 For a given [DbQuery](DbQuery), returns an Array of parameters with the SQL text appended to the end of it. Does the `DbQuery.toParamsSql`'s job. Not to be invoked directly.
 
+## `wrapViewSql`
+For a given [DbView](DbView), replaces its `sql` property value with `SELECT ${columns} FROM (${sql}) t`. Called by the constructor when `wrap` option is set.
+
 ## `normalizeSQL`
 For a given [DbCall](DbCall), normalizes its `sql` property. In the base implementation, only normalizes the whitespace for logging purposes. Depending on the DB product, may also interpolate `params` (if the driver doesn't support proper binding), strip comments etc.
