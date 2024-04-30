@@ -28,3 +28,7 @@ super ({
 | `model` | a [DbModel](DbModel) representing the database structure
 | `lang` | a [DbLang](DbLang) representing the database language dialect
 | `shared` | A [Set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set) of property names to inject into each resource created. By default, contains `'model'` and `'lang'`.
+
+# Methods
+## `onAcquire (db)`
+This asynchronous method is registered with the `acquire` event and thus is executed before any asynchronous requests to the connection freshly acquired in the context of a [Job](https://github.com/do-/node-doix/wiki/Job). Does nothing in the base implementation. Reserved for transaction auto start, setting variables etc.
