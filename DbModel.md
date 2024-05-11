@@ -79,5 +79,8 @@ For a given `name` in the `defaultSchema` or `${schemaName}.${objectName}`, retu
 ## loadModules
 This synchronous method scans `schemata` and calls `schema.src.load ()` wherever available (thus, loading schema content from module files). At the end, the `'objects-created'` event is emitted.
 
+## objects
+This synchronous generator provides the sequence conaining all [DbObject](DbObject)s in all schemas of the model.
+
 ## resolveReferences
 This synchronous method scans `this.map` for [DbRelation](DbRelation) instances and completes initialization of [DbReference](DbReference)s of their `columns` by setting `targetRelation` / `targetColumnName` / `targetColumn` and copying `targetColumn.type` to the cost column type.
