@@ -6,7 +6,7 @@ This is the way to consider a [SQL view](https://en.wikipedia.org/wiki/View_(SQL
 
 For most `DbQueue`s, [.check ()](https://github.com/do-/node-doix/wiki/Queue#check-) should be called upon each INSERT into the underlying table. Some DBMS provide special ways to automate this task, but in general, it's up to the application to invoke the process having the incoming data provided.
 
-On the other hand, in some cases, [.check ()](https://github.com/do-/node-doix/wiki/Queue#check-)ing a `DbQueue` must be only by schedule.
+On the other hand, in some cases, [.check ()](https://github.com/do-/node-doix/wiki/Queue#check-)ing a `DbQueue` should be only by schedule. This is typical for processing expired data, when the SQL VIEW relies on the current timestamp.
 
 # Constructor
 Never to be called directly. Instances of this class are inner to [DbView](https://github.com/do-/node-doix-db/wiki/DbView) ones.
