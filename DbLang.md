@@ -136,6 +136,9 @@ For a given [DbColumn](DbColumn), returns the corresponding [definition](https:/
 ## `genCreateTempTable`
 For a given [DbTable](DbTable) and `options` object, returns the corresponding `CREATE TEMPORARY TABLE ...` statement. If `options.onlyIfMissing` is set, `IF NOT EXISTS` is added.
 
+## `genPeekSql ()`
+For a given [DbView](https://github.com/do-/node-doix-db/wiki/DbView) hosting a [DbQueue](https://github.com/do-/node-doix-db/wiki/DbQueue), returns the SQL fetching complete records in `queue.order`.
+
 ## `appendFilter`
 Given a given String `sql`, an Array of `params`, and a `{sql, params}` object called `filter`, this method pushes all `filter.params` into `params` and returns `sql + filter.sql`.
 
