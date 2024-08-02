@@ -1,6 +1,6 @@
 `DbQueue` is a [Queue](https://github.com/do-/node-doix/wiki/Queue) descendant bound to [DbView](https://github.com/do-/node-doix-db/wiki/DbView).
 
-Instances of this class produce [Job](https://github.com/do-/node-doix/wiki/Job)s using records from the underlying SQL view as request parameters.
+This is the way to consider a SQL VIEW with the addition of the `ORDER BY` clause as a sequence of objects similar to, say, parsed incoming HTTP requests and so, the data source for a sequence of [Job](https://github.com/do-/node-doix/wiki/Job)s.
 
 # Constructor
 Never to be called directly. Instances of this class are inner to [DbView](https://github.com/do-/node-doix-db/wiki/DbView) ones.
