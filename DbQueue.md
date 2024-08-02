@@ -4,6 +4,10 @@ This is the way to consider a [SQL view](https://en.wikipedia.org/wiki/View_(SQL
 
 `DbQueue`'s [.peek ()](https://github.com/do-/node-doix/wiki/Queue#peek-job) implementation fetches the first record from the related `.view` respecting the `.order`. To prevent infinite looping, each [Job](https://github.com/do-/node-doix/wiki/Job) created must modify its source database record to exclude it from the VIEW (e. g. UPDATE some status field or just DELETE completely), so calling [.check ()](https://github.com/do-/node-doix/wiki/Queue#check-) once will lead to executing a sequence of `Jobs` until the view gets empty or a fatal error occurs.
 
+For most `DbQueue`s, [.check ()](https://github.com/do-/node-doix/wiki/Queue#check-) should be called upon each INSERT into the underlying table. Some DBMS provide special ways to automate this task, but in general, it's up to the application to invoke the process having the incoming data provided.
+
+On the other hand, in some cases, [.check ()](https://github.com/do-/node-doix/wiki/Queue#check-)ing a `DbQueue` must be only by schedule.
+
 # Constructor
 Never to be called directly. Instances of this class are inner to [DbView](https://github.com/do-/node-doix-db/wiki/DbView) ones.
 
