@@ -85,6 +85,12 @@ This asynchronous method executes `call (q, p, options)` and returns only the fi
 
 For an empty result, `options.notFound` is returned, `undefined` by default. Unlike `getObject`, `getScalar` never throw Errors when no data are found.
 
+
+
+##### `peek (queue)`
+For a given [DbView](https://github.com/do-/node-doix-db/wiki/DbView), this asynchronous method returns the first record in `queue.order`, or `null` if the underlying SQL view is empty. This is a superposition of `getObject` and `genPeekSql`.
+
+
 #### Result Sets
 Objects returned by methods described in this section have the following non-enumerable properties (if applicable):
 | Name |Type| Description
