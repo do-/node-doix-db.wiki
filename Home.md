@@ -18,7 +18,7 @@ For each individual DBMS product, it requires a specific library, such as:
 * [DbModel](DbModel)
   * [DbSchema](DbSchema)
     * [DbObject](DbObject)
-      * [DbRelation](DbRelation): [DbTable](DbTable), [DbView](DbView)
+      * [DbRelation](DbRelation): [DbTable](DbTable), [DbView](DbView) (+[DbQueue](DbQueue))
         * [DbColumn](DbColumn)
           * [DbReference](DbReference)
           * [DbType](DbType)
