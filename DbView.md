@@ -42,7 +42,7 @@ See [DbRelation's Properties](DbRelation#Properties)
     queue: {
         order:      'ts DESC',
         rq:         {type: 'some_notifications', action: 'process'},
-//      maxPending: 1,                      // default: order guaranteed
+//      maxPending: 1,                      // default: no concurrency
 //      lag:        [0, 10, 1000, Infinity] // example: slow down on errors, stop on 3rd in a row
 //      maxLatency: 10000,                  // execution time limit
 //      on:         {start: function () {...this...}, ...}, 
