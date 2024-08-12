@@ -164,7 +164,21 @@ This asynchronous method creates a [temporary table](https://github.com/do-/node
  by definition. `options.onlyIfMissing` triggers `IF NOT EXISTS` addition.
 
 ### `getCallLoggingEvents ()`
-Returns the [logged events configuration](https://github.com/do-/node-events-to-winston/wiki#info-objects-properties-tracker-settings) for `DbCall` instances.
+Returns the [logged events configuration](https://github.com/do-/node-events-to-winston/wiki#info-objects-properties-tracker-settings) for `DbCall` instances:
+
+```js
+{
+  start: {
+    level: 'info',
+    message: function () {return this.sql},
+    details: {},
+  },
+  finish: {
+    level: 'info',
+    elapsed: true,
+  }
+}
+```
 
 ### `toCsv ()`
 This synchronous method creates a new [DbCsvPrinter](DbCsvPrinter) with the given set of options.
