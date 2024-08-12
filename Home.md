@@ -14,7 +14,6 @@ For each individual DBMS product, it requires a specific library, such as:
 * [DbPool](DbPool)
   * [DbClient](DbClient)
     * [DbCall](DbCall)
-      * [DbCallTracker](DbCallTracker)
 * [DbModel](DbModel)
   * [DbSchema](DbSchema)
     * [DbObject](DbObject)
