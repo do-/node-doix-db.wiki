@@ -163,6 +163,9 @@ const plan = this.db.createMigrationPlan ()
 This asynchronous method creates a [temporary table](https://github.com/do-/node-doix-db/wiki/DbLang#gencreatetemptable)
  by definition. `options.onlyIfMissing` triggers `IF NOT EXISTS` addition.
 
+### `getCallLoggingEvents ()`
+Returns the [logged events configuration](https://github.com/do-/node-events-to-winston/wiki#info-objects-properties-tracker-settings) for `DbCall` instances.
+
 ### `toCsv ()`
 This synchronous method creates a new [DbCsvPrinter](DbCsvPrinter) with the given set of options.
 
