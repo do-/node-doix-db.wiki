@@ -17,7 +17,7 @@ super ({
 ## Options
 | Name | Description
 | ------------- | ------------- |
-| `logger` | A [winston](https://github.com/winstonjs/winston) Logger. Unless mentioned, all output goes to containing [Job](https://github.com/do-/node-doix/wiki/Job)'s loggers.
+| `logger` | A [winston](https://github.com/winstonjs/winston) Logger.
 
 # Properties
 | Name | Description
