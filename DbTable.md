@@ -9,7 +9,7 @@ See [DbRelation's Properties](DbRelation#Properties)
 
 | Name | Type | Description
 | ------| -- |-- |
-| `data` | `[Object]` / `function` | the list of records that must be present in that table or a function returning such list (with the `DbTable` instance available as `this`)
+| `data` | `[Object]` / `function` | the list of records that must be present in that table or a function returning such list being called with the `DbTable` instance available as `this`
 | `triggers` | [[DbTrigger](DbTrigger)] | the list of table's triggers
 
 # Sample description 
