@@ -8,7 +8,7 @@
 | `options`| `String` | `''` by default| The DDL text to place between `CREATE` and `TRIGGER` 
 | `phase`| `String` | MUST be set | The DDL text to place before `ON` 
 | `action`| `String` | `''` (**not** `FOR EACH ROW`) by default  | The DDL text to place between `ON` and the trigger body
-| `sql`| `String` | MUST be set | The trigger prodedure body source code
+| `sql`| `String` / `function` | MUST be set | The trigger prodedure body source code or a function returning it being called with the `DbTrigger` instance available as `this`
 
 # Sample fragment of a [DbTable](DbTable) description file
 ```js
