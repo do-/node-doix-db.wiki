@@ -9,7 +9,7 @@ See [DbObject's Properties](DbObject#Properties)
 
 | Name | Type | Description
 | ------| -- |-- |
-| `columns`| {String: [DbColumn](DbColumn)} Object| data columns definitions
+| `columns`| {String: [DbColumn](DbColumn)} Object / function | data columns definitions, may be set as a function called with the `DbRelation` instance available as `this`
 | `pk` | [`String`] | the list of column names composing the primary key
 | `keys`| {String: [DbIndex](DbIndex)} Object| index definitions
 
