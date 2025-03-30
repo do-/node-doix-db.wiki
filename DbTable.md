@@ -20,10 +20,10 @@ See [DbRelation's Properties](DbRelation#Properties)
     label: 'Some table',
 
     columns: {
-        id:       'int  // PK',
-        name:     'text // Technical name',
-        label:    'text // Human readable name',
-        priority: 'int  // Bigger values first',
+        id:       'int   // PK',
+        name:     'text  // Technical name',
+        label:    'text  // Human readable name',
+        priority: 'int   // Bigger values first',
         old_slack: null, // think DROP COLUMN IF EXISTS
     },
     
