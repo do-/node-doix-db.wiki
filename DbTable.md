@@ -29,7 +29,7 @@ See [DbRelation's Properties](DbRelation#Properties)
     
     pk: 'id',
 
-    data: [             // mandatory data for system dictionaries
+    data: [              // mandatory data for system dictionaries
         {id: 1, name: 'admin'},
         {id: 2, name: 'user'},
     ],
