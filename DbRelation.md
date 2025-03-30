@@ -10,7 +10,7 @@ See [DbObject's Properties](DbObject#Properties)
 | Name | Type | Description
 | ------| -- |-- |
 | `columns`| {String: [DbColumn](DbColumn) / `null`} Object / function | data columns definitions, may be set as a function called with the `DbRelation` instance available as `this`
-| `columnsToDrop`| [String] | Calculated list of `columns` with `null` definition, presumed to de dropped ix found existing
+| `columnsToDrop`| [String] | Calculated list of `columns` with `null` definition, presumed to be dropped if found existing
 | `pk` | [`String`] | the list of column names composing the primary key
 | `keys`| {String: [DbIndex](DbIndex)} Object| index definitions
 
