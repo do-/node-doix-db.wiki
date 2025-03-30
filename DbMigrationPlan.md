@@ -25,6 +25,7 @@ Not to be called directly. Use [createMigrationPlan](createMigrationPlan) instea
 | `migrate` | Emitted by `inspectStructure` method for each `toBe` value that requires a complex data migration script | Add it to `toDo.get ('migrate')` array
 | `add-column` | Emitted by `inspectStructure` method for each [DbColumn](DbColumn) in `toBe` entities without an `asIs` counterpart | Add it to `asIs.get (tableName).toDo.get ('add-column')` and `asIs.get (tableName).toDo.get ('comment-column')` arrays
 | `alter-column` | Emitted by `inspectStructure` method for each [DbColumn](DbColumn) in `toBe` requiring some `ALTER ... COLUMN ...` | Add it to `asIs.get (tableName).toDo.get ('alter-column')` array
+| `drop-column` | Emitted by `inspectStructure` method for each name of `toBe.columnsToDrop` found in `asIs.existingColumns` | Add `[table, column]` name pair to `asIs.get (tableName).toDo.get ('drop-column')` array
 | `migrate-column` | Emitted by `inspectStructure` method for each [DbColumn](DbColumn) in `toBe` requiring some complex data migration script | Add it to `asIs.get (tableName).toDo.get ('migrate-column')` and `asIs.get (tableName).toDo.get ('comment-column')` arrays
 
 # Methods
