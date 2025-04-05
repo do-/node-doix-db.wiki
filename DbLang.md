@@ -127,8 +127,14 @@ Returns an [ANSI SQL-99](https://github.com/ronsavage/SQL/blob/master/sql-99.bnf
 
 Otherwise (i. e. for any non-`null` Object, including `Date`s and `Array`s), an error is thrown.
 
-## `genColumnDefault`
-For a given [DbColumn](DbColumn), returns the corresponding `DEFAULT ...` part of the `genColumnDefinition`.
+## `genColumnDefinitionParts`
+For a given [DbColumn](DbColumn), this generator yields the sequence of strings to be concatenated by `' '` as the `genColumnDefinition` result.
+
+## `genColumnDataType`
+For a given [DbColumn](DbColumn), returns the corresponding [data type](https://github.com/ronsavage/SQL/blob/master/sql-92.bnf#L463C17-L463C32) part of the definition. In the base implementation, returns `typeDef`.
+
+## `genColumnConstraints`
+For a given [DbColumn](DbColumn), this generator yields the tail of `genColumnDefinitionParts` following the type and default value. In the base implementation, yields `' NOT NULL'`, if appropriate.
 
 ## `genColumnDefinition`
 For a given [DbColumn](DbColumn), returns the corresponding [definition](https://github.com/ronsavage/SQL/blob/3cfa9bf8cf3ccd986eaf78bfa7e861ef36f88b95/sql-2016.ebnf#L5291).
