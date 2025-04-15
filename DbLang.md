@@ -29,6 +29,9 @@ For given `asIs` and `toBe` [DbColumn](DbColumn)s, returns an array of strings m
 * `typeDim` if `isAdequateColumnTypeDim ()` returned `false`.
 So, a non-empty result means that `asIs` requires some `ALTER` statement(s) to be applied to comply with the `toBe` definition.
 
+## `createDbObject`
+For a given bag of `options`, detects the class to be instantiated with `getDbObjectClass`, calls its constructor with the same options and injects itself with `setLang`. Returns the instance created.
+
 ## `getDbObjectClass`
 Implements the [duck typing](https://en.wikipedia.org/wiki/Duck_typing), like: _"if it has columns and an SQL query source, it's a view"_. For a given plain Object `o`, returns a [DbObject](DbObject) class descendant to be instantiated with `o`. In the base version:
 * if `o` has the `columns` property, returns a [DbRelation](DbRelation) descendant:
