@@ -160,6 +160,19 @@ For a given [DbView](DbView), replaces its `sql` property value with `SELECT ${c
 ## `normalizeSQL`
 For a given [DbCall](DbCall), normalizes its `sql` property. In the base implementation, only normalizes the whitespace for logging purposes. Depending on the DB product, may also interpolate `params` (if the driver doesn't support proper binding), strip comments etc.
 
+## toQueryColumn
+For the given [DbQuery](DbQuery), returns a new [DbQueryColumn](DbQueryColumn) instance bound to it and representing this column.
+
+## setLang
+With the given [DbLang](DbLang) `lang`, calculates all properties specific to this language/dialect.
+
+In the base implementation:
+* sets `qName` to [`lang.quoteName (this.name)`](DbLang#quotename);
+* if `type` is defined (which is not the case with `reference`):
+  * sets `typeDef` to [`lang.getTypeDefinition (this.type)`](DbLang#gettypedefinition);
+  * resets `type` to `typeDef.name` (so it gets normalized);
+  * sets `typeDim` to [`lang.getDbColumnTypeDim (this)`](DbLang#getdbcolumntypedim).
+
 # Column Definition Language
 Here, a tiny [DSL](https://en.wikipedia.org/wiki/Domain-specific_language) is implemented to build [DbColumn](DbColumn) objects from formatted strings.
 ```
@@ -189,3 +202,22 @@ Where:
 | `?` | defined |  int ?= 0 | NULLABLE
 | `?` | | ~~int?~~ | n/a
 | `!` | defined | ~~int!=0~~ | n/a
+
+# Methods
+## parseColumn 
+Parses `this.src` (where the constructor puts the 1st string argument) into local properties. Used by the constructor.
+
+## parseColumnDefault
+Slices the `this.type` part after `=` into `this.default`. Used by the constructor.
+
+## parseColumnPattern
+Slices the `this.default` or `this.type` part between the last two `/`s into `this.default`. Used by the constructor.
+
+## parseColumnRange
+Slices the `this.default` or `this.type` part between `{` and `}` into `this.default`. Used by the constructor.
+
+## parseColumnNullable
+Set the `nullable` property based on `this.default` and the last character of `this.type`. Used by the constructor.
+
+## parseColumnDimension
+Parses `this.type` into `this.type` per se, `this.size` and `this.scale`. Used by the constructor.
