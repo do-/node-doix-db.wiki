@@ -161,7 +161,7 @@ For a given [DbView](DbView), replaces its `sql` property value with `SELECT ${c
 For a given [DbCall](DbCall), normalizes its `sql` property. In the base implementation, only normalizes the whitespace for logging purposes. Depending on the DB product, may also interpolate `params` (if the driver doesn't support proper binding), strip comments etc.
 
 # Column Definition Language
-The class implements a tiny [DSL](https://en.wikipedia.org/wiki/Domain-specific_language) to build [DbColumn](DbColumn) objects from formatted strings.
+Here, a tiny [DSL](https://en.wikipedia.org/wiki/Domain-specific_language) is implemented to build [DbColumn](DbColumn) objects from formatted strings.
 ```
 column    ::= ( physical | reference ) nullable? ("=" default)? range? re? ("//" comment )?
 
