@@ -207,6 +207,9 @@ Where:
 ## `parseColumn` 
 Parses the string argument into a [DbColumn](https://github.com/do-/node-doix-db/wiki/DbColumn) constructor argument.
 
+## `parseColumnComment`
+For a given `options` object, slices `options.src` by last `'//'` into `options.type` and `options.comment`
+
 ## `parseColumnDefault`
 For a given `options` object, slices out `options.type` part after `=` into `options.default`.
 
