@@ -203,24 +203,24 @@ Where:
 | `?` | | ~~int?~~ | n/a
 | `!` | defined | ~~int!=0~~ | n/a
 
-# Methods
-## `parseColumn` 
+
+### `parseColumn` 
 Parses the string argument into a [DbColumn](https://github.com/do-/node-doix-db/wiki/DbColumn) constructor argument.
 
-## `parseColumnComment`
-For a given `options` object, slices `options.src` by last `'//'` into `options.type` and `options.comment`
+### `parseColumnComment`
+For a given `options` object, cuts `options.comment` off `options.src`, if found.
 
-## `parseColumnDefault`
-For a given `options` object, slices out `options.type` part after `=` into `options.default`.
+### `parseColumnPattern`
+For a given `options` object, cuts `options.pattern` off `options.src`, if found.
 
-## `parseColumnPattern`
-For a given `options` object, slices the `options.default` or `options.type` part between the last two `/`s into `options.default`.
+### `parseColumnRange`
+For a given `options` object, cuts `options.min` and `options.max` off `options.src`, if found.
 
-## `parseColumnRange`
-For a given `options` object, slices the `options.default` or `options.type` part between `{` and `}` into `options.default`.
+### `parseColumnDefault`
+For a given `options` object, cuts `options.default` off `options.src`, if found.
 
-## `parseColumnNullable`
-For a given `options` object, sets the `nullable` property based on `options.default` and the last character of `options.type`.
+### `parseColumnNullable`
+For a given `options` object, sets the `nullable` and `type` properties based on `options.src`.
 
-## `parseColumnDimension`
+### `parseColumnDimension`
 For a given `options` object, parses `options.type` into `options.type` per se, `options.size` and `options.scale`.
