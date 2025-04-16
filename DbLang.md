@@ -203,6 +203,12 @@ Where:
 | `?` | | ~~int?~~ | n/a
 | `!` | defined | ~~int!=0~~ | n/a
 
+Examples
+
+| Value | Notes | 
+| -------- | ---------- |
+| `date` | Just a nullable DATE field|  
+
 
 ### `parseColumn` 
 Parses the string argument into a [DbColumn](https://github.com/do-/node-doix-db/wiki/DbColumn) constructor argument.
