@@ -208,16 +208,16 @@ Where:
 Parses the string argument into a [DbColumn](https://github.com/do-/node-doix-db/wiki/DbColumn) constructor argument.
 
 ## `parseColumnDefault`
-Slices the `this.type` part after `=` into `this.default`. Used by the constructor.
+For a given `options` object, slices out `options.type` part after `=` into `options.default`.
 
 ## `parseColumnPattern`
-Slices the `this.default` or `this.type` part between the last two `/`s into `this.default`. Used by the constructor.
+For a given `options` object, slices the `options.default` or `options.type` part between the last two `/`s into `options.default`.
 
 ## `parseColumnRange`
-Slices the `this.default` or `this.type` part between `{` and `}` into `this.default`. Used by the constructor.
+For a given `options` object, slices the `options.default` or `options.type` part between `{` and `}` into `options.default`.
 
 ## `parseColumnNullable`
-Set the `nullable` property based on `this.default` and the last character of `this.type`. Used by the constructor.
+For a given `options` object, sets the `nullable` property based on `options.default` and the last character of `options.type`.
 
 ## `parseColumnDimension`
-Parses `this.type` into `this.type` per se, `this.size` and `this.scale`. Used by the constructor.
+For a given `options` object, parses `options.type` into `options.type` per se, `options.size` and `options.scale`.
