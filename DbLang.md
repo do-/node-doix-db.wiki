@@ -205,10 +205,13 @@ Where:
 
 Examples
 
-| Value | Notes | 
-| -------- | ---------- |
-| `date` | Just a nullable DATE field|  
-
+```js
+columns: {
+  uuid     : 'uuid=uuid_generate_v4()  // primary key', // DEFAULT expression
+  dt_birth : 'date! // date of birth', // `!` means NOT NULL
+  dt_death : 'date  // date of death', 
+}
+```
 
 ### `parseColumn` 
 Parses the string argument into a [DbColumn](https://github.com/do-/node-doix-db/wiki/DbColumn) constructor argument.
