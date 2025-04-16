@@ -204,20 +204,20 @@ Where:
 | `!` | defined | ~~int!=0~~ | n/a
 
 # Methods
-## parseColumn 
-Parses `this.src` (where the constructor puts the 1st string argument) into local properties. Used by the constructor.
+## `parseColumn` 
+Parses the string argument into a [DbColumn](https://github.com/do-/node-doix-db/wiki/DbColumn) constructor argument.
 
-## parseColumnDefault
+## `parseColumnDefault`
 Slices the `this.type` part after `=` into `this.default`. Used by the constructor.
 
-## parseColumnPattern
+## `parseColumnPattern`
 Slices the `this.default` or `this.type` part between the last two `/`s into `this.default`. Used by the constructor.
 
-## parseColumnRange
+## `parseColumnRange`
 Slices the `this.default` or `this.type` part between `{` and `}` into `this.default`. Used by the constructor.
 
-## parseColumnNullable
+## `parseColumnNullable`
 Set the `nullable` property based on `this.default` and the last character of `this.type`. Used by the constructor.
 
-## parseColumnDimension
+## `parseColumnDimension`
 Parses `this.type` into `this.type` per se, `this.size` and `this.scale`. Used by the constructor.
