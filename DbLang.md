@@ -159,3 +159,33 @@ For a given [DbView](DbView), replaces its `sql` property value with `SELECT ${c
 
 ## `normalizeSQL`
 For a given [DbCall](DbCall), normalizes its `sql` property. In the base implementation, only normalizes the whitespace for logging purposes. Depending on the DB product, may also interpolate `params` (if the driver doesn't support proper binding), strip comments etc.
+
+# Column Definition Language
+The class implements a tiny [DSL](https://en.wikipedia.org/wiki/Domain-specific_language) to build [DbColumn](DbColumn) objects from formatted strings.
+```
+column    ::= ( physical | reference ) nullable? ("=" default)? range? re? ("//" comment )?
+
+physical  ::= type dimension?
+dimension ::= "(" size ("," scale)? ")"
+
+nullable  ::= "?" | "!"
+
+range     ::= "{" min? ".." max? "}"
+re        ::= "/" pattern "/"
+```
+
+Where:
+* for `reference`, see [DbReference](https://github.com/do-/node-doix-db/wiki/DbReference);
+* `size` and `scale`, if present, must be positive integer decimal numbers not starting with `0`;
+* when the `range` is specified, `min` or `max` may be omitted, but not both
+* `default`, `min` and `max` literals are not delimited, so they must not contain any special characters used by delimiters by the DSL itself (e. g. `max` can't contain `'}'`, but no ordinal type allow such constants, so it's not really a restriction). Round braces (and so, function calls, compound expressions etc.) are allowed in `default`.
+* the `nullable` availability and meaning depends on `default`:
+
+| `nullable` | `deault` | example | The column is...
+| -------- | ---------- | ------ | ----------
+|     | |  int  | NULLABLE
+|     | defined |  int = 0 | NOT NULL
+| `!` | | int! | NOT NULL
+| `?` | defined |  int ?= 0 | NULLABLE
+| `?` | | ~~int?~~ | n/a
+| `!` | defined | ~~int!=0~~ | n/a
