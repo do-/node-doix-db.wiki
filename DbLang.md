@@ -208,10 +208,11 @@ Examples
 ```js
 columns: {
 
-  dt_birth   : 'date!           // date of birth', // `!` means NOT NULL
-  dt_death   : 'date            // date of death', // this one is NULLABLE
+  dt_birth      : 'date!              // date of birth', // `!` means NOT NULL
+  dt_death      : 'date               // date of death', // this one is NULLABLE
 
-  ts_created : 'timestamp=now() // primary key',   // DEFAULT, so NOT NULL unless stated explicitly
+  ts_created    : 'timestamp  = now() // when created',  // DEFAULT, so NOT NULL unless stated explicitly
+  score         : 'int       ?= 1000  // social credit', // may be set to NULL
 
 }
 ```
