@@ -219,7 +219,7 @@ columns: {
 
   id_status     : '(tb_status)    = 'W'                 // status',        // `tb_status` is a table with CHAR(1) PK
   id_parent     : '(-tb_same_entity)                    // parent record', // ON DELETE CASCADE
-  id_task       : '(-tb_volatile_tasks)                 // in progress',   // ON DELETE SET NULL
+  id_task       : '(~tb_volatile_tasks)                 // in progress',   // ON DELETE SET NULL
 
 }
 ```
