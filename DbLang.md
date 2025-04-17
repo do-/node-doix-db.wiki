@@ -208,11 +208,14 @@ Examples
 ```js
 columns: {
 
-  dt_birth      : 'date!              // date of birth', // `!` means NOT NULL
-  dt_death      : 'date               // date of death', // this one is NULLABLE
+  dt_birth      : 'date!                           // date of birth', // `!` means NOT NULL
+  dt_death      : 'date                            // date of death', // this one is NULLABLE
 
-  ts_created    : 'timestamp  = now() // when created',  // DEFAULT, so NOT NULL unless stated explicitly
-  score         : 'int       ?= 1000  // social credit', // may be set to NULL
+  ts_created    : 'timestamp  = now()              // when created',  // DEFAULT, so NOT NULL unless stated explicitly
+  score         : 'int       ?= 1000               // social credit', // may be set to NULL
+
+  f_name        : 'varchar (50)  /^[A-Z][a-z\-]*$/ // family name',   
+  salary        : 'decimal (7,2) {0..}             // salary', // may be NULL, but not negative
 
 }
 ```
