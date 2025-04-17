@@ -207,9 +207,12 @@ Examples
 
 ```js
 columns: {
-  uuid     : 'uuid=uuid_generate_v4()  // primary key', // DEFAULT expression
-  dt_birth : 'date! // date of birth', // `!` means NOT NULL
-  dt_death : 'date  // date of death', 
+
+  dt_birth   : 'date!           // date of birth', // `!` means NOT NULL
+  dt_death   : 'date            // date of death', // this one is NULLABLE
+
+  ts_created : 'timestamp=now() // primary key',   // DEFAULT, so NOT NULL unless stated explicitly
+
 }
 ```
 
