@@ -217,7 +217,7 @@ columns: {
   f_name        : 'varchar (50)       /^[A-Z][a-z\-]*$/ // family name',   // RegExp example
   salary        : 'decimal (7,2) ?= 0 {0..}             // salary',        // may be NULL, but never negative
 
-  id_status     : '(tb_status)    = 'W'                 // status',        // `tb_status` is a table with CHAR(1) PK
+  id_status     : '(tb_status)    = 'W'                 // status',        // `tb_status` has a CHAR(1) PK
   id_parent     : '(-tb_same_entity)                    // parent record', // ON DELETE CASCADE
   id_task       : '(~tb_volatile_tasks)                 // in progress',   // ON DELETE SET NULL
 
