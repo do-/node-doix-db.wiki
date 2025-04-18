@@ -176,7 +176,7 @@ In the base implementation:
 # Column Definition Language
 Here, a tiny [DSL](https://en.wikipedia.org/wiki/Domain-specific_language) is implemented to build [DbColumn](DbColumn) objects from formatted strings.
 ```
-column    ::= ( physical | reference ) nullable? ("=" default)? range? re? ("//" comment )?
+column    ::= ( physical | reference ) nullable? ("=" default)? range? re? extra? ("//" comment )?
 
 physical  ::= type dimension?
 dimension ::= "(" size ("," scale)? ")"
@@ -185,7 +185,10 @@ nullable  ::= "?" | "!"
 
 range     ::= "[" min? ".." max? "]"
 re        ::= "/" pattern "/"
+extra     ::= "{" ...properties "}"
 ```
+
+The `extra` part may contain diverse DBMS vendor specific column options. Its format is _loose JSON_, or just js object literal.
 
 Where:
 * for `reference`, see [DbReference](https://github.com/do-/node-doix-db/wiki/DbReference);
@@ -218,6 +221,8 @@ columns: {
 
   f_name        : 'varchar (50)       /^[A-Z][a-z\-]*$/ // family name',   // RegExp example
   salary        : 'decimal (7,2) ?= 0 [0..]             // salary',        // may be NULL, but never negative
+
+  ultimate      : 'int=99 [9..999] /^9/ {gz: 9, ttl: 'DAY'} // ...',       // just an illustration
 
 // references
 
