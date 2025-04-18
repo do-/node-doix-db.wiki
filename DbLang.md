@@ -183,7 +183,7 @@ dimension ::= "(" size ("," scale)? ")"
 
 nullable  ::= "?" | "!"
 
-range     ::= "{" min? ".." max? "}"
+range     ::= "[" min? ".." max? "]"
 re        ::= "/" pattern "/"
 ```
 
@@ -217,7 +217,7 @@ columns: {
   score         : 'int           ?= 1000                // social credit', // explicitly NULLABLE with `?`
 
   f_name        : 'varchar (50)       /^[A-Z][a-z\-]*$/ // family name',   // RegExp example
-  salary        : 'decimal (7,2) ?= 0 {0..}             // salary',        // may be NULL, but never negative
+  salary        : 'decimal (7,2) ?= 0 [0..]             // salary',        // may be NULL, but never negative
 
 // references
 
