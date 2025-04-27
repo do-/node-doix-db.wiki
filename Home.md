@@ -1,4 +1,9 @@
-`doix-db` is a plug in for [doix](https://github.com/do-/node-doix) framework implementing a common interface to relational databases. It features:
+`doix-db` is an extension to the [doix](https://github.com/do-/node-doix) framework for working with relational databases. 
+
+# tl;dr
+
+Connect to [PostgreSQL](https://github.com/do-/node-doix-db-postgresql/wiki#tldr) or to [ClickHouse](https://github.com/do-/node-doix-db-clickhouse/wiki#tldr) and hack on.
+
 * [DbClient](DbClient) — the database API available to `doix` [Job](https://github.com/do-/node-doix/wiki/Job)s;
 * [DbModel](DbModel) — the set of classes representing the database structure;
 * [DbQuery](DbQuery) — a `DbModel` based `SELECT` builder;
