@@ -10,7 +10,7 @@ Basically, this is the common [RDB](https://en.wikipedia.org/wiki/Relational_dat
 
 But, aside from only processing given statements, it offers several SQL generation features.
 
-# Connecting & Using
+# Connection & Basic Usage
 
 For an [Application](https://github.com/do-/node-doix/wiki/Application) to operate on a database, you have to register therein the properly configured vendor specific [`DbPool`](https://github.com/do-/node-doix-db/wiki/DbPool):
 
@@ -41,9 +41,9 @@ Just in case, the hosting application is always visible with all its internals, 
 this.app.pools.get ('db').pool.end () // see https://node-postgres.com/apis/pool#poolend
 ```
 
-# Executing Arbitrary SQL
+## Executing Arbitrary SQL
 
-Asynchronous methods in this category are mostly represented by
+What application developer needs here, mostly are the next methods:
 * [`do`](https://github.com/do-/node-doix-db/wiki/DbClient#do-q-p-options) for write only [DML](https://en.wikipedia.org/wiki/Data_manipulation_language)/[DDL](https://en.wikipedia.org/wiki/Data_definition_language) commands;
 * [`get***` family](https://github.com/do-/node-doix-db/wiki/DbClient#data-fetching) for `SELECT` and other data returning requests.
 
