@@ -15,7 +15,7 @@ In application modules, DB connections are available in form of [`DbClient`](htt
 const dt = await this.db.getScalar ('SELECT NOW()')
 ```
 
-To make injection work, a corresponding [`DbPool`](https://github.com/do-/node-doix-db/wiki/DbPool) instance must be registered in the hosting [Application](https://github.com/do-/node-doix/wiki/Application)'s `pools` with the same name:
+To make injection work, a corresponding [`DbPool`](https://github.com/do-/node-doix-db/wiki/DbPool) descendant instance must be registered in the hosting [Application](https://github.com/do-/node-doix/wiki/Application)'s `pools` with the same name:
 
 ```js
 const {DbPoolPg} = require ('doix-db-postgresql')
