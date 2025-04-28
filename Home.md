@@ -51,9 +51,11 @@ These ones are all wrappers around [one basic method](https://github.com/do-/nod
 
 Like every process in `doix`, each SQL statement execution is transparently [logged](https://github.com/do-/node-doix/wiki#logging), with references to the containing [`job`](https://github.com/do-/node-doix/wiki/Job).
 
-# Model Based SQL generation
+# Model Based SQL Generation
 
 Far from embracing the [MDA](https://en.wikipedia.org/wiki/Model-driven_architecture) approach in its totality, `doix-db` is developed keeping in mind that an application must be aware of, and effectively use meta information about data structures in operates on. Even more, a well designed application must keep the image of the _required_ structure of its database and should be able to _upgrade_ the actual (maybe outdated) one to that target state: primarily, with automatic migrations during deployments.
+
+To this end, `doix-db` offers [`DbModel`](https://github.com/do-/node-doix-db/wiki/DbModel).
 
 # Reference
 * [DbLang](DbLang)
