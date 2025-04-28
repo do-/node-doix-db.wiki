@@ -43,7 +43,7 @@ this.app.pools.get ('db').pool.end () // see https://node-postgres.com/apis/pool
 
 ## Executing Arbitrary SQL
 
-What application developer needs here, mostly are the next methods:
+What application developers mostly need here, are the next methods:
 * [`do`](https://github.com/do-/node-doix-db/wiki/DbClient#do-q-p-options) for write only [DML](https://en.wikipedia.org/wiki/Data_manipulation_language)/[DDL](https://en.wikipedia.org/wiki/Data_definition_language) commands;
 * [`get***` family](https://github.com/do-/node-doix-db/wiki/DbClient#data-fetching) for `SELECT` and other data returning requests.
 
