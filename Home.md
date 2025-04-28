@@ -9,7 +9,7 @@ Start a trivial Web service project with [doix-http](https://github.com/do-/node
 Basically, this is the common database interface for `doix`, the same as ODBC for Windows, JDBC for Java and so on. Like all those *DBCs, for each individual DBMS, it requires a vendor specific driver.
 
 For application developers, main entry points here are:
-* [DbClient](https://github.com/do-/node-doix-db/wiki/DbClient) which instances are [injected](https://github.com/do-/node-doix/wiki#dependency-injection) in the execution context and provide methods to invoke SQL statements;
+* [DbClient](https://github.com/do-/node-doix-db/wiki/DbClient), which instances are [injected](https://github.com/do-/node-doix/wiki#dependency-injection) in the execution context (e. g. as `this.db`) and provide methods to invoke SQL statements (e. g. `await this.db.do ('DROP TABLE log')`);
 * [DbPool](https://github.com/do-/node-doix-db/wiki/DbPool)
 
 # Reference
