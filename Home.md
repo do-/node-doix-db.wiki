@@ -36,7 +36,7 @@ Asynchronous methods can be called right away; initialization and cleanup are up
 Just in case, the hosting application is always visible with all its internals, including `pools` [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map), so developers may operate on it directly, at their own risk:
 
 ```js
-    this.app.pools.get (db).pool.end ()
+    this.app.pools.get ('db').pool.end ()
 ```
 
 
