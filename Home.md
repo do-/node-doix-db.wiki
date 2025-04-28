@@ -10,7 +10,7 @@ Basically, this is the common database interface for `doix`, the same as ODBC fo
 
 # Connecting & Using
 
-For an [Application](https://github.com/do-/node-doix/wiki/Application) to operate on a database, you have to register there the properly configured vendor specific [`DbPool`](https://github.com/do-/node-doix-db/wiki/DbPool):
+For an [Application](https://github.com/do-/node-doix/wiki/Application) to operate on a database, you have to register therein the properly configured vendor specific [`DbPool`](https://github.com/do-/node-doix-db/wiki/DbPool):
 
 ```js
 const {DbPoolPg} = require ('doix-db-postgresql')
@@ -32,6 +32,13 @@ Then, corresponding [`DbClient`](https://github.com/do-/node-doix-db/wiki/DbClie
 ```
 
 Asynchronous methods can be called right away; initialization and cleanup are up to `doix` internals.
+
+Just in case, the hosting application is always visible with all its internals, including `pools` [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map), so developers may operate on it directly, at their own risk:
+
+```js
+    this.app.pools.get (db).pool.end ()
+```
+
 
 # Reference
 * [DbLang](DbLang)
