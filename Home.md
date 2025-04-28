@@ -43,7 +43,7 @@ this.app.pools.get ('db').pool.end () // see https://node-postgres.com/apis/pool
 
 # Executing Arbitrary SQL
 
-Asynchronous methods in this category re mostly represented by
+Asynchronous methods in this category are mostly represented by
 * [`do`](https://github.com/do-/node-doix-db/wiki/DbClient#do-q-p-options) for write only DML/DDL commands;
 * [`get***` family](https://github.com/do-/node-doix-db/wiki/DbClient#data-fetching) for `SELECT` and other data returning requests.
 
