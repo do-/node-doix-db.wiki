@@ -47,6 +47,7 @@ Asynchronous methods in this category are mostly represented by
 * [`do`](https://github.com/do-/node-doix-db/wiki/DbClient#do-q-p-options) for write only DML/DDL commands;
 * [`get***` family](https://github.com/do-/node-doix-db/wiki/DbClient#data-fetching) for `SELECT` and other data returning requests.
 
+They and some more specific ones are all wrappers around [one basic method](https://github.com/do-/node-doix-db/wiki/DbCall#exec) absent from the common `doix-db` library and implemented in each vendor specific extension.
 
 # Reference
 * [DbLang](DbLang)
