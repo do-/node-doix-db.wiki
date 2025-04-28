@@ -10,7 +10,7 @@ Basically, this is the common database interface for `doix`, the same as ODBC fo
 
 # Connecting & Using
 
-For an [Application](https://github.com/do-/node-doix/wiki/Application) to operate on a database, the properly configured vendor specific [`DbPool`](https://github.com/do-/node-doix-db/wiki/DbPool) must be registered there:
+For an [Application](https://github.com/do-/node-doix/wiki/Application) to operate on a database, you have to register there the properly configured vendor specific [`DbPool`](https://github.com/do-/node-doix-db/wiki/DbPool):
 
 ```js
 const {DbPoolPg} = require ('doix-db-postgresql')
