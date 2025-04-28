@@ -59,6 +59,14 @@ To this end, `doix-db` offers [`DbModel`](https://github.com/do-/node-doix-db/wi
 
 A [`DbModel`](https://github.com/do-/node-doix-db/wiki/DbModel) instance can be passed to a [`DbPool`](https://github.com/do-/node-doix-db/wiki/DbPool) constructor. In this case, each related [`DbClient`](https://github.com/do-/node-doix-db/wiki/DbClient), say `this.db`, receives the corresponding `this.db.model`, which makes metadata available to use in API calls described further.
 
+## Data Modification
+
+[insert](https://github.com/do-/node-doix-db/wiki/DbClient#insert-tablename-records-options) and [update](https://github.com/do-/node-doix-db/wiki/DbClient#update-tablename-record-options) represent trivial use cases:
+
+```js
+await this.db.insert ('log', {id: 1, message: 'Test', level: 1})
+await this.db.update ('log', {id: 1, message: 'The test'})
+```
 
 # Reference
 * [DbLang](DbLang)
