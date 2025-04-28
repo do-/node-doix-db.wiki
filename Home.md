@@ -53,7 +53,7 @@ Like every process in `doix`, each SQL statement execution is transparently [log
 
 # Model Based SQL generation
 
-Far from embracing the [MDA](https://en.wikipedia.org/wiki/Model-driven_architecture) approach in its totality, `doix-db` is developed keeping in mind that an application must be aware of the data structure in operates on, and must use it effectively. Even more, a well designed application must keep the image of the _required_ structure of its database and should be able to _upgrade_ the actual (maybe outdated) one to that target state: primarily, with automatic migrations during deployments.
+Far from embracing the [MDA](https://en.wikipedia.org/wiki/Model-driven_architecture) approach in its totality, `doix-db` is developed keeping in mind that an application must be aware of, and effectively use meta information about data structures in operates on. Even more, a well designed application must keep the image of the _required_ structure of its database and should be able to _upgrade_ the actual (maybe outdated) one to that target state: primarily, with automatic migrations during deployments.
 
 # Reference
 * [DbLang](DbLang)
