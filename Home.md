@@ -41,6 +41,13 @@ Just in case, the hosting application is always visible with all its internals, 
 this.app.pools.get ('db').pool.end () // see https://node-postgres.com/apis/pool#poolend
 ```
 
+# Executing Arbitrary SQL
+
+Asynchronous methods in this category re mostly represented by
+* [`do`](https://github.com/do-/node-doix-db/wiki/DbClient#do-q-p-options) for write only DML/DDL commands;
+* [`get***` family](https://github.com/do-/node-doix-db/wiki/DbClient#data-fetching) for `SELECT` and other data returning requests.
+
+
 # Reference
 * [DbLang](DbLang)
 * [DbPool](DbPool)
