@@ -6,7 +6,7 @@ Start a trivial Web service project with [doix-http](https://github.com/do-/node
 
 # Description
 
-Basically, this is the common database interface for `doix`, the same as ODBC for Windows, JDBC for Java and so on.
+Basically, this is the common [RDB](https://en.wikipedia.org/wiki/Relational_database) interface for `doix`, the same as ODBC for Windows, JDBC for Java and so on.
 
 # Connecting & Using
 
