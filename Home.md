@@ -55,7 +55,7 @@ Like every process in `doix`, each SQL statement execution is transparently [log
 
 Far from embracing the [MDA](https://en.wikipedia.org/wiki/Model-driven_architecture) approach in its totality, `doix-db` is developed keeping in mind that an application must be aware of, and effectively use meta information about data structures in operates on. Even more, a well designed application must keep the image of the _required_ structure of its database and should be able to _upgrade_ the actual (maybe outdated) one to that target state: primarily, with automatic migrations during deployments.
 
-To this end, `doix-db` offers [`DbModel`](https://github.com/do-/node-doix-db/wiki/DbModel).
+To this end, `doix-db` offers [`DbModel`](https://github.com/do-/node-doix-db/wiki/DbModel): the class implementing a metainformation store loadable from [modules](https://nodejs.org/api/modules.html), along with [Application](https://github.com/do-/node-doix/wiki/Application)'s ones.
 
 # Reference
 * [DbLang](DbLang)
