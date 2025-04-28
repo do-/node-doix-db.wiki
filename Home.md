@@ -28,7 +28,7 @@ Then, corresponding [`DbClient`](https://github.com/do-/node-doix-db/wiki/DbClie
 
 ```js
     const dt = await this.db.getScalar ('SELECT CURRENT_DATE')
-//  await this.dbArchive.do ('ALTER TABLE facts DROP PARTITION ?', [dt])
+//             await this.dbArchive.do ('ALTER TABLE facts DROP PARTITION ?', [dt])
 ```
 
 Asynchronous methods can be called right away; initialization and cleanup are up to `doix` internals.
