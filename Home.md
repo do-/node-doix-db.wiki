@@ -2,17 +2,9 @@
 
 # tl;dr
 
-Connect to [PostgreSQL](https://github.com/do-/node-doix-db-postgresql/wiki#tldr) or to [ClickHouse](https://github.com/do-/node-doix-db-clickhouse/wiki#tldr) and hack on.
+Start a trivial Web service project with [doix-http](https://github.com/do-/node-doix-http/wiki), add a connection to [PostgreSQL](https://github.com/do-/node-doix-db-postgresql/wiki#tldr) or to [ClickHouse](https://github.com/do-/node-doix-db-clickhouse/wiki#tldr) and hack on.
 
-* [DbClient](DbClient) — the database API available to `doix` [Job](https://github.com/do-/node-doix/wiki/Job)s;
-* [DbModel](DbModel) — the set of classes representing the database structure;
-* [DbQuery](DbQuery) — a `DbModel` based `SELECT` builder;
-* [DbMigrationPlan](DbMigrationPlan) — a `DbModel` based deployment automation tool;
-* [DbLang](DbLang) — a set of SQL generating functions for miscellaneous application tasks. 
-
-For each individual DBMS product, it requires a specific library, such as:
-* [doix-db-postgresql](https://github.com/do-/node-doix-db-postgresql)
-* [doix-db-clickhouse](https://github.com/do-/node-doix-db-clickhouse)
+# Description
 
 # Reference
 * [DbLang](DbLang)
