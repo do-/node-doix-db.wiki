@@ -10,7 +10,7 @@ Basically, this is the common database interface for `doix`, the same as ODBC fo
 
 # Connecting & Using
 
-In application modules, DB connections are available as [`DbClient`](https://github.com/do-/node-doix-db/wiki/DbClient) instances [injected](https://github.com/do-/node-doix/wiki#dependency-injection) as context properties, normally named `this.db`, `this.dbSource`, `this.dbArchive` and so on. Asynchronous methods can be called right away; initialization and cleanup are up to `doix` internals.
+In application modules, DB connections are available in form of [`DbClient`](https://github.com/do-/node-doix-db/wiki/DbClient) instances [injected](https://github.com/do-/node-doix/wiki#dependency-injection) as context properties, normally named `this.db`, `this.dbSource`, `this.dbArchive` and so on. Asynchronous methods can be called right away; initialization and cleanup are up to `doix` internals.
 ```js
 const dt = await this.db.getScalar ('SELECT NOW()')
 ```
