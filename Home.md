@@ -27,7 +27,8 @@ const {DbPoolPg} = require ('doix-db-postgresql')
 Then, corresponding [`DbClient`](https://github.com/do-/node-doix-db/wiki/DbClient) instances will be automatically [injected](https://github.com/do-/node-doix/wiki#dependency-injection) in execution contexts:
 
 ```js
-const dt = await this.db.getScalar ('SELECT NOW()')
+    const dt = await this.db.getScalar ('SELECT CURRENT_DATE')
+//  await this.dbArchive.do ('ALTER TABLE facts DROP PARTITION ?', [dt])
 ```
 
 Asynchronous methods can be called right away; initialization and cleanup are up to `doix` internals.
