@@ -8,6 +8,8 @@ Start a trivial Web service project with [doix-http](https://github.com/do-/node
 
 Basically, this is the common [RDB](https://en.wikipedia.org/wiki/Relational_database) interface for `doix`, the same as ODBC for Windows, JDBC for Java and so on.
 
+But, aside from only processing given statements, it offers several SQL generation features.
+
 # Connecting & Using
 
 For an [Application](https://github.com/do-/node-doix/wiki/Application) to operate on a database, you have to register therein the properly configured vendor specific [`DbPool`](https://github.com/do-/node-doix-db/wiki/DbPool):
