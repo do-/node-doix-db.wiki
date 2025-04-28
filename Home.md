@@ -27,8 +27,8 @@ const {DbPoolPg} = require ('doix-db-postgresql')
 Then, corresponding [`DbClient`](https://github.com/do-/node-doix-db/wiki/DbClient) instances will be automatically [injected](https://github.com/do-/node-doix/wiki#dependency-injection) in execution contexts:
 
 ```js
-    const dt = await this.db.getScalar ('SELECT CURRENT_DATE')
-//             await this.dbArchive.do ('ALTER TABLE facts DROP PARTITION ?', [dt])
+const dt = await this.db.getScalar ('SELECT CURRENT_DATE')
+//         await this.dbArchive.do ('ALTER TABLE facts DROP PARTITION ?', [dt])
 ```
 
 Asynchronous methods can be called right away; initialization and cleanup are up to `doix` internals.
@@ -36,9 +36,8 @@ Asynchronous methods can be called right away; initialization and cleanup are up
 Just in case, the hosting application is always visible with all its internals, including `pools` [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map), so developers may operate on it directly, at their own risk:
 
 ```js
-    this.app.pools.get ('db').pool.end () // see https://node-postgres.com/apis/pool#poolend
+this.app.pools.get ('db').pool.end () // see https://node-postgres.com/apis/pool#poolend
 ```
-
 
 # Reference
 * [DbLang](DbLang)
