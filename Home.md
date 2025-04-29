@@ -84,6 +84,9 @@ await this.db.upsert (
 ```
 Although not recommended for mission critical high load operations, this technique can save a lot of time while prototyping simple CRUD functionality.
 
+## Dynamic Queries
+
+Most user interfaces (especially, Web ones) contain scrollable roasters with multiple search filters. Commonly, most of such filters are unset by default, and empty values must be ignored. In this situation, for the optimum SQL query, not only parameters values, but at least the `WHERE` clause should be generated based on the totality of search terms to satisfy.
 
 # Reference
 * [DbLang](DbLang)
