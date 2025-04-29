@@ -90,7 +90,7 @@ Most user interfaces (especially, Web ones) contain scrollable roasters with mul
 
 In this situation, for the optimum SQL query, not only parameters values, but at least the `WHERE` clause should be generated based on the totality of search terms to satisfy.
 
-To facilitate such code generation is most cases, you can use [this.db.model.createQuery ()](https://github.com/do-/node-doix-db/wiki/DbModel#createquery) method returning the [SQL generator object](https://github.com/do-/node-doix-db/wiki/DbQuery) good to be used with [this.db.getArray ()](https://github.com/do-/node-doix-db/wiki/DbClient#getarray-q-p-options) directly, but still open for additional tweaking.
+To facilitate such code generation is most cases, you can use [this.db.model.createQuery ()](https://github.com/do-/node-doix-db/wiki/DbModel#createquery) method transforming a minimalistic NoSQL query like object into a [SQL generator object](https://github.com/do-/node-doix-db/wiki/DbQuery) ready to be used with [this.db.getArray ()](https://github.com/do-/node-doix-db/wiki/DbClient#getarray-q-p-options) directly, but still open for additional tweaking.
 
 # Reference
 * [DbLang](DbLang)
