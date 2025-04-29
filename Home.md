@@ -69,6 +69,18 @@ A [`DbModel`](https://github.com/do-/node-doix-db/wiki/DbModel) instance can be 
 ```js
 await this.db.insert ('log', {id: 1, message: 'Test', level: 1})
 await this.db.update ('log', {id: 1, message: 'The test'})
+await this.db.upsert (
+  'user_options', 
+   {
+     id_user: 1, 
+     id_option: 10, 
+     value: true,
+   }, 
+   {key: [
+     'id_user', 
+     'id_option',
+   ]}
+)
 ```
 Although not recommended for mission critical high load operations, this technique can save a lot of time while prototyping simple CRUD functionality.
 
