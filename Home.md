@@ -48,7 +48,8 @@ this.app.pools.get ('db').pool.end () // see https://node-postgres.com/apis/pool
 
 The API is designed to be versatile yet concise. Each request is invoked by a single call; scalars, arrays and streams are represented uniformly.
 
-For primitive types, the mapping depends on the specific driver, but, in general, when ambiguos, strings are used.
+For primitive types, the mapping depends on the specific driver, but, in general, when ambiguous, strings are used. In particular:
+* fixed precision numbers are represented as strings
 
 Like every process in `doix`, each SQL statement execution is transparently [logged](https://github.com/do-/node-doix/wiki#logging), with references to the containing [`job`](https://github.com/do-/node-doix/wiki/Job).
 
