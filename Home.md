@@ -64,7 +64,7 @@ A [`DbModel`](https://github.com/do-/node-doix-db/wiki/DbModel) instance can be 
 
 ## Data Modification
 
-[insert](https://github.com/do-/node-doix-db/wiki/DbClient#insert-tablename-records-options) and [update](https://github.com/do-/node-doix-db/wiki/DbClient#update-tablename-record-options) represent simplest use cases for implicit use of [`DbModel`](https://github.com/do-/node-doix-db/wiki/DbModel):
+[insert](https://github.com/do-/node-doix-db/wiki/DbClient#insert-tablename-records-options), [update](https://github.com/do-/node-doix-db/wiki/DbClient#update-tablename-record-options) and [upsert](https://github.com/do-/node-doix-db-postgresql/wiki/DbClientPg#upsert-tablename-record-options) represent simplest use cases for implicit use of [`DbModel`](https://github.com/do-/node-doix-db/wiki/DbModel):
 
 ```js
 await this.db.insert ('log', {id: 1, message: 'Test', level: 1})
