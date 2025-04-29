@@ -48,8 +48,9 @@ this.app.pools.get ('db').pool.end () // see https://node-postgres.com/apis/pool
 
 The API is designed to be versatile yet concise. Each request is invoked by a single call; scalars, arrays and streams are represented uniformly.
 
-For primitive types, the mapping depends on the specific driver, but, in general, when ambiguous, strings are used. In particular:
-* fixed precision numbers are represented as strings
+In result sets, the primitive types mapping depends on the specific driver, but, in general, when ambiguous, strings are used. In particular:
+* fixed precision numbers (`DECIMAL` etc.) are returned as [`String`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)s, never by [`Number`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number)s to avoid rounding errors;
+* dates are represented by [ISO](https://en.wikipedia.org/wiki/ISO_8601) strings, never as [`Date`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date)s, to minimize time zone related issues;
 
 Like every process in `doix`, each SQL statement execution is transparently [logged](https://github.com/do-/node-doix/wiki#logging), with references to the containing [`job`](https://github.com/do-/node-doix/wiki/Job).
 
