@@ -1,4 +1,4 @@
-`doix-db` is an extension to the [doix](https://github.com/do-/node-doix) framework for working with relational databases. 
+`doix-db` is an extension to the [doix](https://github.com/do-/node-doix) framework for working with [relational databases](https://en.wikipedia.org/wiki/Relational_database). 
 
 # tl;dr
 
@@ -8,7 +8,7 @@ Start a trivial Web service project with [doix-http](https://github.com/do-/node
 
 Basically, this is the common [RDB](https://en.wikipedia.org/wiki/Relational_database) interface for `doix`, the same as ODBC for Windows, JDBC for Java and so on.
 
-But, aside from only processing given statements, it offers several SQL generation features.
+Aside from processing given statements, it features some SQL generation capabilities.
 
 # Connection & Basic Usage
 
@@ -35,19 +35,20 @@ const dt = await this.db.getScalar ('SELECT CURRENT_DATE')
 
 Asynchronous methods can be called right away; initialization and cleanup are up to `doix` internals.
 
-Just in case, the hosting application is always visible with all its internals, including `pools` [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map), so developers may operate on it directly, at their own risk:
+Just in case, the hosting application is always in hand, with all its internals, including the `pools` [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map), so developers may operate on it directly, at their own risk:
 
 ```js
 this.app.pools.get ('db').pool.end () // see https://node-postgres.com/apis/pool#poolend
 ```
 
 ## Executing Arbitrary SQL
-
-What application developers mostly need here, are the next methods:
+[`DbClient`](https://github.com/do-/node-doix-db/wiki/DbClient)'s most common methods are:
 * [`do`](https://github.com/do-/node-doix-db/wiki/DbClient#do-q-p-options) for write only [DML](https://en.wikipedia.org/wiki/Data_manipulation_language)/[DDL](https://en.wikipedia.org/wiki/Data_definition_language) commands;
 * [`get***` family](https://github.com/do-/node-doix-db/wiki/DbClient#data-fetching) for `SELECT` and other data returning requests.
 
-These ones are all wrappers around [one basic method](https://github.com/do-/node-doix-db/wiki/DbCall#exec) absent from the common `doix-db` library and implemented in each vendor specific extension.
+The API is designed to be versatile yet concise. Each request is invoked by a single call; scalars, arrays and streams are represented uniformly.
+
+For primitive types, the mapping depends on the specific driver, but, in general, when ambiguos, strings are used.
 
 Like every process in `doix`, each SQL statement execution is transparently [logged](https://github.com/do-/node-doix/wiki#logging), with references to the containing [`job`](https://github.com/do-/node-doix/wiki/Job).
 
