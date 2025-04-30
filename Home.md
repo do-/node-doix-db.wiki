@@ -66,7 +66,7 @@ A [`DbModel`](https://github.com/do-/node-doix-db/wiki/DbModel) instance can be 
 
 ```js
 const {DbModel} = require ('doix-db')
-const db        : new DbPoolPg (conf.db)
+const db = new DbPoolPg (conf.db)
 new  DbModel ({
   db,
   src: [{
