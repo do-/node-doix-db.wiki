@@ -63,21 +63,21 @@ Any model contains the default schema which `name` is `null`. The completely mis
 # Methods
 ## User API
 ### Initialization
-### loadModules
+#### loadModules
 This synchronous method scans `schemata` and calls `schema.src.load ()` wherever available (thus, loading schema content from module files). At the end, the `'objects-created'` event is emitted.
 
 ### Run time
 
-### assignData
+#### assignData
 For a given `record` Object and an Array of [DbTable](DbTable) names, copies the `.data` property from each of them to `record` under the corresponding name. Returns the modified `record`.
 
-### createQuery
+#### createQuery
 This synchronous method takes no parameters and returns a new instance of [DbQuery](https://github.com/do-/node-doix-db/wiki/DbQuery#constructor) for the underlying database.
 
-### find
+#### find
 For a given `name` in the `defaultSchema` or `${schemaName}.${objectName}`, returns the corresponding [DbObject](DbObject) or `undefined` unless it exists.
 
-### objects
+#### objects
 This synchronous generator provides the sequence conaining all [DbObject](DbObject)s in all schemas of the model.
 
 ## Internal
