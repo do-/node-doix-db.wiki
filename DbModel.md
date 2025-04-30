@@ -68,7 +68,7 @@ For a given `src` element (see above), creates a new [DbSchema](DbSchema) and st
 For a given `record` Object and an Array of [DbTable](DbTable) names, copies the `.data` property from each of them to `record` under the corresponding name. Returns the modified `record`.
 
 ## createQuery
-This synchronous method takes no parameters and returns a new instance of [DbQuery](DbQuery) for the underlying database.
+This synchronous method takes no parameters and returns a new instance of [DbQuery](https://github.com/do-/node-doix-db/wiki/DbQuery#constructor) for the underlying database.
 
 ## getSchema
 For a given `name`, returns the corresponding [DbSchema](DbSchema).
