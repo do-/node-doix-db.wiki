@@ -62,6 +62,20 @@ To this end, `doix-db` offers [`DbModel`](https://github.com/do-/node-doix-db/wi
 
 A [`DbModel`](https://github.com/do-/node-doix-db/wiki/DbModel) instance can be passed to a [`DbPool`](https://github.com/do-/node-doix-db/wiki/DbPool) constructor. In this case, each related [`DbClient`](https://github.com/do-/node-doix-db/wiki/DbClient), say `this.db`, gets the corresponding `this.db.model` injected therein, which makes metadata available to use in API calls described further.
 
+## Setting Up
+
+```js
+const {DbModel} = require ('doix-db')
+const db        : new DbPoolPg (conf.db)
+new  DbModel ({
+  db,
+  src: [{
+    root: [__dirname], 
+    filter: (_, arr) => arr.at (-1) === 'Model'
+  }],
+}).loadModules ()
+```
+
 ## NOSQL: Not Only SQL
 ### ORM Style Data Modification
 
