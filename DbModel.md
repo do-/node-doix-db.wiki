@@ -62,6 +62,11 @@ Any model contains the default schema which `name` is `null`. The completely mis
 
 # Methods
 ## User API
+### Initialization
+### loadModules
+This synchronous method scans `schemata` and calls `schema.src.load ()` wherever available (thus, loading schema content from module files). At the end, the `'objects-created'` event is emitted.
+
+### Run time
 
 ### assignData
 For a given `record` Object and an Array of [DbTable](DbTable) names, copies the `.data` property from each of them to `record` under the corresponding name. Returns the modified `record`.
@@ -71,9 +76,6 @@ This synchronous method takes no parameters and returns a new instance of [DbQue
 
 ### find
 For a given `name` in the `defaultSchema` or `${schemaName}.${objectName}`, returns the corresponding [DbObject](DbObject) or `undefined` unless it exists.
-
-### loadModules
-This synchronous method scans `schemata` and calls `schema.src.load ()` wherever available (thus, loading schema content from module files). At the end, the `'objects-created'` event is emitted.
 
 ### objects
 This synchronous generator provides the sequence conaining all [DbObject](DbObject)s in all schemas of the model.
