@@ -93,7 +93,7 @@ Most user interfaces (especially, Web ones) contain scrollable roasters with mul
 
 In this situation, the SQL query is better generated based on the totality of search terms: at least the `WHERE` clause, but quite often the `FROM` part too. Moreover, to display page counters, a secondary `SELECT COUNT(*)` is needed, and it allows specific optimization (like omitting some `LEFT JOIN`s).
 
-To facilitate the code generation is most such cases, you can use [this.db.model.createQuery ()](https://github.com/do-/node-doix-db/wiki/DbModel#createquery) method transforming a set of filters into a [SQL generator object](https://github.com/do-/node-doix-db/wiki/DbQuery) ready to be used with [this.db.getArray ()](https://github.com/do-/node-doix-db/wiki/DbClient#getarray-q-p-options) directly, but still open for additional tweaking.
+To facilitate the code generation is most such cases, you can use [this.db.model.createQuery ()](https://github.com/do-/node-doix-db/wiki/DbModel#createquery) method transforming a set of filters into a [SQL generator object](https://github.com/do-/node-doix-db/wiki/DbQuery) ready to be used with [this.db.getArray ()](https://github.com/do-/node-doix-db/wiki/DbClient#getarray-q-p-options) directly, yet still open for additional tweaking.
 
 But what is the right structure for that _set of filters_ mentioned above? Surprisingly, no common standard for this is in sight. Every DHTML AJAX library featuring some data grid seems to invent its own one: the same thing once expressed as `filter: ['label', 'startswith', 'admin']`, looks like `search: [{field: 'label', operator: 'begins', value: 'admin'}]` elsewhere and so on.
 
