@@ -61,26 +61,29 @@ Any model contains the default schema which `name` is `null`. The completely mis
 
 
 # Methods
-## addSchema
-For a given `src` element (see above), creates a new [DbSchema](DbSchema) and stores it into `this.schemata`.
+## User API
 
-## assignData
+### assignData
 For a given `record` Object and an Array of [DbTable](DbTable) names, copies the `.data` property from each of them to `record` under the corresponding name. Returns the modified `record`.
 
-## createQuery
+### createQuery
 This synchronous method takes no parameters and returns a new instance of [DbQuery](https://github.com/do-/node-doix-db/wiki/DbQuery#constructor) for the underlying database.
 
-## getSchema
-For a given `name`, returns the corresponding [DbSchema](DbSchema).
-
-## find
+### find
 For a given `name` in the `defaultSchema` or `${schemaName}.${objectName}`, returns the corresponding [DbObject](DbObject) or `undefined` unless it exists.
 
-## loadModules
+### loadModules
 This synchronous method scans `schemata` and calls `schema.src.load ()` wherever available (thus, loading schema content from module files). At the end, the `'objects-created'` event is emitted.
 
-## objects
+### objects
 This synchronous generator provides the sequence conaining all [DbObject](DbObject)s in all schemas of the model.
 
-## resolveReferences
+## Internal
+### addSchema
+For a given `src` element (see above), creates a new [DbSchema](DbSchema) and stores it into `this.schemata`.
+
+### getSchema
+For a given `name`, returns the corresponding [DbSchema](DbSchema).
+
+### resolveReferences
 This synchronous method scans `this.map` for [DbRelation](DbRelation) instances and completes initialization of [DbReference](DbReference)s of their `columns` by setting `targetRelation` / `targetColumnName` / `targetColumn` and copying `targetColumn.type` to the cost column type.
