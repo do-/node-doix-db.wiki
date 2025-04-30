@@ -62,7 +62,7 @@ To this end, `doix-db` offers [`DbModel`](https://github.com/do-/node-doix-db/wi
 
 A [`DbModel`](https://github.com/do-/node-doix-db/wiki/DbModel) instance can be passed to a [`DbPool`](https://github.com/do-/node-doix-db/wiki/DbPool) constructor. In this case, each related [`DbClient`](https://github.com/do-/node-doix-db/wiki/DbClient), say `this.db`, receives the corresponding `this.db.model`, which makes metadata available to use in API calls described further.
 
-## Data Modification
+## ORM Style Data Modification
 
 [insert](https://github.com/do-/node-doix-db/wiki/DbClient#insert-tablename-records-options), [update](https://github.com/do-/node-doix-db/wiki/DbClient#update-tablename-record-options) and [upsert](https://github.com/do-/node-doix-db-postgresql/wiki/DbClientPg#upsert-tablename-record-options) represent simplest use cases for implicit use of [`DbModel`](https://github.com/do-/node-doix-db/wiki/DbModel):
 
@@ -82,9 +82,11 @@ await this.db.upsert (
    ]}
 )
 ```
+You just put a plain object in the needed table. Naturally, field names must match. Extra fields missing from the data model are silently ignored.
+
 Although not recommended for mission critical high load operations, this technique can save a lot of time while prototyping simple CRUD functionality.
 
-## Dynamic Queries
+## Dynamic Search Queries
 
 Most user interfaces (especially, Web ones) contain scrollable roasters with multiple search filters. Commonly, most of such filters are unset by default, and empty values must be ignored. 
 
