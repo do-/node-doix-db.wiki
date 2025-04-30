@@ -62,7 +62,8 @@ To this end, `doix-db` offers [`DbModel`](https://github.com/do-/node-doix-db/wi
 
 A [`DbModel`](https://github.com/do-/node-doix-db/wiki/DbModel) instance can be passed to a [`DbPool`](https://github.com/do-/node-doix-db/wiki/DbPool) constructor. In this case, each related [`DbClient`](https://github.com/do-/node-doix-db/wiki/DbClient), say `this.db`, receives the corresponding `this.db.model`, which makes metadata available to use in API calls described further.
 
-## ORM Style Data Modification
+## NOSQL: Not Only SQL
+### ORM Style Data Modification
 
 [insert](https://github.com/do-/node-doix-db/wiki/DbClient#insert-tablename-records-options), [update](https://github.com/do-/node-doix-db/wiki/DbClient#update-tablename-record-options) and [upsert](https://github.com/do-/node-doix-db-postgresql/wiki/DbClientPg#upsert-tablename-record-options) represent simplest use cases for implicit use of [`DbModel`](https://github.com/do-/node-doix-db/wiki/DbModel):
 
@@ -86,7 +87,7 @@ You just put a plain object in the needed table. Naturally, field names must mat
 
 Although not recommended for mission critical high load operations, this technique can save a lot of time while prototyping simple CRUD functionality.
 
-## Dynamic Search Queries
+### Dynamic Search Queries
 
 Most user interfaces (especially, Web ones) contain scrollable roasters with multiple search filters. Commonly, most of such filters are unset by default, and empty values must be ignored. 
 
@@ -96,7 +97,7 @@ To facilitate the code generation is most such cases, you can use [this.db.model
 
 But what is the right structure for that _set of filters_ mentioned above? Surprisingly, no common standard for this is in sight. Every DHTML AJAX library featuring some data grid seems to invent its own one: the same thing once expressed as `filter: ['label', 'startswith', 'admin']`, looks like `search: [{field: 'label', operator: 'begins', value: 'admin'}]` elsewhere and so on.
 
-They are all pretty similar though, all those micro languages. No problem to translate from one to another, more versatile one (the `doix-db` one, that is). Two such translators are available: [for DevExtreme](https://github.com/do-/node-doix-devextreme) and [for w2ui](https://github.com/do-/node-doix-w2ui) frameworks. 
+They are all pretty similar though, all those micro languages. No problem to translate from one to another, more versatile one (the `doix-db` one, that is). Two translators of this kind are available: [for DevExtreme](https://github.com/do-/node-doix-devextreme) and [for w2ui](https://github.com/do-/node-doix-w2ui) frameworks. More can be cloned easily.
 
 # Reference
 * [DbLang](DbLang)
