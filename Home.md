@@ -10,7 +10,7 @@ Basically, this is the common [RDB](https://en.wikipedia.org/wiki/Relational_dat
 
 Aside from processing given statements, it features some SQL generation capabilities.
 
-# Connection & Basic Usage
+# Connection & Basic Operation
 
 For an [Application](https://github.com/do-/node-doix/wiki/Application) to operate on a database, you have to register therein the properly configured vendor specific [`DbPool`](https://github.com/do-/node-doix-db/wiki/DbPool):
 
@@ -54,7 +54,7 @@ In result sets, the primitive types mapping depends on the specific driver, but,
 
 Like every process in `doix`, each SQL statement execution is transparently [logged](https://github.com/do-/node-doix/wiki#logging), with references to the containing [`job`](https://github.com/do-/node-doix/wiki/Job).
 
-# Model Based SQL Generation
+# Using a Database Model
 
 Far from embracing the [MDA](https://en.wikipedia.org/wiki/Model-driven_architecture) approach in its totality, `doix-db` is developed keeping in mind that an application must be aware of, and effectively use meta information about data structures in operates on. Even more, a well designed application must keep the image of the _required_ structure of its database and should be able to compare it to the actual one, maybe outdated, and to _upgrade_ it according to requirements: primarily, with automatic migrations during deployments.
 
