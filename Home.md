@@ -94,13 +94,15 @@ In this situation, the SQL query is better generated based on the totality of se
 
 To facilitate the code generation is most such cases, you can use [this.db.model.createQuery ()](https://github.com/do-/node-doix-db/wiki/DbModel#createquery) method transforming a set of filters into a [SQL generator object](https://github.com/do-/node-doix-db/wiki/DbQuery) ready to be used with [this.db.getArray ()](https://github.com/do-/node-doix-db/wiki/DbClient#getarray-q-p-options) directly, but still open for additional tweaking.
 
-But what is the right structure for that _set of filters_ mentioned above? Surprisingly, no common standard for this is in sight. Every DHTML AJAX library featuring some data grid seems to use its own: for the same thing, one generates `filter: ['label', 'startswith', 'admin']`, another: `search: [{field: 'label', operator: 'begins', value: 'admin'}]` and so on.
+But what is the right structure for that _set of filters_ mentioned above? Surprisingly, no common standard for this is in sight. Every DHTML AJAX library featuring some data grid seems to invent its own one: the same thing once expressed as `filter: ['label', 'startswith', 'admin']`, looks like `search: [{field: 'label', operator: 'begins', value: 'admin'}]` elsewhere and so on.
+
+They are all pretty similar though, all those micro languages. No problem to translate from one to another, more versatile one (the `doix-db` one, that is). Two such translators are available: [for DevExtreme](https://github.com/do-/node-doix-devextreme) and [for w2ui](https://github.com/do-/node-doix-w2ui) frameworks. 
 
 # Reference
 * [DbLang](DbLang)
 * [DbPool](DbPool)
   * [DbClient](DbClient)
-    * [DbCall](DbCall)
+translate     * [DbCall](DbCall)
 * [DbModel](DbModel)
   * [DbSchema](DbSchema)
     * [DbObject](DbObject)
