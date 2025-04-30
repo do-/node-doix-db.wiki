@@ -60,7 +60,7 @@ Far from embracing the [MDA](https://en.wikipedia.org/wiki/Model-driven_architec
 
 To this end, `doix-db` offers [`DbModel`](https://github.com/do-/node-doix-db/wiki/DbModel): the class implementing a metainformation store loadable from [modules](https://nodejs.org/api/modules.html), along with [`Application`](https://github.com/do-/node-doix/wiki/Application)'s ones. Each of these modules describes a [table](https://github.com/do-/node-doix-db/wiki/DbTable), [sql view](https://github.com/do-/node-doix-db/wiki/DbView) or another database object.
 
-A [`DbModel`](https://github.com/do-/node-doix-db/wiki/DbModel) instance can be passed to a [`DbPool`](https://github.com/do-/node-doix-db/wiki/DbPool) constructor. In this case, each related [`DbClient`](https://github.com/do-/node-doix-db/wiki/DbClient), say `this.db`, receives the corresponding `this.db.model`, which makes metadata available to use in API calls described further.
+A [`DbModel`](https://github.com/do-/node-doix-db/wiki/DbModel) instance can be passed to a [`DbPool`](https://github.com/do-/node-doix-db/wiki/DbPool) constructor. In this case, each related [`DbClient`](https://github.com/do-/node-doix-db/wiki/DbClient), say `this.db`, gets the corresponding `this.db.model` injected therein, which makes metadata available to use in API calls described further.
 
 ## NOSQL: Not Only SQL
 ### ORM Style Data Modification
