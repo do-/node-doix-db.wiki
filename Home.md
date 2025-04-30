@@ -94,7 +94,7 @@ In this situation, the SQL query is better generated based on the totality of se
 
 To facilitate the code generation is most such cases, you can use [this.db.model.createQuery ()](https://github.com/do-/node-doix-db/wiki/DbModel#createquery) method transforming a set of filters into a [SQL generator object](https://github.com/do-/node-doix-db/wiki/DbQuery) ready to be used with [this.db.getArray ()](https://github.com/do-/node-doix-db/wiki/DbClient#getarray-q-p-options) directly, but still open for additional tweaking.
 
-But what is the right structure for that _set of filters_ mentioned above? Surprisingly, no common standard for this is in sight. Each DHTML AJAX library featuring some data grid seems to use its own one.
+But what is the right structure for that _set of filters_ mentioned above? Surprisingly, no common standard for this is in sight. Every DHTML AJAX library featuring some data grid seems to use its own: for the same thing, one generates `filter: ['label', 'startswith', 'admin']`, another: `search: [{field: 'label', operator: 'begins', value: 'admin'}]` and so on.
 
 # Reference
 * [DbLang](DbLang)
