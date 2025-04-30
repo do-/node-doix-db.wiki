@@ -90,9 +90,9 @@ Although not recommended for mission critical high load operations, this techniq
 
 Most user interfaces (especially, Web ones) contain scrollable roasters with multiple search filters. Commonly, most of such filters are unset by default, and empty values must be ignored. 
 
-In this situation, for the optimum SQL query, not only parameters values, but at least the `WHERE` clause should be generated based on the totality of search terms to satisfy.
+In this situation, the SQL query is better generated based on the totality of search terms: at least the `WHERE` clause, but quite often the `FROM` part too. Moreover, to display page counters, a secondary `SELECT COUNT(*)` is needed, and it allows specific optimization (like omitting some `LEFT JOIN`s).
 
-To facilitate such code generation is most cases, you can use [this.db.model.createQuery ()](https://github.com/do-/node-doix-db/wiki/DbModel#createquery) method transforming a minimalistic NoSQL query like object into a [SQL generator object](https://github.com/do-/node-doix-db/wiki/DbQuery) ready to be used with [this.db.getArray ()](https://github.com/do-/node-doix-db/wiki/DbClient#getarray-q-p-options) directly, but still open for additional tweaking.
+To facilitate the code generation is most such cases, you can use [this.db.model.createQuery ()](https://github.com/do-/node-doix-db/wiki/DbModel#createquery) method transforming a set of filters into a [SQL generator object](https://github.com/do-/node-doix-db/wiki/DbQuery) ready to be used with [this.db.getArray ()](https://github.com/do-/node-doix-db/wiki/DbClient#getarray-q-p-options) directly, but still open for additional tweaking.
 
 # Reference
 * [DbLang](DbLang)
