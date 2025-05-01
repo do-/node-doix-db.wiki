@@ -113,7 +113,10 @@ It may look similar to some other frameworks functionality, namely [Sequelize](h
 [insert](https://github.com/do-/node-doix-db/wiki/DbClient#insert-tablename-records-options), [update](https://github.com/do-/node-doix-db/wiki/DbClient#update-tablename-record-options) and [upsert](https://github.com/do-/node-doix-db-postgresql/wiki/DbClientPg#upsert-tablename-record-options) represent simple use cases for implicit use of [`DbModel`](https://github.com/do-/node-doix-db/wiki/DbModel):
 
 ```js
-await this.db.insert ('log', {id: 1, message: 'Test', level: 1})
+await this.db.insert ('log', {id: 1, message: 'Test', level: 1}, {
+// onlyIfMissing: true // ON CONFLICT DO NOTHING, PostgreSQL only
+// result: 'record'    // what to return, PostgreSQL too
+})
 await this.db.update ('log', {id: 1, message: 'The test'})
 await this.db.upsert (
   'user_options', 
