@@ -136,6 +136,7 @@ and [object streams](https://nodejs.org/api/stream.html#object-mode):
 const objectStream = await this.db.getStream (`SELECT * FROM vw_sales_to_archive`)
 await this.dbArchive.insert ('sales', objectStream)
 ```
+For maximal performance, native database streams are used whenever possible.
 
 ### Dynamic Search Queries
 
