@@ -167,12 +167,19 @@ The aforementioned [Sequelize](https://sequelize.org/docs/v6/other-topics/migrat
 
 `doix-db` takes a completely different approach to the same problem.
 
-```
+```js
 const plan = this.db.createMigrationPlan ()
+
+// plan.on (..., ...)                // ...set custom event handlers
+
 await plan.loadStructure ()          // read the actual INFORMATION_SCHEMA
-                                     // ...adjust something
+
+                                     // ...adjust something, application wise
+
 plan.inspectStructure ()             // compare with this.db.model
+
                                      // ...adjust something more
+
 await this.db.doAll (plan.genDDL ()) // execute (or maybe just record plan.genDDL ())
 ```
 
