@@ -68,9 +68,15 @@ Each database object, such as a [table](https://github.com/do-/node-doix-db/wiki
 
 ```js
 const {DbModel} = require ('doix-db')
+
+// simple case:
+new DbModel ({db, src: [{root: `/path/to/the/model`}]}).loadModules ()
+
+// advanced usage:
 {
-  const dbModel = new DbModel ({db, src: [{root: `/path/to/the/model`}]})
-//  dbModel.prependListener ('objects-created', function () {/*...*/})
+  const dbModel = new DbModel ({dbArchive, src: [{root: `/path/to/the/model`}]})
+//  dbModel.on ('objects-created', function () {/*...*/}) // after resolveReferences ()
+//  dbModel.prependListener ('objects-created', function () {/*...*/}) // before
   dbModel.loadModules ()
 }
 ```
