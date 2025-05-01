@@ -68,10 +68,12 @@ Each database object, such as a [table](https://github.com/do-/node-doix-db/wiki
 
 ```js
 const {DbModel} = require ('doix-db')
-new DbModel ({db, src: [{root: `/path/to/the/model`}]}).loadModules ()
+{
+  const dbModel = new DbModel ({db, src: [{root: `/path/to/the/model`}]})
+//  dbModel.prependListener ('objects-created', function () {/*...*/})
+  dbModel.loadModules ()
+}
 ```
-
-(The `loadModules ()` call is separated from the constructor to allow setting custom event handlers.)
 
 Now, each [`DbClient`](https://github.com/do-/node-doix-db/wiki/DbClient) acquired from this pool, say `this.db`, will have the corresponding `this.db.model` injected therein.
 
