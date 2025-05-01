@@ -84,10 +84,11 @@ new DbModel ({db, src: [{root: `/path/to/the/model`}]}).loadModules ()
 Now both pools, and each [`DbClient`](https://github.com/do-/node-doix-db/wiki/DbClient) acquired, will have corresponding [`.model`](https://github.com/do-/node-doix-db/wiki/DbModel) properties injected therein. You can use it directly:
 
 ```js
-const allTables = [];
-for (const o of this.db.objects)
-  if (o instanceof DbTable)
-    allTables.push (o.qName)
+const {length} = this.db.find ('genders').data // mandatory fixed content
+this.logger.log (meaasge: `There are ${length} genders`)
+
+const allTables = []; for (const o of this.db.objects) 
+  if (o instanceof DbTable) allTables.push (o.qName)
 await db.do (`TRUNCATE ${allTables}`)
 ```
 
