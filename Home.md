@@ -100,7 +100,7 @@ More advanced API is covered below.
 
 ## NOSQL: Not Only SQL
 ### Document Oriented API
-Given a table name and primary key values, you can fetch the single record without writing SQL:
+Given a table name and primary key value(s), you can fetch the single record without writing SQL:
 
 ```js
 const user = await this.db.getObject ('users', [id]
@@ -108,7 +108,7 @@ const user = await this.db.getObject ('users', [id]
 )
 ```
 
-Here, let's underline that `doix-db` <u>is not an</u> [ORM](https://en.wikipedia.org/wiki/Object%E2%80%93relational_mapping) framework. Specifically, the methods above store individual records just in the mentioned tables.
+It may look similar to some other frameworks functionality, namely [Sequelize](https://sequelize.org/docs/v6/core-concepts/model-querying-finders/#findbypk), but let's underline that `doix-db` <u>is by no means an</u> [ORM](https://en.wikipedia.org/wiki/Object%E2%80%93relational_mapping) framework. In this section, records are represented by plain objects, not strictly typed ones. No such ORMish things here as _eager/lazy loading_, _detached state_ etc.
 
 [insert](https://github.com/do-/node-doix-db/wiki/DbClient#insert-tablename-records-options), [update](https://github.com/do-/node-doix-db/wiki/DbClient#update-tablename-record-options) and [upsert](https://github.com/do-/node-doix-db-postgresql/wiki/DbClientPg#upsert-tablename-record-options) represent simple use cases for implicit use of [`DbModel`](https://github.com/do-/node-doix-db/wiki/DbModel):
 
