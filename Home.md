@@ -55,6 +55,9 @@ In result sets, the primitive types mapping depends on the specific driver, but,
 * fixed precision numbers (`DECIMAL` etc.) are returned as [`String`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)s, never by [`Number`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number)s to avoid rounding errors;
 * dates are represented by [ISO](https://en.wikipedia.org/wiki/ISO_8601) strings, never by [`Date`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date)s, because of time zone related issues.
 
+For bound parameters, contrarily, `doix-db` accepts nearly everything and do the best to map it properly in an intuitive way. It's recommended however to 
+provide all values but safe integers in the string form.
+
 Like every process in `doix`, each SQL statement execution is transparently [logged](https://github.com/do-/node-doix/wiki#logging), with references to the containing [`job`](https://github.com/do-/node-doix/wiki/Job).
 
 # Using a Database Model
@@ -116,7 +119,7 @@ await this.db.upsert (
    ]}
 )
 ```
-You just put a plain object in the needed table. Naturally, field names must match. Extra fields missing from the data model are silently ignored.
+You just put a plain object in the needed table. Naturally, field names must match. Extra properties unknown to the data model are silently ignored.
 
 Although not recommended for mission critical high load operations, this technique can save a lot of time while prototyping simple CRUD functionality.
 
