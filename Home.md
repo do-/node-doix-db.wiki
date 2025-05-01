@@ -165,6 +165,17 @@ They are all pretty similar though, those micro languages. No problem to transla
 
 The aforementioned [Sequelize](https://sequelize.org/docs/v6/other-topics/migrations/#running-migrations) and [Knex.js](https://knexjs.org/guide/migrations.html) both offer tools to automate database migrations, very similar to ones implemented by [Liquibase](https://www.npmjs.com/package/liquibase) and [flyway](https://www.npmjs.com/package/node-flywaydb) both ported from the Java universe. In all those cases, developers code migration steps in an imperative manner, and the framework assembles those fragments in a sequence based on initial and final version numbers.
 
+`doix-db` takes a completely different approach to the same problem.
+
+```
+const plan = this.db.createMigrationPlan ()
+await plan.loadStructure ()          // read the actual INFORMATION_SCHEMA
+                                     // ...adjust something
+plan.inspectStructure ()             // compare with this.db.model
+                                     // ...adjust something more
+await this.db.doAll (plan.genDDL ()) // execute (or maybe just record plan.genDDL ())
+```
+
 # Reference
 * [DbLang](DbLang)
 * [DbPool](DbPool)
