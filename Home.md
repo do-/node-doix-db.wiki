@@ -84,7 +84,7 @@ new DbModel ({db, src: [{root: `/path/to/the/model`}]}).loadModules ()
 Now both pools, and each [`DbClient`](https://github.com/do-/node-doix-db/wiki/DbClient) acquired, will have corresponding [`.model`](https://github.com/do-/node-doix-db/wiki/DbModel) properties injected therein. You can use it directly:
 
 ```js
-const {data: {length}} = this.db.model.find ('dim.gender')  // known table, mandatory fixed content
+const {data: {length}} = this.db.model.find ('dim.gender')   // known table, mandatory fixed content
 this.logger.log ({message: `We suppose there are ${length} genders`})
 
 const tmpTables = []; for (const o of this.db.model.objects) // iterate over schemata
@@ -93,6 +93,7 @@ const tmpTables = []; for (const o of this.db.model.objects) // iterate over sch
 if (tmpTables.length !== 0)
   await db.do (`TRUNCATE ${tmpTables}`)
 ```
+More advanced API is covered below.
 
 ## NOSQL: Not Only SQL
 ### ORM Style Data Modification
