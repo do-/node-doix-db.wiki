@@ -71,11 +71,11 @@ const {DbModel} = require ('doix-db')
 new DbModel ({db, src: [{root: `/path/to/the/model`}]}).loadModules ()
 ```
 
+(The `loadModules ()` call is separated from the constructor to allow setting custom event handlers.)
+
 Now, each [`DbClient`](https://github.com/do-/node-doix-db/wiki/DbClient) acquired from this pool, say `this.db`, will have the corresponding `this.db.model` injected therein.
 
 In this case, each related [`DbClient`](https://github.com/do-/node-doix-db/wiki/DbClient), say `this.db`, gets the corresponding `this.db.model` injected therein, which makes metadata available to use in API calls described further.
-
-
 
 ## NOSQL: Not Only SQL
 ### ORM Style Data Modification
