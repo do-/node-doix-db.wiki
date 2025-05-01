@@ -139,8 +139,8 @@ const q = this.db.model.createQuery (
   {order: 'created', limit: 50, offset: 0}
 )
 const 
-  selection = await this.db.getArray (q), 
-  count = selection [Symbol.for ('count')]
+  range = await this.db.getArray (q),      // LIMIT / OFFSET applied
+  count = selection [Symbol.for ('count')] // extra COUNT(*) result
 ```
 
 But what is the right structure for that _set of filters_ mentioned above? Surprisingly, no common standard for this is in sight. Every DHTML AJAX library featuring some advanced data grid seems to invent its own one: the same thing once expressed as `filter: ['label', 'startswith', 'admin']`, looks like `search: [{field: 'label', operator: 'begins', value: 'admin'}]` elsewhere and so on.
