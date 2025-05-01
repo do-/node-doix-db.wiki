@@ -183,7 +183,7 @@ plan.inspectStructure ()             // compare with this.db.model
 await this.db.doAll (plan.genDDL ()) // execute (or maybe just record plan.genDDL ())
 ```
 
-In essence, `DbMigrationPlan` vs. Liquibase like tools is [closed loop vs. open loop](https://en.wikipedia.org/w/index.php?title=Control_loop&oldid=1281798171#Open-loop_and_closed-loop) control.
+So, in essence, `doix-db`'s `DbMigrationPlan` vs. Liquibase like tools is [closed loop vs. open loop](https://en.wikipedia.org/w/index.php?title=Control_loop&oldid=1281798171#Open-loop_and_closed-loop) control.
 
 # Reference
 * [DbLang](DbLang)
