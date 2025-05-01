@@ -84,7 +84,7 @@ new DbModel ({db, src: [{root: `/path/to/the/model`}]}).loadModules ()
 }
 ```
 
-Now both pools, and each [`DbClient`](https://github.com/do-/node-doix-db/wiki/DbClient) acquired, will have corresponding [`.model`](https://github.com/do-/node-doix-db/wiki/DbModel) properties injected therein. You can use it directly:
+Now both pools, and each [`DbClient`](https://github.com/do-/node-doix-db/wiki/DbClient) acquired, will have corresponding [`.model`](https://github.com/do-/node-doix-db/wiki/DbModel) properties injected therein. For simple tasks, you can use them like this:
 
 ```js
 const {data: {length}} = this.db.model.find ('dim.gender')   // known table, mandatory fixed content
@@ -99,9 +99,9 @@ if (tmpTables.length !== 0)
 More advanced API is covered below.
 
 ## NOSQL: Not Only SQL
-### ORM Style Data Modification
+### Storing Records
 
-[insert](https://github.com/do-/node-doix-db/wiki/DbClient#insert-tablename-records-options), [update](https://github.com/do-/node-doix-db/wiki/DbClient#update-tablename-record-options) and [upsert](https://github.com/do-/node-doix-db-postgresql/wiki/DbClientPg#upsert-tablename-record-options) represent simplest use cases for implicit use of [`DbModel`](https://github.com/do-/node-doix-db/wiki/DbModel):
+[insert](https://github.com/do-/node-doix-db/wiki/DbClient#insert-tablename-records-options), [update](https://github.com/do-/node-doix-db/wiki/DbClient#update-tablename-record-options) and [upsert](https://github.com/do-/node-doix-db-postgresql/wiki/DbClientPg#upsert-tablename-record-options) represent simple use cases for implicit use of [`DbModel`](https://github.com/do-/node-doix-db/wiki/DbModel):
 
 ```js
 await this.db.insert ('log', {id: 1, message: 'Test', level: 1})
@@ -119,9 +119,9 @@ await this.db.upsert (
    ]}
 )
 ```
-You just put a plain object in the needed table. Naturally, field names must match. Extra properties unknown to the data model are silently ignored.
+You just put a plain object in the needed table. Naturally, field names must match. Extra properties unknown to the data model are silently ignored. Although not recommended for mission critical high load operations, this technique can save a lot of time while prototyping simple CRUD functionality.
 
-Although not recommended for mission critical high load operations, this technique can save a lot of time while prototyping simple CRUD functionality.
+Here, let's underline that <u>`doix-db` is not an [ORM](https://en.wikipedia.org/wiki/Object%E2%80%93relational_mapping)</u> framework. Specifically, the methods above store individual records just in the mentioned tables.
 
 ### Dynamic Search Queries
 
