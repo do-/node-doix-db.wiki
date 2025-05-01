@@ -161,6 +161,10 @@ But what is the right structure for that _set of filters_ mentioned above? Surpr
 
 They are all pretty similar though, those micro languages. No problem to translate from one to another, more versatile one (the `doix-db` one, that is). Two translators of this kind are available: [for DevExtreme](https://github.com/do-/node-doix-devextreme) and [for w2ui](https://github.com/do-/node-doix-w2ui) frameworks. More can be cloned easily.
 
+## Migrations
+
+The aforementioned [Sequelize](https://sequelize.org/docs/v6/other-topics/migrations/#running-migrations) and [Knex.js](https://knexjs.org/guide/migrations.html) both offer tools to automate database migrations, very similar to ones implemented by [Liquibase](https://www.npmjs.com/package/liquibase) and [flyway](https://www.npmjs.com/package/node-flywaydb) both ported from Java universe.
+
 # Reference
 * [DbLang](DbLang)
 * [DbPool](DbPool)
