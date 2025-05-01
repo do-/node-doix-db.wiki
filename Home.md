@@ -100,7 +100,7 @@ More advanced API is covered below.
 
 ## NOSQL: Not Only SQL
 ### Document Oriented API
-Given a table name and primary key value(s), you can fetch the single record without writing SQL:
+Given a table name and its primary key value(s), you can fetch the single record without coding SQL:
 
 ```js
 const user = await this.db.getObject ('users', [id]
@@ -110,7 +110,7 @@ const user = await this.db.getObject ('users', [id]
 
 It may look similar to some other frameworks functionality, namely [Sequelize](https://sequelize.org/docs/v6/core-concepts/model-querying-finders/#findbypk), but let's underline that `doix-db` <u>is by no means an</u> [ORM](https://en.wikipedia.org/wiki/Object%E2%80%93relational_mapping) framework. In this section, records are represented by plain objects, not strictly typed ones. No such ORMish things here as _eager/lazy loading_, _detached state_ etc.
 
-[insert](https://github.com/do-/node-doix-db/wiki/DbClient#insert-tablename-records-options), [update](https://github.com/do-/node-doix-db/wiki/DbClient#update-tablename-record-options) and [upsert](https://github.com/do-/node-doix-db-postgresql/wiki/DbClientPg#upsert-tablename-record-options) represent simple use cases for implicit use of [`DbModel`](https://github.com/do-/node-doix-db/wiki/DbModel):
+To save a given record in a given table, [insert](https://github.com/do-/node-doix-db/wiki/DbClient#insert-tablename-records-options), [update](https://github.com/do-/node-doix-db/wiki/DbClient#update-tablename-record-options) and [upsert](https://github.com/do-/node-doix-db-postgresql/wiki/DbClientPg#upsert-tablename-record-options) are available:
 
 ```js
 await this.db.insert ('log', {id: 1, message: 'Test', level: 1}, {
@@ -118,20 +118,11 @@ await this.db.insert ('log', {id: 1, message: 'Test', level: 1}, {
 // result: 'record'    // what to return, PostgreSQL too
 })
 await this.db.update ('log', {id: 1, message: 'The test'})
-await this.db.upsert (
-  'user_options', 
-   {
-     id_user: 1, 
-     id_option: 10, 
-     value: true,
-   }, 
-   {key: [
-     'id_user', 
-     'id_option',
-   ]}
-)
+await this.db.upsert ('user_options', {id_user: 1, id_option: 10, value: true}, {
+//  key: ['id_user', 'id_option'] // if differs from the primary key
+})
 ```
-You just put a plain object in the needed table. Naturally, field names must match. Extra properties unknown to the data model are silently ignored. Although not recommended for mission critical high load operations, this technique can save a lot of time while prototyping simple CRUD functionality.
+Naturally, field names must match. Extra properties unknown to the data model are silently ignored. Although not recommended for mission critical high load operations, this technique can save a lot of time while prototyping a simple CRUD functionality.
 
 ### Dynamic Search Queries
 
