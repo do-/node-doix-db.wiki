@@ -121,7 +121,7 @@ await this.db.upsert (
 ```
 You just put a plain object in the needed table. Naturally, field names must match. Extra properties unknown to the data model are silently ignored. Although not recommended for mission critical high load operations, this technique can save a lot of time while prototyping simple CRUD functionality.
 
-Here, let's underline that <u>`doix-db` is not an [ORM](https://en.wikipedia.org/wiki/Object%E2%80%93relational_mapping)</u> framework. Specifically, the methods above store individual records just in the mentioned tables.
+Here, let's underline that `doix-db` <u>is not an</u> [ORM](https://en.wikipedia.org/wiki/Object%E2%80%93relational_mapping) framework. Specifically, the methods above store individual records just in the mentioned tables.
 
 ### Dynamic Search Queries
 
