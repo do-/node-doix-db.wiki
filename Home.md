@@ -174,11 +174,11 @@ const plan = this.db.createMigrationPlan ()
 
 await plan.loadStructure ()          // read the actual INFORMATION_SCHEMA
 
-                                     // ...adjust something, application wise
+                                     // ...adjust something, based on plan.asIs
 
 plan.inspectStructure ()             // compare with this.db.model
 
-                                     // ...adjust something more
+                                     // ...adjust something more, based on plan.toDo
 
 await this.db.doAll (plan.genDDL ()) // execute (or maybe just record plan.genDDL ())
 ```
