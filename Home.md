@@ -18,10 +18,13 @@ For an [Application](https://github.com/do-/node-doix/wiki/Application) to opera
 const {DbPoolPg} = require ('doix-db-postgresql')
 // const {DbPoolCh} = require ('doix-db-clickhouse')
 
+   const db        = new DbPoolPg (conf.db)
+// const dbArchive = new DbPoolCh (conf.dbArchive)
+
 ///...
       pools: {
-        db        : new DbPoolPg (conf.db),       
-//      dbArchive : new DbPoolCh (conf.dbArchive),
+        db,       
+//      dbArchive,
       },
 ///...
 ```
@@ -63,17 +66,11 @@ To this end, `doix-db` offers [`DbModel`](https://github.com/do-/node-doix-db/wi
 A [`DbModel`](https://github.com/do-/node-doix-db/wiki/DbModel) instance can be passed to a [`DbPool`](https://github.com/do-/node-doix-db/wiki/DbPool) constructor. In this case, each related [`DbClient`](https://github.com/do-/node-doix-db/wiki/DbClient), say `this.db`, gets the corresponding `this.db.model` injected therein, which makes metadata available to use in API calls described further.
 
 ## Setting Up
+Each database object, such as a [table](https://github.com/do-/node-doix-db/wiki/DbTable), [sql view](https://github.com/do-/node-doix-db/wiki/DbView) and so on, is described by a [module](https://nodejs.org/api/modules.html). Suppose you have all necessary modules in the directory `/path/to/model`. To make use of this information, you have to associate it with the corresponding pool on application start (here, we suppose the `db` variable is defined in the example above):
 
 ```js
 const {DbModel} = require ('doix-db')
-const db = new DbPoolPg (conf.db)
-new  DbModel ({
-  db,
-  src: [{
-    root: [__dirname], 
-    filter: (_, arr) => arr.at (-1) === 'Model'
-  }],
-}).loadModules ()
+new DbModel ({db, src: [{root: `/path/to/model`}]}).loadModules ()
 ```
 
 ## NOSQL: Not Only SQL
