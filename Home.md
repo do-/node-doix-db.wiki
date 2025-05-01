@@ -170,15 +170,15 @@ The aforementioned [Sequelize](https://sequelize.org/docs/v6/other-topics/migrat
 ```js
 const plan = this.db.createMigrationPlan ()
 
-// plan.on (..., ...)                // ...set custom event handlers
+  // plan.on (..., ...)              // ...set custom event handlers
 
 await plan.loadStructure ()          // read the actual INFORMATION_SCHEMA
 
-                                     // ...adjust something, based on plan.asIs
+  // ...adjust something, based on plan.asIs
 
 plan.inspectStructure ()             // compare with this.db.model
 
-                                     // ...adjust something more, based on plan.toDo
+  // ...adjust something more, based on plan.toDo
 
 await this.db.doAll (plan.genDDL ()) // execute (or maybe just record plan.genDDL ())
 ```
