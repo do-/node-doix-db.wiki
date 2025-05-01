@@ -124,6 +124,19 @@ await this.db.upsert ('user_options', {id_user: 1, id_option: 10, value: true}, 
 ```
 Naturally, field names must match. Extra properties unknown to the data model are silently ignored. Although not recommended for mission critical high load operations, this technique can save a lot of time while prototyping a simple CRUD functionality.
 
+For developer's convenience, the umbrella `insert` method, aside from processing single records, features the mass loading. It accepts arrays:
+```js
+await this.db.insert ('log', [
+  {id: 2, message: 'Two'},
+  {id: 3, message: 'Three'},
+])
+```
+and [object streams](https://nodejs.org/api/stream.html#object-mode):
+```js
+const objectStream = await this.db.getStream (`SELECT * FROM vw_sales_to_archive`)
+await this.dbArchive.insert ('sales', objectStream)
+```
+
 ### Dynamic Search Queries
 
 Most user interfaces (especially, Web ones) contain scrollable roasters with multiple search fields. Commonly, most of filters are unset by default, and empty values must be ignored. 
