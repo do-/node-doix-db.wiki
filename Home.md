@@ -185,6 +185,23 @@ await this.db.doAll (plan.genDDL ()) // execute (or maybe just record plan.genDD
 
 So, in essence, `doix-db`'s `DbMigrationPlan` vs. Liquibase like tools is [closed loop vs. open loop](https://en.wikipedia.org/w/index.php?title=Control_loop&oldid=1281798171#Open-loop_and_closed-loop) control.
 
+## Ensure Fixed Data
+
+It's quite a common case to have several relational tables only filled up with few known records. These are dictionaries of values like system roles, document status etc. They need to be kept in the database to be available for `JOIN`s, but in fact are application constants.
+
+In `doix-db`, such fixed content is normally added to [table definitions](https://github.com/do-/node-doix-db/wiki/DbTable)
+
+```js
+...
+    data: [
+        {id: 1, name: 'admin'},
+        {id: 2, name: 'user'},
+    ],
+...
+```
+what guarantees it to be present in the table (via [`DbMigrationPlan`](https://github.com/do-/node-doix-db/wiki/DbMigrationPlan)) and makes it visible to the application code.
+
+
 # Reference
 * [DbLang](DbLang)
 * [DbPool](DbPool)
