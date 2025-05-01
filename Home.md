@@ -64,7 +64,7 @@ Far from embracing the [MDA](https://en.wikipedia.org/wiki/Model-driven_architec
 To this end, `doix-db` offers a means to load the presumed database schemata from source files next to the [`Application`](https://github.com/do-/node-doix/wiki/Application)'s modules.
 
 ## Setting Up
-Each database object, such as a [table](https://github.com/do-/node-doix-db/wiki/DbTable), [sql view](https://github.com/do-/node-doix-db/wiki/DbView) and so on, must be described by an eponymous [module](https://nodejs.org/api/modules.html). Suppose you have all necessary modules in a directory called` /path/to/the/model`. To make use of this information, you have to associate it with the corresponding pool on application start (here, we suppose the `db` variable is defined in the example above):
+Each database object, such as a [table](https://github.com/do-/node-doix-db/wiki/DbTable), [sql view](https://github.com/do-/node-doix-db/wiki/DbView) and so on, must be described by an eponymous [module](https://nodejs.org/api/modules.html). Suppose you have all necessary modules in a directory called` /path/to/the/model`. To make use of this information, you have to associate it with the corresponding pool on application start (here, we suppose the `db` and `dbArchive` variables are the same as in the example above):
 
 ```js
 const {DbModel} = require ('doix-db')
@@ -81,9 +81,7 @@ new DbModel ({db, src: [{root: `/path/to/the/model`}]}).loadModules ()
 }
 ```
 
-Now, each [`DbClient`](https://github.com/do-/node-doix-db/wiki/DbClient) acquired from this pool, say `this.db`, will have the corresponding `this.db.model` injected therein.
-
-In this case, each related [`DbClient`](https://github.com/do-/node-doix-db/wiki/DbClient), say `this.db`, gets the corresponding `this.db.model` injected therein, which makes metadata available to use in API calls described further.
+Now both pools, and each [`DbClient`](https://github.com/do-/node-doix-db/wiki/DbClient) acquired, will have corresponding [`.model`](https://github.com/do-/node-doix-db/wiki/DbModel) properties injected therein.
 
 ## NOSQL: Not Only SQL
 ### ORM Style Data Modification
