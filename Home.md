@@ -201,6 +201,26 @@ In `doix-db`, such fixed content is normally added to [table definitions](https:
 ```
 what guarantees it to be present in the table (via [`DbMigrationPlan`](https://github.com/do-/node-doix-db/wiki/DbMigrationPlan)) and makes it visible to the application code.
 
+When developing AJAX backends, a frequent task is to augment an object representing a data record with some dictionaries for its fields:
+
+```js
+const user = await this.db.getObject ('users', [id])
+user.roles = this.db.model.find ('roles').data
+user.status = this.db.model.find ('status').data
+//...
+return user 
+```
+
+There is some [API sugar](https://github.com/do-/node-doix-db/wiki/DbModel#assigndata) for this:
+```js
+return this.db.model.assignData (
+  await this.db.getObject ('users', [id]),
+  [
+    'roles',
+    'status',
+  ]
+)
+```
 
 # Reference
 * [DbLang](DbLang)
