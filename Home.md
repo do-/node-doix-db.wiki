@@ -133,6 +133,16 @@ To facilitate the code generation is most such cases, `doix-db` features a [dyna
 
 From the application perspective, given a set of filters in form of a plain object, it takes a single [`this.db.model.createQuery ()`](https://github.com/do-/node-doix-db/wiki/DbModel#createquery) call to obtain a builder instance and immediately pass it as a parameter to [this.db.getArray ()](https://github.com/do-/node-doix-db/wiki/DbClient#getarray-q-p-options).
 
+```js
+const q = this.db.model.createQuery (
+  [['notes', {filters: [['txt', 'ILIKE', '%' + v + '%']]}]],
+  {order: 'created', limit: 50, offset: 0}
+)
+const 
+  selection = await this.db.getArray (q), 
+  count = selection [Symbol.for ('count')]
+```
+
 But what is the right structure for that _set of filters_ mentioned above? Surprisingly, no common standard for this is in sight. Every DHTML AJAX library featuring some advanced data grid seems to invent its own one: the same thing once expressed as `filter: ['label', 'startswith', 'admin']`, looks like `search: [{field: 'label', operator: 'begins', value: 'admin'}]` elsewhere and so on.
 
 They are all pretty similar though, those micro languages. No problem to translate from one to another, more versatile one (the `doix-db` one, that is). Two translators of this kind are available: [for DevExtreme](https://github.com/do-/node-doix-devextreme) and [for w2ui](https://github.com/do-/node-doix-w2ui) frameworks. More can be cloned easily.
