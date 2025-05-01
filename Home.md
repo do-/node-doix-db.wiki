@@ -161,7 +161,7 @@ But what is the right structure for that _set of filters_ mentioned above? Surpr
 
 They are all pretty similar though, those micro languages. No problem to translate from one to another, more versatile one (the `doix-db` one, that is). Two translators of this kind are available: [for DevExtreme](https://github.com/do-/node-doix-devextreme) and [for w2ui](https://github.com/do-/node-doix-w2ui) frameworks. More can be cloned easily.
 
-## Migrations
+## Planning an Performing Migrations
 
 The aforementioned [Sequelize](https://sequelize.org/docs/v6/other-topics/migrations/#running-migrations) and [Knex.js](https://knexjs.org/guide/migrations.html) both offer tools to automate database migrations, very similar to ones implemented by [Liquibase](https://www.npmjs.com/package/liquibase) and [Flyway](https://www.npmjs.com/package/node-flywaydb) both ported from the Java universe. In all those cases, developers code migration steps in an imperative manner, and the framework assembles those fragments in a sequence based on initial and final version numbers.
 
@@ -185,9 +185,9 @@ await this.db.doAll (plan.genDDL ()) // execute (or maybe just record plan.genDD
 
 So, in essence, `doix-db`'s `DbMigrationPlan` vs. Liquibase like tools is [closed loop vs. open loop](https://en.wikipedia.org/w/index.php?title=Control_loop&oldid=1281798171#Open-loop_and_closed-loop) control.
 
-## Ensure Fixed Data
+## Ensuring Fixed Data
 
-It's quite a common case to have several relational tables only filled up with few known records. These are dictionaries of values like system roles, document status etc. They need to be kept in the database to be available for `JOIN`s, but in fact are application constants.
+It's quite a common case to have several relational tables only filled up with few known records each. These are dictionaries of values like system roles, document status etc. They need to be kept in the database to be available for `JOIN`s, but in fact are application constants.
 
 In `doix-db`, such fixed content is normally added to [table definitions](https://github.com/do-/node-doix-db/wiki/DbTable)
 
@@ -201,7 +201,7 @@ In `doix-db`, such fixed content is normally added to [table definitions](https:
 ```
 what guarantees it to be present in the table (via [`DbMigrationPlan`](https://github.com/do-/node-doix-db/wiki/DbMigrationPlan)) and makes it visible to the application code.
 
-When developing AJAX backends, a frequent task is to augment an object representing a data record with some dictionaries for its fields:
+When developing AJAX backends, a frequent task is to augment an object representing a data record with some dictionaries for its fields. For sure such data must be taken right from the application's memory rather than fetched from the database:
 
 ```js
 const user = await this.db.getObject ('users', [id])
@@ -211,7 +211,7 @@ user.status = this.db.model.find ('status').data
 return user 
 ```
 
-There is some [API sugar](https://github.com/do-/node-doix-db/wiki/DbModel#assigndata) for this:
+And there is some [API sugar](https://github.com/do-/node-doix-db/wiki/DbModel#assigndata) for this:
 ```js
 return this.db.model.assignData (
   await this.db.getObject ('users', [id]),
