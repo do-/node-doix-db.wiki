@@ -20,7 +20,7 @@ See [DbRelation's Properties](DbRelation#Properties)
 // module.exports = 
 {
 
-    label: 'Some view',
+    comment: 'Some view',
 
     columns: {
         id: 'int    // PK',
