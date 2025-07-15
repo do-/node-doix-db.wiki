@@ -16,7 +16,7 @@ See [DbRoutine's Properties](DbRoutine#Properties)
 // module.exports = 
 {
 
-  label: 'My own function',
+  comment: 'My own function',
 /*
   parameters: [
     'id INT',
