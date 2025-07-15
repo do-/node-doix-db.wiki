@@ -17,7 +17,7 @@ See [DbRelation's Properties](DbRelation#Properties)
 // module.exports = 
 {
 
-    label: 'Some table',
+    comment: 'Some table',
 
     columns: {
         id:       'int   // PK',
