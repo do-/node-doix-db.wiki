@@ -9,7 +9,7 @@ As for all [DbObject](DbObject)'s descendants, instances of this class should on
 // module.exports = 
 {
 
-  label: 'Some stored procedure',
+  comment: 'Some stored procedure',
 
 /*
   parameters: [
