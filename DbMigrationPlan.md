@@ -1,7 +1,7 @@
 `DbMigrationPlan` is an object implementing basic functionality for building a sequence of SQL statements necessary to make the database structure and content comply with a given [DbModel](DbModel) requirements.
 
 # Constructor
-Not to be called directly. Use [createMigrationPlan](createMigrationPlan) instead.
+Not to be called directly. Use [createMigrationPlan](https://github.com/do-/node-doix-db/wiki/DbClient#createmigrationplan-) instead.
 
 # Properties
 | Name | Type | Description
