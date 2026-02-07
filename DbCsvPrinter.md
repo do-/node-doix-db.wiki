@@ -6,11 +6,17 @@ It's designed mainly to bulk write data into databases, but may be used for expo
 
 ```js
 const toCSV = new DbCsvPrinter ({
-   table: db.model.find ('users'),
-   columns: ['uuid', 'label'],
-// columns: {uuid: 'UUID!', label: 'VARCHAR (255)'}, // ad hoc definition
-// lang: db.lang, // needed unless `table` is set
-// NULL: '\\N',
+   table             : db.model.find ('users'),
+   columns           : ['uuid', 'label'],
+// columns           : {uuid: 'UUID!', label: 'VARCHAR (255)'}, // ad hoc definition
+// lang              : db.lang,                                 // needed unless `table` is set
+// NULL              : '\\N',
+// NaN               : 'nan',
+// TRUE              : 'Y',
+// FALSE             : 'N',
+// POSITIVE_INFINITY :  'Infinity',
+// NEGATIVE_INFINITY : '-Infinity',
+
 })
 
 myReadableObjectStream.pipe (toCSV).pipe (myWritableBinaryStream)
