@@ -10,12 +10,12 @@ const toCSV = new DbCsvPrinter ({
    columns           : ['uuid', 'label'],
 // columns           : {uuid: 'UUID!', label: 'VARCHAR (255)'}, // ad hoc definition
 // lang              : db.lang,                                 // needed unless `table` is set
-// NULL              : '\\N',
-// NaN               : 'nan',
-// TRUE              : 'Y',
-// FALSE             : 'N',
-// POSITIVE_INFINITY :  'Infinity',
-// NEGATIVE_INFINITY : '-Infinity',
+// NULL              : '\\N',                                   // default in ClickHouse
+// NaN               : 'nan',                                   // canonical in ClickHouse
+// TRUE              : 'Y',                                     // Oracle traditional
+// FALSE             : 'N',                                     // ibid.
+// POSITIVE_INFINITY :  'Infinity',                             // canonical in PostgreSQL
+// NEGATIVE_INFINITY : '-Infinity',                             // ibid
 
 })
 
