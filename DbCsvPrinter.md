@@ -15,8 +15,7 @@ const toCSV = new DbCsvPrinter ({
 // TRUE              : 'Y',                                     // Oracle traditional
 // FALSE             : 'N',                                     // ibid.
 // POSITIVE_INFINITY :  'Infinity',                             // canonical in PostgreSQL
-// NEGATIVE_INFINITY : '-Infinity',                             // ibid
-
+// NEGATIVE_INFINITY : '-Infinity',                             // ibid.
 })
 
 myReadableObjectStream.pipe (toCSV).pipe (myWritableBinaryStream)
