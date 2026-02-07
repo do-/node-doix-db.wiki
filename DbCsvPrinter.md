@@ -30,7 +30,7 @@ myReadableObjectStream.pipe (toCSV).pipe (myWritableBinaryStream)
 
 ## Special literals
 |Name|Mapped value(s)|Default|Possible alternative|Notes
-|-|-|-|-|
+|-|-|-|-|-|
 |`FALSE`|`false`|`'0'`|`'N'`
 |`NaN`|`Number.NaN`|`'NaN'`|`'nan'`| [DbTypeArithmeticFloat](https://github.com/do-/node-doix-db/wiki/DbTypeArithmeticFloat) only
 |`NEGATIVE_INFINITY`|`-Infinity`|`'-inf'`|`'-Infinity'`
