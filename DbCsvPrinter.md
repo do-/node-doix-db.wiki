@@ -24,7 +24,7 @@ myReadableObjectStream.pipe (toCSV).pipe (myWritableBinaryStream)
 |`lang`|[DbLang](DbLang)|Needed to construct the [DbColumn](DbColumn) array if `table` is not provided
 
 ## Special literals
-|Name|js value|Default|Possible alternative
+|Name|Mapped value(s)|Default|Possible alternative
 |-|-|-|-|
 |`FALSE`|`false`|`'0'`|`'N'`
 |`NaN`|`Number.NaN`|`'NaN'`|`'nan'`
