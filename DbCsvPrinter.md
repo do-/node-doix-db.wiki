@@ -24,11 +24,11 @@ myReadableObjectStream.pipe (toCSV).pipe (myWritableBinaryStream)
 |`lang`|[DbLang](DbLang)|Needed to construct the [DbColumn](DbColumn) array if `table` is not provided
 
 ## Special literals
-|Name|Type|Description
+|Name|js value|Default|Possible alternative
 |-|-|-|
-|`NULL`|String|How to represent `NULL` values in CSV text. Zero length string by default, may be overridden with `'\\N'` or other special values.
-|`FALSE`|String|How to represent `false` values in CSV text. `'0'` by default, may be overridden with `'N'` or other special values.
-|`TRUE`|String|How to represent `true` values in CSV text. `'1'` by default, may be overridden with `'Y'` or other special values.
+|`NULL`|`null`, `undefined`|`''`|`'\\N'`
+|`FALSE`|`false`|`'0'`|`'N'`
+|`TRUE`|`true`|`'1'`|`'Y'`
 
 # Encoding rules
 Each record is printed as a text line terminated with `'\n'`.
