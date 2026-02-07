@@ -16,11 +16,16 @@ const toCSV = new DbCsvPrinter ({
 myReadableObjectStream.pipe (toCSV).pipe (myWritableBinaryStream)
 ```
 # Options
+## General
 |Name|Type|Description
 |-|-|-|
 |`table`|[DbRelation](DbRelation)|The dataset description. May be omitted
 |`columns`|[String] or {String: String} or {String: [DbColumn](DbColumn)}|List of `table`'s column names or a name keyed object of [DbColumn](DbColumn) definitions
 |`lang`|[DbLang](DbLang)|Needed to construct the [DbColumn](DbColumn) array if `table` is not provided
+
+## Special literals
+|Name|Type|Description
+|-|-|-|
 |`NULL`|String|How to represent `NULL` values in CSV text. Zero length string by default, may be overridden with `'\\N'` or other special values.
 |`FALSE`|String|How to represent `false` values in CSV text. `'0'` by default, may be overridden with `'N'` or other special values.
 |`TRUE`|String|How to represent `true` values in CSV text. `'1'` by default, may be overridden with `'Y'` or other special values.
