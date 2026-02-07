@@ -33,9 +33,9 @@ myReadableObjectStream.pipe (toCSV).pipe (myWritableBinaryStream)
 |-|-|-|-|-|
 |`FALSE`|`false`|`'0'`|`'N'`
 |`NaN`|`Number.NaN`|`'NaN'`|`'nan'`| [DbTypeArithmeticFloat](https://github.com/do-/node-doix-db/wiki/DbTypeArithmeticFloat) only
-|`NEGATIVE_INFINITY`|`-Infinity`|`'-inf'`|`'-Infinity'`
+|`NEGATIVE_INFINITY`|`-Infinity`|`'-inf'`|`'-Infinity'`| [DbTypeArithmeticFloat](https://github.com/do-/node-doix-db/wiki/DbTypeArithmeticFloat) only
 |`NULL`|`null`, `undefined`|`''`|`'\\N'`
-|`POSITIVE_INFINITY`|`Infinity`|`'inf'`|`'Infinity'`
+|`POSITIVE_INFINITY`|`Infinity`|`'inf'`|`'Infinity'`| [DbTypeArithmeticFloat](https://github.com/do-/node-doix-db/wiki/DbTypeArithmeticFloat) only
 |`TRUE`|`true`|`'1'`|`'Y'`
 
 # Encoding rules
