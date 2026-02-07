@@ -25,7 +25,7 @@ myReadableObjectStream.pipe (toCSV).pipe (myWritableBinaryStream)
 
 ## Special literals
 |Name|js value|Default|Possible alternative
-|-|-|-|
+|-|-|-|-|
 |`NULL`|`null`, `undefined`|`''`|`'\\N'`
 |`FALSE`|`false`|`'0'`|`'N'`
 |`TRUE`|`true`|`'1'`|`'Y'`
