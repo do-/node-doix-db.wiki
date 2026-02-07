@@ -30,6 +30,7 @@ myReadableObjectStream.pipe (toCSV).pipe (myWritableBinaryStream)
 |`NaN`|`Number.NaN`|`'NaN'`|`'nan'`
 |`NEGATIVE_INFINITY`|`-Infinity`|`'-inf'`|`'-Infinity'`
 |`NULL`|`null`, `undefined`|`''`|`'\\N'`
+|`POSITIVE_INFINITY`|`Infinity`|`'inf'`|`'Infinity'`
 |`TRUE`|`true`|`'1'`|`'Y'`
 
 # Encoding rules
