@@ -29,10 +29,10 @@ myReadableObjectStream.pipe (toCSV).pipe (myWritableBinaryStream)
 |`lang`|[DbLang](DbLang)|Needed to construct the [DbColumn](DbColumn) array if `table` is not provided
 
 ## Special literals
-|Name|Mapped value(s)|Default|Possible alternative
+|Name|Mapped value(s)|Default|Possible alternative|Notes
 |-|-|-|-|
 |`FALSE`|`false`|`'0'`|`'N'`
-|`NaN`|`Number.NaN`|`'NaN'`|`'nan'`
+|`NaN`|`Number.NaN`|`'NaN'`|`'nan'`| [DbTypeArithmeticFloat](https://github.com/do-/node-doix-db/wiki/DbTypeArithmeticFloat) only
 |`NEGATIVE_INFINITY`|`-Infinity`|`'-inf'`|`'-Infinity'`
 |`NULL`|`null`, `undefined`|`''`|`'\\N'`
 |`POSITIVE_INFINITY`|`Infinity`|`'inf'`|`'Infinity'`
