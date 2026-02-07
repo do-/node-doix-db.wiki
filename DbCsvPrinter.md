@@ -28,6 +28,7 @@ myReadableObjectStream.pipe (toCSV).pipe (myWritableBinaryStream)
 |-|-|-|-|
 |`FALSE`|`false`|`'0'`|`'N'`
 |`NaN`|`Number.NaN`|`'NaN'`|`'nan'`
+|`NEGATIVE_INFINITY`|`-Infinity`|`'-inf'`|`'-Infinity'`
 |`NULL`|`null`, `undefined`|`''`|`'\\N'`
 |`TRUE`|`true`|`'1'`|`'Y'`
 
